@@ -274,9 +274,9 @@ Conjugation by $t$ thus permutes these finitely many conjugacy classes. If $r>0$
 #small[
   *Group theory.* #raw("TwoLink.Algebra.theorem_1_1") derives both assertions of TI from explicit forms of JZ and OS. It proves $H_2(P;ZZ)=0$, $cd_ZZ P <= 2$ and, for nontrivial $P$, the normal cover of prime-power index for each prescribed prime.
 
-  *Slicing.* #raw("TwoLink.slice_of_published") uses JZ, OS, #raw("ComplementFacts") and #raw("CochranCriterion"). Lean constructs the quotient and the two finite covers, proves finite presentation and checks the homology required by Cochran. The proof draws on TI, §§3-4, without taking TI, FS or FH as hypotheses.
+  *Slicing.* #raw("TwoLink.every_two_link_is_slice") uses JZ, OS, #raw("ComplementFacts") and #raw("CochranCriterion"). Lean constructs the quotient and the two finite covers, proves finite presentation and checks the homology required by Cochran. The proof draws on TI, §§3-4, without taking TI, FS or FH as hypotheses.
 
-  *Concordance.* #raw("TwoLink.not_problem_of_published") also assumes #raw("PunctureAndGlue") for the prescribed endpoints. These five inputs remain explicit. Lean checks the deduction from them.
+  *Concordance.* #raw("TwoLink.any_two_links_are_concordant") also assumes #raw("PunctureAndGlue") for the prescribed endpoints. These five inputs remain explicit. Lean checks the deduction from them.
 
-  *Short proofs.* The original routes A and B remain available as #raw("not_problem_of_inputs") and #raw("not_problem_of_fibering"). The appendix and the Lean proof differ in some intermediate arguments.
+  *Short proofs.* The original routes A and B remain available as #raw("no_nonconcordant_pair_of_coherence") and #raw("no_nonconcordant_pair_of_fibering"). The appendix and the Lean proof differ in some intermediate arguments.
 ]

@@ -84,20 +84,20 @@ theorem concordant_of_inputs (top : ComplementFacts) (sp : StrongParafree)
   glue m hm L₀ L₁ (slice_of_inputs top sp fp cochran hm L₀)
     (slice_of_inputs top sp fp cochran hm L₁)
 
-theorem not_problem_of_inputs (top : ComplementFacts) (sp : StrongParafree)
+theorem no_nonconcordant_pair_of_coherence (top : ComplementFacts) (sp : StrongParafree)
     (coh : ParafreeCoherence) (cochran : CochranCriterion) (glue : PunctureAndGlue) :
     ¬ Problem := by
   rintro ⟨m, hm, L₀, L₁, h⟩
   exact h (concordant_of_inputs top sp (presentation_of_coherence sp coh) cochran glue hm L₀ L₁)
 
-theorem not_geometricProblem_of_inputs (top : ComplementFacts) (sp : StrongParafree)
+theorem no_geometrically_nonconcordant_pair_of_coherence (top : ComplementFacts) (sp : StrongParafree)
     (coh : ParafreeCoherence) (cochran : CochranCriterion) (glue : PunctureAndGlue) :
     ¬ GeometricProblem := fun h =>
-  not_problem_of_inputs top sp coh cochran glue h.toProblem
+  no_nonconcordant_pair_of_coherence top sp coh cochran glue h.toProblem
 
 /-- A second route uses just the two parts of Tursunbaev and Ignatev,
 Theorem 1.1, together with Feighn and Handel for finite presentation. -/
-theorem not_problem_of_fibering (top : ComplementFacts) (sp : StrongParafree)
+theorem no_nonconcordant_pair_of_fibering (top : ComplementFacts) (sp : StrongParafree)
     (vf : VirtualFibering) (fh : FeighnHandel)
     (cochran : CochranCriterion) (glue : PunctureAndGlue) : ¬ Problem := by
   rintro ⟨m, hm, L₀, L₁, h⟩

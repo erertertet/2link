@@ -54,27 +54,34 @@ namespace TwoLink
 
 open TwoLink.Algebra
 
-theorem slice_of_published (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
+/-- Every ordered smooth 2-link in the 4-sphere with at least two components
+bounds disjoint, parametrized smooth 3-balls under the four stated inputs. -/
+theorem every_two_link_is_slice
+    (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion)
     {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) : SmoothlySlice L := by
-  obtain ⟨x,g⟩ := top m hm L
-  exact cochran m hm L x _ _ (primeProjection_surjective _) (prime_slicing_group jz os hm g)
+  obtain ⟨x, hG⟩ := top m hm L
+  exact cochran m hm L x (PrimeQuotient (L.LinkGroup x)) (primeProjection _)
+    (primeProjection_surjective _) (prime_slicing_group jz os hm hG)
 
-theorem concordant_of_published (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
+/-- Two links with the same number of components admit a smooth concordance
+with both endpoint maps prescribed, given the additional gluing input. -/
+theorem any_two_links_are_concordant
+    (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion) (glue : PunctureAndGlue)
     {m : ℕ} (hm : 2 ≤ m) (L K : TwoLink m) : Concordant L K :=
-  glue m hm L K (slice_of_published jz os top cochran hm L)
-    (slice_of_published jz os top cochran hm K)
+  glue m hm L K (every_two_link_is_slice jz os top cochran hm L)
+    (every_two_link_is_slice jz os top cochran hm K)
 
-theorem not_problem_of_published (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
+theorem no_nonconcordant_pair (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion) (glue : PunctureAndGlue) :
     ¬ Problem := by
   rintro ⟨_,hm,L,K,h⟩
-  exact h (concordant_of_published jz os top cochran glue hm L K)
+  exact h (any_two_links_are_concordant jz os top cochran glue hm L K)
 
-theorem not_geometricProblem_of_published (jz : Published.JaikinZapirain)
+theorem no_geometrically_nonconcordant_pair (jz : Published.JaikinZapirain)
     (os : Published.OkunSchreve) (top : ComplementFacts) (cochran : CochranCriterion)
     (glue : PunctureAndGlue) : ¬ GeometricProblem :=
-  fun h => not_problem_of_published jz os top cochran glue h.toProblem
+  fun h => no_nonconcordant_pair jz os top cochran glue h.toProblem
 
 end TwoLink

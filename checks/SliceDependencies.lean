@@ -8,16 +8,16 @@ additional assumptions inside the proof terms, including sorryAx.
 
 #check TwoLink.Algebra.theorem_1_1
 #check TwoLink.Algebra.prime_slicing_group
-#check TwoLink.slice_of_published
-#check TwoLink.concordant_of_published
-#check TwoLink.not_problem_of_published
+#check TwoLink.every_two_link_is_slice
+#check TwoLink.any_two_links_are_concordant
+#check TwoLink.no_nonconcordant_pair
 
 #print axioms TwoLink.Algebra.lemma_3_1
 #print axioms TwoLink.Algebra.theorem_1_1
 #print axioms TwoLink.Algebra.parafree_presentation
 #print axioms TwoLink.Algebra.cover_construction
 #print axioms TwoLink.Algebra.prime_slicing_group
-#print axioms TwoLink.slice_of_published
-#print axioms TwoLink.concordant_of_published
-#print axioms TwoLink.not_problem_of_published
-#print axioms TwoLink.not_geometricProblem_of_published
+#print axioms TwoLink.every_two_link_is_slice
+#print axioms TwoLink.any_two_links_are_concordant
+#print axioms TwoLink.no_nonconcordant_pair
+#print axioms TwoLink.no_geometrically_nonconcordant_pair

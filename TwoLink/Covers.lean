@@ -82,14 +82,14 @@ theorem slice_of_covers (top : ComplementFacts) (covers : CoverConstruction)
     (slicingGroup_of_covers hG (covers m hm _ hG))
 
 /-- The four remaining inputs for this route are stated as propositions. -/
-theorem not_problem_of_covers (top : ComplementFacts) (covers : CoverConstruction)
+theorem no_nonconcordant_pair_of_covers (top : ComplementFacts) (covers : CoverConstruction)
     (cochran : CochranCriterion) (glue : PunctureAndGlue) : ¬ Problem := by
   rintro ⟨m,hm,L₀,L₁,h⟩
   exact h (glue m hm L₀ L₁ (slice_of_covers top covers cochran hm L₀)
     (slice_of_covers top covers cochran hm L₁))
 
-theorem not_geometricProblem_of_covers (top : ComplementFacts) (covers : CoverConstruction)
+theorem no_geometrically_nonconcordant_pair_of_covers (top : ComplementFacts) (covers : CoverConstruction)
     (cochran : CochranCriterion) (glue : PunctureAndGlue) : ¬ GeometricProblem :=
-  fun h => not_problem_of_covers top covers cochran glue h.toProblem
+  fun h => no_nonconcordant_pair_of_covers top covers cochran glue h.toProblem
 
 end TwoLink
