@@ -121,3 +121,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Polar.Motion.match_germs
 #print axioms Puncture.layer_embedding
 #print axioms Puncture.SmallBall.round
+
+#print axioms VK.discrete_trivial
+#print axioms PlaneFrame.sign_mul
+#print axioms PlaneFrame.orient
+#print axioms productTube_of_triviality
+#print axioms productTube
