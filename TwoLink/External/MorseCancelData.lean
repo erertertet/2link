@@ -86,10 +86,10 @@ attribute [local instance] FibreBody.hausdorff FibreBody.manifold FibreBody.coun
 variable {B : FibreBody} (H : B.Height) {a b : ℝ} (R : Replacement H.f a b)
 
 include R in
-theorem remove_pair (ha : 0 < a) (hb : b < 1) {x y : B.X}
+theorem remove_pair_eq (ha : 0 < a) (hb : b < 1) {x y : B.X}
     (hx : H.f x ∈ Icc a b) (hy : H.f y ∈ Icc a b)
     (hu : ∀ z, H.f z ∈ Icc a b → Critical 3 H.f z → z = x ∨ z = y) :
-    ∃ H' : B.Height, points 3 H'.f B.K = points 3 H.f B.K \ {x,y} ∧
+    ∃ H' : B.Height, H'.f = R.g ∧ points 3 H'.f B.K = points 3 H.f B.K \ {x,y} ∧
       ∀ z ∈ points 3 H'.f B.K, H'.f =ᶠ[𝓝 z] H.f := by
   have hm (z : B.X) : R.g z ≤ 1 ↔ H.f z ≤ 1 := by
     by_cases hz : H.f z ∈ Icc a b
@@ -112,7 +112,7 @@ theorem remove_pair (ha : 0 < a) (hb : b < 1) {x y : B.X}
     R.fixed H.smooth ((R.critical H.smooth).mp hz.2).2
   have hsub : points 3 R.g B.K ⊆ points 3 H.f B.K := he.le.trans sdiff_subset
   refine ⟨⟨R.g,R.smooth,?_,fun z => (H.mem z).trans (hm z).symm,
-    fun z => (H.interior z).trans (hi z).symm,?_,?_,H.finite.subset hsub,?_⟩,he,hg⟩
+    fun z => (H.interior z).trans (hi z).symm,?_,?_,H.finite.subset hsub,?_⟩,rfl,he,hg⟩
   · intro z
     by_cases hz : H.f z ∈ Icc a b
     · exact ha.trans_le (R.inside z hz).1
@@ -125,5 +125,13 @@ theorem remove_pair (ha : 0 < a) (hb : b < 1) {x y : B.X}
   intro z hz w hw he'
   exact H.distinct (hsub hz) (hsub hw)
     ((hg z hz).self_of_nhds.symm.trans (he'.trans (hg w hw).self_of_nhds))
+
+include R in
+theorem remove_pair (ha : 0 < a) (hb : b < 1) {x y : B.X}
+    (hx : H.f x ∈ Icc a b) (hy : H.f y ∈ Icc a b)
+    (hu : ∀ z, H.f z ∈ Icc a b → Critical 3 H.f z → z = x ∨ z = y) :
+    ∃ H' : B.Height, points 3 H'.f B.K = points 3 H.f B.K \ {x,y} ∧
+      ∀ z ∈ points 3 H'.f B.K, H'.f =ᶠ[𝓝 z] H.f :=
+  (H.remove_pair_eq R ha hb hx hy hu).imp fun _ h => h.2
 
 end TwoLink.External.FibreBody.Height

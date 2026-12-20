@@ -1128,3 +1128,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Cancellation.Window.under_slope
 #print axioms Morse.Stage.minimum_home
 #print axioms Morse.Stage.low_panel
+
+#print axioms FibreBody.Height.remove_pair_eq
+#print axioms Morse.Stage.cancel01
+#print axioms Morse.Stage.Consecutive.cancel01
