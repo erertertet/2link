@@ -22,6 +22,7 @@ public import TwoLink.External.MorseHandle
 public import TwoLink.External.FibreMatch
 public import TwoLink.External.MorseRim
 public import TwoLink.External.MorseLevelProduct
+public import TwoLink.External.FibreStable
 
 /-!
 # Results on the external inputs

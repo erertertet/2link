@@ -800,3 +800,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Level.embedding
 #print axioms Morse.Level.bandHomeomorph
 #print axioms Morse.Level.transport
+
+#print axioms PlanePair.belt_section
+#print axioms Meridian.Trace.State.Sheet.Lift.regular
