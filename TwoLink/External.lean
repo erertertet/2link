@@ -6,6 +6,7 @@ public import TwoLink.External.EngulfCover
 public import TwoLink.External.MilnorCover
 public import TwoLink.External.HigherHurCycle
 public import TwoLink.External.SardChart
+public import TwoLink.External.MilnorResolution
 
 /-!
 # Results on the external inputs

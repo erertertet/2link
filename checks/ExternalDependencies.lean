@@ -555,3 +555,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Sard.inverse_chart
 #print axioms Sard.scalar_chart
 #print axioms Sard.regular_open
+
+#print axioms Milnor.simplex_lifts
+#print axioms Milnor.related
+#print axioms Milnor.unique
+#print axioms Milnor.projective
+#print axioms Milnor.exact_next
+#print axioms Milnor.resolution
