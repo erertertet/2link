@@ -440,3 +440,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Singular.Cross.descent_equiv
 #print axioms Singular.Cross.pair_nonzero
 #print axioms Singular.Cross.sphere_nonzero
+
+#print axioms SurgerySpace.Tube.codim_group
+#print axioms SurgerySpace.Tube.codim_simple
+#print axioms SurgerySpace.Domain.codim_simple
+#print axioms SurgerySpace.Domain.both_connected
