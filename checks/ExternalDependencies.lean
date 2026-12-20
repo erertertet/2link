@@ -803,3 +803,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms PlanePair.belt_section
 #print axioms Meridian.Trace.State.Sheet.Lift.regular
+
+#print axioms Spin.homotopy_of_continuous
+#print axioms Spin.inverse_iff
+#print axioms Spin.comp_iff
