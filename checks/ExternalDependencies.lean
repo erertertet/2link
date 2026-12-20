@@ -889,3 +889,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Strip.rim
 
 #print axioms FibreBody.Height.single_ball
+
+#print axioms Curve.Tube.extend
+#print axioms Curve.Tube.join
+#print axioms Curve.Tube.arc
