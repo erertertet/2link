@@ -1099,3 +1099,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Reduced.nonseparating
 #print axioms FibreBody.Height.Reduced.adjacent
 #print axioms FibreBody.Height.Reduced.stages
+
+#print axioms Morse.Cancellation.tangent_out
+#print axioms Morse.Cancellation.tangent_decrease
+#print axioms Morse.Stage.caps_of_once
+#print axioms Morse.Stage.Caps.angular
