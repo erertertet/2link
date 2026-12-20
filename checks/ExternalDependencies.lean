@@ -211,3 +211,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms GP.collar_open
 #print axioms GP.push_interior
 #print axioms GP.generalPosition
+
+#print axioms TwoLink.Singular.small_representative
+#print axioms TwoLink.Singular.small_filling
