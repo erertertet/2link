@@ -2,20 +2,21 @@
 
 **Main theorem.** Let $L$ be a smooth link of $m \ge 2$ two-spheres in $S^4$. Its components bound pairwise disjoint, smoothly embedded 3-balls in $D^5$ with the prescribed boundary parametrizations.
 
-**Formalization status.** Lean proves the [existence of a suitable quotient](TwoLink/Slice.lean) for every such link. The implication from that quotient to disjoint smooth fillings still requires [Cochran's criterion](#external-inputs).
+**Formalization status.** Lean proves the group calculation and both stages of surgery. The [geometric proof](TwoLink/External/SurgeryConclusion.lean) has two remaining inputs. It needs an initial filling in a five-dimensional cobordism and a chart on the closed manifold obtained at the end.
 
 ```lean
-theorem every_two_link_is_slice_of_cochran (cochran : CochranCriterion)
-    {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) : SmoothlySlice L := by
-  obtain ⟨x,P,inst,q,hq,hP⟩ := exists_slicing_quotient hm L
-  exact cochran m hm L x P q hq hP
+theorem every_two_link_is_slice_of_filling
+    (initial : ∀ {m : ℕ}, 2 ≤ m → ∀ L : TwoLink m, Nonempty (InitialFilling L))
+    (chart : CapChart) {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) : SmoothlySlice L := by
+  obtain ⟨v⟩ := initial hm L
+  exact v.slice hm chart
 ```
 
 The [definition of `SmoothlySlice`](TwoLink/Reduction.lean) requires each filling to agree with the given sphere embedding on a radial collar of the boundary.
 
 ## Proof roadmap
 
-Cochran's criterion reduces sliceness to finding a suitable quotient of the link group. The main work is to construct that quotient and prove it has the required homology.
+The proof constructs a quotient of the link group, realizes it by surgery on the filling exterior, then removes the second homology of the ambient cobordism.
 
 1. **[Start with the complement](TwoLink/External/Complement.lean).** Let $G = \pi_1(S^4 \setminus L)$. This group is finitely generated and $H_2(G;\mathbb Z)=0$. The meridians normally generate $G$ and give a basis of its abelianization $\mathbb Z^m$.
 2. **[Construct one quotient for all primes](TwoLink/PrimeQuotient.lean).** For a prime $p$, let $K_p$ be the intersection of the kernels of all maps from $G$ to finite $p$-groups. Lean proves that $K_p$ is independent of $p$ under the hypotheses above. Set $P=G/K_2$.
@@ -25,15 +26,20 @@ Cochran's criterion reduces sliceness to finding a suitable quotient of the link
 
    $$H_2(P;\mathbb Z), \qquad H_3(P;\mathbb Z/2), \qquad H_4(P;\mathbb Z).$$
 
-6. **[Apply Cochran's criterion](TwoLink/Slice.lean).** The quotient retains the normal generators and the abelianization. Together with step 5, this gives the group conditions needed to fill $L$.
+6. **[Correct the exterior group](TwoLink/External/SurgeryFinite.lean).** Start with an initial filling as specified below. Its exterior is [path connected with finitely generated fundamental group](TwoLink/External/ExteriorConnected.lean). A [framed circle surgery](TwoLink/External/SurgeryCircleStep.lean) kills exactly the normal closure of one chosen element. Finite presentation of $P$ makes finitely many surgeries sufficient to obtain the required isomorphism with $P$.
+7. **[Remove the second homology](TwoLink/External/SurgeryReduction.lean).** Every integral class has a [framed sphere representative](TwoLink/External/SurgeryLift.lean) away from the filling disks. The [intersection pairing](TwoLink/External/CrossIsotropic.lean) and [cap product](TwoLink/External/SingularCapFree.lean) control torsion and free rank under surgery. The process terminates with $H_2=0$.
+8. **[Cap both ends](TwoLink/External/CapEndsProof.lean).** The result is a closed, simply connected smooth 5-manifold with $H_2=0$. Given the chart specified below, [straightening the cap and inverting the radial coordinate](TwoLink/External/UncapSlice.lean) produces the required disks in $D^5$.
 
 The group argument builds on [Tursunbaev and Ignatev, §§3–4](https://arxiv.org/pdf/2612.22867v1#page=3). The slicing proof uses the cover construction directly. The [general rank comparison of Jaikin-Zapirain](docs/README.md#1-division-rings-and-matrix-invertibility) is no longer an input to this proof.
 
 ## External inputs
 
-The single open input is [`CochranCriterion`](TwoLink/Reduction.lean). It takes an epimorphism from the link group onto a slicing group and produces disjoint smooth fillings with the prescribed parametrizations and collars. See [Cochran, §2 and Theorem 3.6](https://doi.org/10.1090/S0002-9947-1984-0748845-8) and the [collar construction in §3 of the note](docs/TwoLink-Concordance.pdf#page=3). The [surgery reduction](TwoLink/External/Slicing.lean) separates the geometric steps needed for the specific quotient used here.
+The [surgery proof](TwoLink/External/SurgeryConclusion.lean) makes the two open steps explicit.
 
-The other steps have Lean proofs.
+* **`InitialFilling`** gives collared disjoint disks in a simply connected cobordism from $S^4$ to $S^4$ with stably framed interior. The prime projection must extend across their exterior. At this stage the cobordism can have nonzero second homology.
+* **`CapChart`** gives a smooth injective immersion into $\mathbb R^5$ off one point of the outgoing end after capping the corrected cobordism. A diffeomorphism of that closed manifold with $S^5$ suffices.
+
+The [shorter deduction](TwoLink/Slice.lean) uses [Cochran's criterion](TwoLink/Reduction.lean) as a single hypothesis. See [Cochran, §2 and Theorem 3.6](https://doi.org/10.1090/S0002-9947-1984-0748845-8) and [the collar argument in the note](docs/TwoLink-Concordance.pdf#page=3). The proof above develops the surgery argument directly for the chosen quotient.
 
 | Result | Lean proof | Background |
 | --- | --- | --- |
@@ -48,7 +54,7 @@ Any two such links with the same number of components are smoothly concordant, w
 
 ## Future work
 
-The remaining work concerns the [surgery proof for the chosen quotient](TwoLink/External/Slicing.lean). It includes the bordism with its exterior marking, surgery on embedded spheres and the relative product theorem. The [radial collar calculation](TwoLink/External/Radial.lean) is proved. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) describe the mathematical content of each step.
+Construct the initial filling with its extending representation and establish the chart required after capping. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) describe the verified intermediate results.
 
 ## Check the proof
 

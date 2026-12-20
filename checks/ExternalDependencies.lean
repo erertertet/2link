@@ -8,6 +8,15 @@ unproved declarations in the proof terms.
 
 open TwoLink TwoLink.Algebra TwoLink.External
 
+-- The two endpoints and the unconditional steps in between.
+#print InitialFilling
+#print CapChart
+#check SurgerySpace.circle_step
+#check StableState.correct
+#check InitialFilling.correct
+#check every_two_link_is_slice_of_filling
+#check any_two_links_are_concordant_of_filling
+
 -- Discharged inputs.
 #check Published.okunSchreve
 #check Published.OS.invariantRings
@@ -520,3 +529,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Exterior.compact_core_filling
 #print axioms Exterior.path_connected
 #print axioms Exterior.fg
+
+#print axioms InitialFilling.marked
+#print axioms InitialFilling.correct
+#print axioms InitialFilling.slice
+#print axioms every_two_link_is_slice_of_filling
+#print axioms any_two_links_are_concordant_of_filling

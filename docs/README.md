@@ -7,7 +7,7 @@
 
 ## The main proof for the 4-sphere
 
-[Slice.lean](../TwoLink/Slice.lean) proves `exists_slicing_quotient` unconditionally and `every_two_link_is_slice_of_cochran` from the geometric criterion. The concordance corollary now follows from sliceness alone. The PDF describes an earlier proof. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements. Matching each remaining proposition to a result in the literature is part of the mathematical review.
+The [surgery proof](../TwoLink/External/SurgeryConclusion.lean) has two explicit inputs, `InitialFilling` and `CapChart`. [Slice.lean](../TwoLink/Slice.lean) also gives the earlier proof from Cochran's criterion alone. Both proofs use the unconditional quotient theorem, and concordance follows from sliceness alone. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements.
 
 ### 1. Division rings and matrix invertibility
 
@@ -37,9 +37,12 @@ For the homology calculation Lean proves [local degree-two vanishing on the ambi
 
 [`CochranCriterion`](../TwoLink/Reduction.lean) uses the epimorphism case of Tim Cochran, *Slice links in* $S^4$, §2 and Theorem 3.6. The input includes parametrizations and radial collars for the smooth fillings. The group quotient and the checks of [`SlicingGroup`](../TwoLink/SlicingGroup.lean) are internal to the Lean proof. They include finite presentation, normal generation, abelianization and the vanishing of $H_2(P;\mathbb Z)$, $H_3(P;\mathbb Z/2)$ and $H_4(P;\mathbb Z)$.
 
-The [surgery reduction](../TwoLink/External/Cochran.lean) checks how an epimorphism acts on a marked abelianization. In the [link-specific proof](../TwoLink/External/Slicing.lean), the trace is needed only for the concrete prime quotient. Lean proves the [kernel assertion of Hopf's exact sequence](../TwoLink/External/HurHopf.lean) from singular chains, [smooth general position in the disk exterior](../TwoLink/External/GPOutside.lean), and [nullhomotopy of maps from the two-sphere to the four-sphere](../TwoLink/External/SphereNull.lean). Together they yield [embedded sphere representatives](../TwoLink/External/SurgerySphere.lean) of all classes in the second homology of the marked exterior.
+The [direct proof](../TwoLink/External/SurgeryConclusion.lean) starts with an `InitialFilling`. This supplies disjoint collared balls in a simply connected smooth cobordism between two copies of the four-sphere, a stable frame on its interior and an extension of the particular prime projection across the exterior of the balls. Constructing this object remains open in Lean.
 
-The geometric inputs still include a trace with its marked filling, an orientation of the domain sphere, the relative homology and duality data, the framed surgery operation, and identification of the corrected cobordism with a product. The final transport to the standard ball by [radial inclusion](../TwoLink/External/Radial.lean) is proved.
+1. [Exterior connectivity and finite generation](../TwoLink/External/ExteriorConnected.lean) use local product charts and a compact core. The bottom map makes the extended homomorphism surjective. Its kernel is finitely normally generated because the quotient is finitely presented. [Circle surgeries](../TwoLink/External/SurgeryFinite.lean) kill precisely that kernel and preserve the filling.
+2. The [relative Thom argument](../TwoLink/External/Thom.lean) lifts each ambient second homology class to the exterior. The [Hopf kernel theorem](../TwoLink/External/HurHopf.lean), [smooth general position](../TwoLink/External/GPOutside.lean) and the framing give a [sphere with a tube](../TwoLink/External/SurgeryLift.lean) representing the class.
+3. [The geometric surgery](../TwoLink/External/SurgeryMiddle.lean) interchanges the factors of the common $S^2\times S^2$ shell. [Isotropy](../TwoLink/External/CrossIsotropic.lean) follows from the alternating diagonal class. [Cap products](../TwoLink/External/SingularCapFree.lean) give the meridian equation for every integral functional. The [integral descent](../TwoLink/External/SurgeryReduction.lean) therefore terminates, preserving the marking and killing the second homology of the cobordism.
+4. [Capping](../TwoLink/External/CapEndsProof.lean) gives a closed simply connected smooth five-manifold with zero second homology. The remaining `CapChart` input gives a chart off a point of its outgoing end. The [disk construction](../TwoLink/External/UncapSlice.lean) uses that chart to obtain smooth fillings with the original boundary parametrizations and a radial collar.
 
 ### 5. From slice disks to concordance
 
