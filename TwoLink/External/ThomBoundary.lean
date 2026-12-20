@@ -27,10 +27,11 @@ def swap : ((E 2 × ℝ) × E 2) ≃ₜ ((E 2 × E 2) × ℝ) :=
     (Homeomorph.prodAssoc _ _ _).symm
 
 include T in
-theorem boundary_chart (i : Fin m) (x : Sphere 2) :
-    Flat (range F.inclusion) (point F i x.val (sphere_subset_closedBall x.property)) ∧
-    Initial (range F.inclusion) (range V.incoming.endMap)
-      (point F i x.val (sphere_subset_closedBall x.property)) := by
+theorem boundary_model (i : Fin m) (x : Sphere 2) :
+    ∃ B : Model V.region (GP.clear F)
+        (point F i x.val (sphere_subset_closedBall x.property)) (E 2 × ℝ),
+      B.a.2 = 0 ∧ B.S = {u | 0 ≤ u.2} ∧
+      ∀ p h, (⟨B.e p,h⟩ : V.Space) ∈ range V.incoming.endMap ↔ p.1.2 = 0 := by
   let c := chartAt (E 2) x
   have hx : x ∈ c.source := mem_chart_source _ _
   let p := ((c x,(0 : ℝ)),(0 : E 2))
@@ -64,8 +65,16 @@ theorem boundary_chart (i : Fin m) (x : Sphere 2) :
       (point F i x.val (sphere_subset_closedBall x.property)) (E 2 × ℝ) :=
     ⟨e,p.1,he,hce,_,hconv,Eventually.of_forall
       (fun q => V.incoming.inside (d q).1 (d q).2),hoff⟩
+  exact ⟨B,rfl,rfl,fun q h => incoming_time V (d q) h⟩
+
+include T in
+theorem boundary_chart (i : Fin m) (x : Sphere 2) :
+    Flat (range F.inclusion) (point F i x.val (sphere_subset_closedBall x.property)) ∧
+    Initial (range F.inclusion) (range V.incoming.endMap)
+      (point F i x.val (sphere_subset_closedBall x.property)) := by
+  obtain ⟨B,ha,hs,he⟩ := boundary_model T F i x
   rw [range_inclusion]
-  exact ⟨B.flat,B.end_initial rfl rfl (fun q h => incoming_time V (d q) h)⟩
+  exact ⟨B.flat,B.end_initial ha hs he⟩
 
 include T in
 theorem flat_all (p : V.Space) (hp : p ∉ range F.inclusion) :

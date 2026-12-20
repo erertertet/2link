@@ -76,8 +76,8 @@ theorem local_disk {i : Fin m} {x : E 3} (hx : x ∈ closedBall (0 : E 3) 1)
   subst j
   exact ⟨u,hu',hs (by by_contra h; exact hd fun _ => h),he⟩
 
-theorem interior_flat {i : Fin m} {x : E 3} (hx : x ∈ ball (0 : E 3) 1) :
-    Flat (range F.inclusion) (point F i x (ball_subset_closedBall hx)) := by
+theorem interior_model {i : Fin m} {x : E 3} (hx : x ∈ ball (0 : E 3) 1) :
+    Nonempty (Model V.region (GP.clear F) (point F i x (ball_subset_closedBall hx)) (E 3)) := by
   let _ : IsManifold (𝓡 5) ∞ V.Y := V.smooth
   have hx' := ball_subset_closedBall hx
   obtain ⟨e,hs,he⟩ := straighten (F.smooth i x hx') (F.immersion i x hx')
@@ -90,9 +90,7 @@ theorem interior_flat {i : Fin m} {x : E 3} (hx : x ∈ ball (0 : E 3) 1) :
   have hP : ∀ᶠ u in 𝓝 x, (u,(0 : E 2)) ∈ e.source ∧ e (u,0) = F.disk i u :=
     ((continuous_id.prodMk continuous_const).continuousAt.eventually
       (e.open_source.eventually_mem hs)).and he
-  rw [range_inclusion]
-  refine (show Model V.region (GP.clear F) (point F i x hx') (E 3) from
-    ⟨e,x,hs,h₀,univ,convex_univ,?_,?_⟩).flat
+  refine ⟨⟨e,x,hs,h₀,univ,convex_univ,?_,?_⟩⟩
   · filter_upwards [hc.eventually (mem_interior_iff_mem_nhds.mp (F.interior i hx))]
       with p hp
     exact iff_of_true hp (mem_univ _)
@@ -109,5 +107,10 @@ theorem interior_flat {i : Fin m} {x : E 3} (hx : x ∈ ball (0 : E 3) 1) :
       by_contra hn
       obtain ⟨u,_,⟨hus,hue⟩,hu⟩ := hp hn
       exact h (congrArg Prod.snd (e.injOn hps hus (hue.trans hu).symm))
+
+theorem interior_flat {i : Fin m} {x : E 3} (hx : x ∈ ball (0 : E 3) 1) :
+    Flat (range F.inclusion) (point F i x (ball_subset_closedBall hx)) := by
+  rw [range_inclusion]
+  exact (interior_model (i := i) F hx).some.flat
 
 end TwoLink.External.Thom

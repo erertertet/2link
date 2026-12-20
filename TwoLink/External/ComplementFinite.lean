@@ -19,6 +19,7 @@ namespace TwoLink.External
 
 open Path.Homotopic.Quotient renaming mk → pathClass
 open FundamentalGroup
+open scoped Topology
 
 namespace FiniteCover
 
@@ -119,16 +120,18 @@ end FiniteCover
 
 /-- A compact source is enough. Its map must represent all based loop
 classes. There is no local regularity hypothesis on the source. -/
-theorem fg_of_compact_source {X Y : Type} [MetricSpace X] [PathConnectedSpace X]
+theorem fg_of_compact_source_nhds {X Y : Type} [MetricSpace X] [PathConnectedSpace X]
     [LocallyPathConnectedSpace X] [TopologicalSpace Y] [CompactSpace Y]
-    (h : ∀ x : X, ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ IsSimplyConnected V)
+    (h : ∀ x : X, ∃ V : Set X, V ∈ 𝓝 x ∧ IsSimplyConnected V)
     (f : C(Y,X)) (a : Y)
     (hl : ∀ p : Path (f a) (f a), ∃ q : Path a a, p.Homotopic (q.map f.continuous)) :
     Group.FG (FundamentalGroup X (f a)) := by
-  choose V ho hv hs using h
-  have hc : Set.range f ⊆ ⋃ x, V x := fun x _ => Set.mem_iUnion.mpr ⟨x,hv x⟩
+  choose V hv hs using h
+  have hc : Set.range f ⊆ ⋃ x, interior (V x) :=
+    fun x _ => Set.mem_iUnion.mpr ⟨x,mem_interior_iff_mem_nhds.mpr (hv x)⟩
   have hk := isCompact_range f.continuous
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric hk ho hc
+  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric hk
+    (fun _ => isOpen_interior) hc
   choose j hj using fun y => hball (f y) ⟨y,rfl⟩
   let U (y : Y) := pathComponentIn (Metric.ball (f y) (δ / 3)) (f y)
   have hy (y : Y) : f y ∈ Metric.ball (f y) (δ / 3) :=
@@ -145,12 +148,24 @@ theorem fg_of_compact_source {X Y : Type} [MetricSpace X] [PathConnectedSpace X]
     obtain ⟨y,hys,hyx⟩ := Set.mem_iUnion₂.mp (hcov ⟨x,rfl⟩)
     exact ⟨⟨y,hys⟩, hyx⟩
   · rintro i k ⟨x,hxi,hxk⟩ z hz
+    apply interior_subset
     apply hj
     rw [Metric.mem_ball]
     have hdist {t : X} {y : Y} (ht : t ∈ U y) : dist t (f y) < δ / 3 :=
       Metric.mem_ball.mp (pathComponentIn_subset ht)
     linarith [dist_triangle z (f k) (f i), dist_triangle (f k) x (f i),
       dist_comm x (f k), hdist hxi, hdist hxk, hdist hz]
+
+theorem fg_of_compact_source {X Y : Type} [MetricSpace X] [PathConnectedSpace X]
+    [LocallyPathConnectedSpace X] [TopologicalSpace Y] [CompactSpace Y]
+    (h : ∀ x : X, ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ IsSimplyConnected V)
+    (f : C(Y,X)) (a : Y)
+    (hl : ∀ p : Path (f a) (f a), ∃ q : Path a a, p.Homotopic (q.map f.continuous)) :
+    Group.FG (FundamentalGroup X (f a)) := by
+  apply fg_of_compact_source_nhds _ f a hl
+  intro x
+  obtain ⟨V,ho,hx,hs⟩ := h x
+  exact ⟨V,ho.mem_nhds hx,hs⟩
 
 /-- A chart ball gives a simply connected neighborhood, with no global
 topological assumption on the manifold. -/
@@ -174,8 +189,9 @@ def HasCompactCore (X : Type) [TopologicalSpace X] : Prop :=
   ∃ (K : Set X) (a : X) (g : C(X,X)), IsCompact K ∧ Set.range g ⊆ K ∧
     Nonempty (ContinuousMap.HomotopyRel (ContinuousMap.id X) g {a})
 
-theorem fg_of_compact_core {X : Type} [MetricSpace X] [PathConnectedSpace X]
-    (d : ℕ) [ChartedSpace (E d) X] (h : HasCompactCore X) (x : X) :
+theorem fg_of_compact_core_nhds {X : Type} [MetricSpace X] [PathConnectedSpace X]
+    [LocallyPathConnectedSpace X] (hn : ∀ x : X, ∃ V : Set X, V ∈ 𝓝 x ∧ IsSimplyConnected V)
+    (h : HasCompactCore X) (x : X) :
     Group.FG (FundamentalGroup X x) := by
   obtain ⟨K,a,g,hk,hr,⟨H⟩⟩ := h
   have ha : g a = a := (H.eq_snd 0 (Set.mem_singleton a)).symm.trans
@@ -183,9 +199,8 @@ theorem fg_of_compact_core {X : Type} [MetricSpace X] [PathConnectedSpace X]
   let b : K := ⟨a, hr ⟨a,ha⟩⟩
   let f : C(K,X) := ⟨Subtype.val, continuous_subtypeVal⟩
   have : CompactSpace K := isCompact_iff_compactSpace.mp hk
-  have : LocallyPathConnectedSpace X := ChartedSpace.locallyPathConnectedSpace (E d) X
   have hfg : Group.FG (FundamentalGroup X (f b)) := by
-    apply fg_of_compact_source (chart_neighborhood (d := d)) f b
+    apply fg_of_compact_source_nhds hn f b
     intro p
     let q : Path b b :=
       ⟨⟨fun t => ⟨g (p t), hr ⟨p t,rfl⟩⟩,
@@ -208,5 +223,14 @@ theorem fg_of_compact_core {X : Type} [MetricSpace X] [PathConnectedSpace X]
     exact hs ▸ p.target
   let e := fundamentalGroupMulEquivOfPathConnected (f b) x
   exact Group.fg_of_surjective (f := e.toMonoidHom) e.surjective
+
+theorem fg_of_compact_core {X : Type} [MetricSpace X] [PathConnectedSpace X]
+    (d : ℕ) [ChartedSpace (E d) X] (h : HasCompactCore X) (x : X) :
+    Group.FG (FundamentalGroup X x) := by
+  have : LocallyPathConnectedSpace X := ChartedSpace.locallyPathConnectedSpace (E d) X
+  apply fg_of_compact_core_nhds _ h x
+  intro y
+  obtain ⟨V,ho,hy,hs⟩ := chart_neighborhood (d := d) y
+  exact ⟨V,ho.mem_nhds hy,hs⟩
 
 end TwoLink.External

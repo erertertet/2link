@@ -472,3 +472,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.represents_loop
 #print axioms SurgerySpace.circle_outside
 #print axioms FrameTube.Product.StableOn.framedOn
+
+#print axioms Thom.interior_model
+#print axioms Thom.boundary_model
+#print axioms fg_of_compact_source_nhds
+#print axioms fg_of_compact_core_nhds
