@@ -62,6 +62,7 @@ public import TwoLink.External.SurgeryMiddle
 public import TwoLink.External.CrossSym
 public import TwoLink.External.SurgeryReduction
 public import TwoLink.External.FrameBridge
+public import TwoLink.External.SingularCapLift
 
 /-!
 # Results on the external inputs

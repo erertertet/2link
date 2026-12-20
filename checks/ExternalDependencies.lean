@@ -432,3 +432,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.Transition.flip_vector
 #print axioms FrameTube.Transition.extend_matrix
+
+#print axioms Singular.Cap.cap_d
+#print axioms Singular.Cap.split_kernel
+#print axioms Singular.Cap.representative
