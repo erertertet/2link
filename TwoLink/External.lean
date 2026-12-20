@@ -15,6 +15,7 @@ public import TwoLink.External.HigherHurDisk
 public import TwoLink.External.SardManifold
 public import TwoLink.External.EngulfCutoff
 public import TwoLink.External.EngulfPush
+public import TwoLink.External.RelativeBall
 
 /-!
 # Results on the external inputs

@@ -588,3 +588,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.Cutoff.kernel
 #print axioms Polar.Motion.of_compact_support
 #print axioms Engulf.push
+
+#print axioms RelativeSmooth.refine_map
+#print axioms RelativeSmooth.regularize_ball
