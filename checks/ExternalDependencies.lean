@@ -568,3 +568,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms HigherHur.null_two
 #print axioms HigherHur.null_three
 #print axioms HigherHur.null_four
+
+#print axioms Engulf.Grid.shift_limit
+#print axioms Engulf.Grid.shift_kernel
+#print axioms Engulf.Grid.shift_bound
