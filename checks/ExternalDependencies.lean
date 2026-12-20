@@ -66,3 +66,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.OS.Crossed.finite_decomposition
 #print axioms Published.OS.Crossed.ore
 #print axioms Published.OS.Crossed.clear
+
+#print axioms Polar.Disk.local_step
+#print axioms Polar.relativeDisk
+#print axioms Polar.roundPosition_of_commonBall

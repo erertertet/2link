@@ -6,6 +6,7 @@ public import TwoLink.External.SphereCochain
 public import TwoLink.External.PolarDifferential
 public import TwoLink.External.InnerBall
 public import TwoLink.External.OSOre
+public import TwoLink.External.DiskLinear
 
 /-!
 # Proofs and reductions for the five external inputs
@@ -39,8 +40,8 @@ theorem concordance_of_round_position (rings : Published.Ordered.InvariantRings)
 
 /-- Place the inner ball in standard coordinates, cut the disks, and
 glue the two collared cylinders. -/
-theorem punctureAndGlue_of_inner_ball (ball : Polar.CommonBall) (rel : Polar.RelativeDisk) :
+theorem punctureAndGlue_of_inner_ball (ball : Polar.CommonBall) :
     PunctureAndGlue :=
-  Polar.punctureAndGlue_of_round (Polar.roundPosition ball rel)
+  Polar.punctureAndGlue_of_round (Polar.roundPosition_of_commonBall ball)
 
 end TwoLink.External

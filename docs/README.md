@@ -41,7 +41,7 @@ The [surgery reduction](../TwoLink/External/Cochran.lean) checks how an epimorph
 
 [`PunctureAndGlue`](../TwoLink/Reduction.lean) assumes that two slice links admit a concordance with their specified endpoint maps. Section 3 of the concordance note describes the shared parametrized unlink, the inner ball and the gluing along collars. This step is needed only for concordance.
 
-The remaining geometric inputs are [a common parametrized inner ball and relative disk extension](../TwoLink/External/InnerBall.lean). The formal statement only requires the seam link to be fixed ahead of the two fillings. Lean transports the disks to round coordinates, proves [the interior immersion normal form](../TwoLink/External/NormalForm.lean), [punctures the fillings](../TwoLink/External/Polar.lean), and [glues the cylinders](../TwoLink/External/Glue.lean) with the prescribed endpoints.
+The remaining geometric input is [a common parametrized inner ball](../TwoLink/External/InnerBall.lean). Lean proves [relative disk extension](../TwoLink/External/DiskLinear.lean) by extending small deformations, reducing a chart to its derivative and factoring positive-determinant matrices. The formal statement only requires the seam link to be fixed ahead of the two fillings. Lean transports the disks to round coordinates, proves [the interior immersion normal form](../TwoLink/External/NormalForm.lean), [punctures the fillings](../TwoLink/External/Polar.lean), and [glues the cylinders](../TwoLink/External/Glue.lean) with the prescribed endpoints.
 
 ## Other routes and ambient manifolds
 
