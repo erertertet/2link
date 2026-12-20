@@ -977,3 +977,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Blocked.step
 #print axioms FibreBody.Blocked.nontrivial
 #print axioms FibreBody.blocked_of_not_slice
+
+#print axioms Morse.Normal.reflected
+#print axioms Morse.Revalue.unreflect
+#print axioms Morse.Normal.pass_raise
+#print axioms Morse.Swap.adjacent
