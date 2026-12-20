@@ -194,3 +194,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms sphere_two_four_null
 #print axioms GP.general_position
 #print axioms GP.sphere_embedding
+
+#print axioms Hur.realize
+#print axioms Hur.score_boundary
+#print axioms Hur.barScore_cocycle
+#print axioms Hur.prism

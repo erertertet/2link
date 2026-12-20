@@ -10,6 +10,7 @@ public import TwoLink.External.HurSweep
 public import TwoLink.External.GPCover
 public import TwoLink.External.SphereNull
 public import TwoLink.External.GPSmooth
+public import TwoLink.External.HurPrism
 
 /-!
 # Results on the external inputs
