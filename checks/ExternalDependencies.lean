@@ -622,3 +622,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.Mesh.collapse
 #print axioms Engulf.Mesh.thin_bad
 #print axioms Engulf.Mesh.thin_good
+
+#print axioms Meridian.attaching_maps
+#print axioms Meridian.classifier
