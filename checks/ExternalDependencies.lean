@@ -572,3 +572,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.Grid.shift_limit
 #print axioms Engulf.Grid.shift_kernel
 #print axioms Engulf.Grid.shift_bound
+
+#print axioms Milnor.orbit_diff
+#print axioms Milnor.vanishing
+#print axioms Milnor.prime_vanishing
