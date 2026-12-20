@@ -758,3 +758,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Shift.step
 
 #print axioms Morse.regular_band
+
+#print axioms Spin.root_choice
+#print axioms Spin.square
+#print axioms Spin.twice
