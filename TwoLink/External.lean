@@ -30,6 +30,7 @@ public import TwoLink.External.SpinCharacter
 public import TwoLink.External.ConnectComponents
 public import TwoLink.External.MorseHandleFace
 public import TwoLink.External.FibreStep
+public import TwoLink.External.MorseHandleSurgery
 
 /-!
 # Results on the external inputs

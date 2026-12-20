@@ -830,3 +830,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Family.realize
 #print axioms Meridian.Trace.Family.surgery
 #print axioms Meridian.Trace.Family.initial
+
+#print axioms Morse.Normal.surgery
+#print axioms Morse.Crossing.surgery_exterior
+#print axioms Morse.Crossing.surgery_insert
