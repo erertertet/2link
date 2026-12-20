@@ -906,3 +906,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Param.Shell.unique
 #print axioms Param.prescribed
 #print axioms Meridian.Trace.Family.slice
+
+#print axioms Curve.Slit.stable_arc
+#print axioms Curve.Slit.bypass
+#print axioms Curve.Tube.paired_or_flip
