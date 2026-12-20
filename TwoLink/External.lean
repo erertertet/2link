@@ -11,6 +11,7 @@ public import TwoLink.External.GPCover
 public import TwoLink.External.SphereNull
 public import TwoLink.External.GPSmooth
 public import TwoLink.External.HurPrism
+public import TwoLink.External.SingularSubdivision
 
 /-!
 # Results on the external inputs

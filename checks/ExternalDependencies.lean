@@ -199,3 +199,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Hur.score_boundary
 #print axioms Hur.barScore_cocycle
 #print axioms Hur.prism
+
+#print axioms TwoLink.Singular.d_sd
+#print axioms TwoLink.Singular.d_homotopy
