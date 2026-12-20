@@ -202,3 +202,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TwoLink.Singular.d_sd
 #print axioms TwoLink.Singular.d_homotopy
+
+#print axioms Hur.prism_chain
+#print axioms Hur.kernel_sphere
+#print axioms Hur.sphereClass_unit
+#print axioms Hur.hopfKernel
