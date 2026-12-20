@@ -810,3 +810,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FibreBody.Height.rimDiffeo
 #print axioms FibreBody.Height.near_top
+
+#print axioms Meridian.Trace.State.Sheet.Lift.injective
+#print axioms Meridian.Trace.State.Sheet.Lift.sheet
+#print axioms Meridian.Trace.State.Sheet.Lift.other
