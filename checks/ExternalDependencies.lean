@@ -993,3 +993,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.sort_step
 #print axioms FibreBody.Height.sort
 #print axioms FibreBody.Height.ordered
+
+#print axioms Curve.Orientation.standard
+#print axioms Curve.Axis.exists_axis
+#print axioms Curve.Axis.splice
+#print axioms Curve.Axis.ends
+#print axioms Curve.Tube.Bridge.ribbon

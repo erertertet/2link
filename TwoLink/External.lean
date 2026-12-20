@@ -20,6 +20,7 @@ public import TwoLink.External.FibreObstruction
 public import TwoLink.External.MorseOrderSwap
 public import TwoLink.External.SiteCritical
 public import TwoLink.External.MorseSorting
+public import TwoLink.External.CurveRibbon
 
 /-!
 # Results on the external inputs
