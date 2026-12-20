@@ -25,6 +25,8 @@ public import TwoLink.External.PunctureTrim
 public import TwoLink.External.ComplementProduct
 public import TwoLink.External.OSFlag
 public import TwoLink.External.OSIterated
+public import TwoLink.External.PunctureWidth
+public import TwoLink.External.PunctureDepth
 
 /-!
 # Proofs and reductions for the five external inputs

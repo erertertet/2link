@@ -135,3 +135,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.OS.complete
 #print axioms Published.OS.Complete.kernel_eq
 #print axioms Published.OS.Complete.layers
+
+#print axioms Puncture.exists_projection
+#print axioms Puncture.Projection.radius
+#print axioms Puncture.exists_width
+#print axioms Puncture.Projection.Background.good
+#print axioms Puncture.Projection.Background.hit
