@@ -931,3 +931,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.first_bridge
 #print axioms Curve.Tube.second_bridge
 #print axioms Curve.Tube.arc_disjoint
+
+#print axioms LevelFrame.Block.jac_ne
+#print axioms LevelFrame.Block.sign
+#print axioms LevelFrame.Block.change_jac
+#print axioms LevelFrame.Block.orientation
