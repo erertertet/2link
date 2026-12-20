@@ -616,3 +616,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.kills_product
 #print axioms Meridian.test
 #print axioms Meridian.normal
+
+#print axioms Engulf.Mesh.motion
+#print axioms Engulf.Mesh.joint
+#print axioms Engulf.Mesh.collapse
+#print axioms Engulf.Mesh.thin_bad
+#print axioms Engulf.Mesh.thin_good

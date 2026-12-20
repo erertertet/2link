@@ -22,6 +22,7 @@ public import TwoLink.External.EngulfThin
 public import TwoLink.External.MeridianAttach
 public import TwoLink.External.SardAt
 public import TwoLink.External.MilnorMeridian
+public import TwoLink.External.EngulfLattice
 
 /-!
 # Results on the external inputs
