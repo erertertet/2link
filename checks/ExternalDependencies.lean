@@ -165,3 +165,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms hasProductTube
 #print axioms linkGroup_meridional
 #print axioms complementFacts
+
+#print axioms TwoLink.Singular.d_triangle
+#print axioms TwoLink.Singular.d_tetrahedron
+#print axioms TwoLink.Singular.d_push
+#print axioms Hur.Horn.fill

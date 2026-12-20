@@ -1,6 +1,8 @@
 module
 
 public import TwoLink.External.Slicing
+public import TwoLink.External.SingularChains
+public import TwoLink.External.HurHorn
 
 /-!
 # Results on the external inputs
