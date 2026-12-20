@@ -22,15 +22,17 @@ namespace TwoLink.External.Polar
 open scoped ContDiff Topology NNReal
 open Function Set Filter Metric
 
-namespace AmbientChange
+namespace AmbientMotion
 
-def identity : AmbientChange where
+variable {n : ℕ}
+
+def identity : AmbientMotion n where
   map := Equiv.refl _
   smooth := contDiff_id
   inverse := contDiff_id
   fixed := ⟨0,zero_lt_one,fun _ _ => rfl⟩
 
-def symm (A : AmbientChange) : AmbientChange where
+def symm (A : AmbientMotion n) : AmbientMotion n where
   map := A.map.symm
   smooth := A.inverse
   inverse := A.smooth
@@ -39,7 +41,7 @@ def symm (A : AmbientChange) : AmbientChange where
     refine ⟨r,hr,fun x hx => A.map.injective ?_⟩
     rw [A.map.apply_symm_apply,h x hx]
 
-def trans (A B : AmbientChange) : AmbientChange where
+def trans (A B : AmbientMotion n) : AmbientMotion n where
   map := A.map.trans B.map
   smooth := B.smooth.comp A.smooth
   inverse := A.inverse.comp B.inverse
@@ -49,7 +51,7 @@ def trans (A B : AmbientChange) : AmbientChange where
     refine ⟨max a b,max_lt ha hb,fun x hx => ?_⟩
     rw [Equiv.trans_apply,h _ ((le_max_left _ _).trans hx),k _ ((le_max_right _ _).trans hx)]
 
-end AmbientChange
+end AmbientMotion
 
 namespace Disk
 
@@ -72,27 +74,29 @@ lemma smooth_inverse (hf : ContDiffAt ℝ ∞ f x) (hi : Injective (fderiv ℝ f
   exact eventually_map.mpr ((hg.and (hs.eventually_left_inverse)).mono
     (fun y hy => hy.1.trans hy.2.symm))
 
+variable {n : ℕ}
+
 /-- Use an explicit first-order tolerance, fixed independently of the disk. -/
-lemma small_change (u : E 5 → E 5) (hu : ContDiff ℝ ∞ u)
-    (h : ∀ x, ‖fderiv ℝ u x - ContinuousLinearMap.id ℝ (E 5)‖ < 1/2)
+lemma small_change [NeZero n] (u : E n → E n) (hu : ContDiff ℝ ∞ u)
+    (h : ∀ x, ‖fderiv ℝ u x - ContinuousLinearMap.id ℝ (E n)‖ < 1/2)
     (support : ∃ a : ℝ, a < 1 ∧ ∀ x, a ≤ ‖x‖ → u x = x) :
-    ∃ F : AmbientChange, (F.map : E 5 → E 5) = u := by
-  let I := ContinuousLinearEquiv.refl ℝ (E 5)
-  have approx : ApproximatesLinearOn u (I : E 5 →L[ℝ] E 5) univ (1/2) := by
+    ∃ F : AmbientMotion n, (F.map : E n → E n) = u := by
+  let I := ContinuousLinearEquiv.refl ℝ (E n)
+  have approx : ApproximatesLinearOn u (I : E n →L[ℝ] E n) univ (1/2) := by
     intro x hx y hy
     refine Convex.norm_image_sub_le_of_norm_fderiv_le' (fun z _ => hu.differentiable (by simp) z)
       (fun z _ => ?_) convex_univ hy hx
     simpa [I] using (h z).le
-  have c : Subsingleton (E 5) ∨ (1/2 : ℝ≥0) < ‖(I.symm : E 5 →L[ℝ] E 5)‖₊⁻¹ := by
+  have c : Subsingleton (E n) ∨ (1/2 : ℝ≥0) < ‖(I.symm : E n →L[ℝ] E n)‖₊⁻¹ := by
     right
-    change _ < ‖ContinuousLinearMap.id ℝ (E 5)‖₊⁻¹
+    change _ < ‖ContinuousLinearMap.id ℝ (E n)‖₊⁻¹
     rw [ContinuousLinearMap.nnNorm_id,inv_one]
     norm_num
   let e := approx.toHomeomorph u c
-  have he (x : E 5) : Injective (fderiv ℝ u x) := by
+  have he (x : E n) : Injective (fderiv ℝ u x) := by
     intro v w hv
     by_contra hn
-    have hs := (fderiv ℝ u x - ContinuousLinearMap.id ℝ (E 5)).le_opNorm (v-w)
+    have hs := (fderiv ℝ u x - ContinuousLinearMap.id ℝ (E n)).le_opNorm (v-w)
     change ‖fderiv ℝ u x (v-w) - (v-w)‖ ≤ _ at hs
     rw [map_sub,hv,
       sub_self,zero_sub,norm_neg] at hs
@@ -120,16 +124,16 @@ lemma partial_continuous {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
 /-- Uniform smallness of a compactly supported perturbation for all
 parameters sufficiently close to the identity slice. -/
 lemma small_family {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {u : P → E 5 → E 5} {K : Set (E 5)} {s : P} (hk : IsCompact K)
+    {u : P → E n → E n} {K : Set (E n)} {s : P} (hk : IsCompact K)
     (hid : u s = id) (hs : ∀ x, ContDiffAt ℝ ∞ (uncurry u) (s,x))
     (fixed : ∀ t x, x ∉ K → u t x = x) :
-    ∀ᶠ t in 𝓝 s, ∀ x, ‖fderiv ℝ (u t) x - ContinuousLinearMap.id ℝ (E 5)‖ < 1/2 := by
-  let U := {p : P × E 5 | ‖fderiv ℝ (u p.1) p.2 - ContinuousLinearMap.id ℝ (E 5)‖ < 1/2}
+    ∀ᶠ t in 𝓝 s, ∀ x, ‖fderiv ℝ (u t) x - ContinuousLinearMap.id ℝ (E n)‖ < 1/2 := by
+  let U := {p : P × E n | ‖fderiv ℝ (u p.1) p.2 - ContinuousLinearMap.id ℝ (E n)‖ < 1/2}
   have h : {s} ×ˢ K ⊆ interior U := by
     rintro ⟨t,y⟩ ⟨rfl : t = s,_⟩
     apply mem_interior_iff_mem_nhds.mpr
     have hc := ((partial_continuous (hs y)).sub
-      (continuousAt_const (y := ContinuousLinearMap.id ℝ (E 5)))).norm
+      (continuousAt_const (y := ContinuousLinearMap.id ℝ (E n)))).norm
     exact hc.preimage_mem_nhds (Iio_mem_nhds (by simp [hid]))
   obtain ⟨a,b,ha,_,as',bs,hb⟩ := generalized_tube_lemma isCompact_singleton hk
     isOpen_interior h
@@ -142,7 +146,7 @@ lemma small_family {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
   rw [he.fderiv_eq,fderiv_id]
   simp
 
-lemma fixed_outer {K : Set (E 5)} (h : IsCompact K) (hb : K ⊆ ball 0 1) :
+lemma fixed_outer {K : Set (E n)} (h : IsCompact K) (hb : K ⊆ ball 0 1) :
     ∃ a : ℝ, a < 1 ∧ ∀ y, a ≤ ‖y‖ → y ∉ K := by
   rcases K.eq_empty_or_nonempty with he | hn
   · exact ⟨0,zero_lt_one,fun _ _ => by simp [he]⟩
@@ -155,22 +159,22 @@ lemma fixed_outer {K : Set (E 5)} (h : IsCompact K) (hb : K ⊆ ball 0 1) :
 /-- A nearby member of a smooth family agrees with the initial member
 up to an ambient diffeomorphism on a closed subball. Only the initial
 member has to be an embedding on the open ball. -/
-theorem local_step {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    {F : P → E 5 → E 5} {S : Set P} {s : P} (hs : s ∈ S)
+theorem local_step [NeZero n] {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    {F : P → E n → E n} {S : Set P} {s : P} (hs : s ∈ S)
     {a R : ℝ} (ha : 0 < a) (hr : a < R)
-    (hf : ∀ t ∈ S, ∀ x ∈ ball (0 : E 5) R, ContDiffAt ℝ ∞ (uncurry F) (t,x))
-    (hi : InjOn (F s) (ball 0 R)) (hd : ∀ x ∈ ball (0 : E 5) R, Injective (fderiv ℝ (F s) x))
+    (hf : ∀ t ∈ S, ∀ x ∈ ball (0 : E n) R, ContDiffAt ℝ ∞ (uncurry F) (t,x))
+    (hi : InjOn (F s) (ball 0 R)) (hd : ∀ x ∈ ball (0 : E n) R, Injective (fderiv ℝ (F s) x))
     (hm : MapsTo (F s) (ball 0 R) (ball 0 1)) :
-    ∀ᶠ t in 𝓝[S] s, ∃ A : AmbientChange, ∀ x ∈ closedBall (0 : E 5) a, A.map (F s x) = F t x := by
+    ∀ᶠ t in 𝓝[S] s, ∃ A : AmbientMotion n, ∀ x ∈ closedBall (0 : E n) a, A.map (F s x) = F t x := by
   classical
   obtain ⟨b,hab,hb⟩ := exists_between hr
-  let φ : ContDiffBump (0 : E 5) := ⟨a,b,ha,hab⟩
-  let U := ball (0 : E 5) R
+  let φ : ContDiffBump (0 : E n) := ⟨a,b,ha,hab⟩
+  let U := ball (0 : E n) R
   let g := invFunOn (F s) U
   have hl : LeftInvOn g (F s) U := hi.leftInvOn_invFunOn
-  have hsf (x : E 5) (hx : x ∈ U) : ContDiffAt ℝ ∞ (F s) x :=
+  have hsf (x : E n) (hx : x ∈ U) : ContDiffAt ℝ ∞ (F s) x :=
     (hf s hs x hx).comp x (contDiffAt_const.prodMk contDiffAt_id)
-  have hg (x : E 5) (hx : x ∈ U) : ContDiffAt ℝ ∞ g (F s x) :=
+  have hg (x : E n) (hx : x ∈ U) : ContDiffAt ℝ ∞ g (F s x) :=
     smooth_inverse (hsf x hx) (hd x hx)
       ((isOpen_ball.eventually_mem hx).mono fun _ h => hl h)
   have ho : IsOpen (F s '' U) := by
@@ -186,9 +190,9 @@ theorem local_step {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
   have hk' : K ⊆ ball 0 1 := by
     rintro _ ⟨x,hx,rfl⟩
     exact hm (closedBall_subset_ball hb hx)
-  let u (t : P) (y : E 5) :=
+  let u (t : P) (y : E n) :=
     if y ∈ F s '' U then y + φ (g y) • (F t (g y) - y) else y
-  have fixed (t : P) (y : E 5) (hy : y ∉ K) : u t y = y := by
+  have fixed (t : P) (y : E n) (hy : y ∉ K) : u t y = y := by
     unfold u
     split
     · next h =>
@@ -206,16 +210,16 @@ theorem local_step {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
       rw [hl hx,sub_self,smul_zero,add_zero]
       rfl
     · rfl
-  have hc (t : P) (ht : t ∈ S) (y : E 5) : ContDiffAt ℝ ∞ (uncurry u) (t,y) := by
+  have hc (t : P) (ht : t ∈ S) (y : E n) : ContDiffAt ℝ ∞ (uncurry u) (t,y) := by
     by_cases h : y ∈ F s '' U
     · obtain ⟨x,hx,rfl⟩ := h
-      have hq : ContDiffAt ℝ ∞ (fun p : P × E 5 => g p.2) (t,F s x) :=
+      have hq : ContDiffAt ℝ ∞ (fun p : P × E n => g p.2) (t,F s x) :=
         ContDiffAt.comp (f := Prod.snd) (g := g) (t,F s x) (hg x hx) contDiffAt_snd
       have hft : ContDiffAt ℝ ∞ (uncurry F) (t,g (F s x)) := by
         rw [hl hx]
         exact hf t ht x hx
-      have hcomp : ContDiffAt ℝ ∞ (fun p : P × E 5 => F p.1 (g p.2)) (t,F s x) :=
-        ContDiffAt.comp (f := fun p : P × E 5 => (p.1,g p.2)) (g := uncurry F) (t,F s x)
+      have hcomp : ContDiffAt ℝ ∞ (fun p : P × E n => F p.1 (g p.2)) (t,F s x) :=
+        ContDiffAt.comp (f := fun p : P × E n => (p.1,g p.2)) (g := uncurry F) (t,F s x)
           hft (contDiffAt_fst.prodMk hq)
       apply (contDiffAt_snd.add ((φ.contDiff.contDiffAt.comp _ hq).smul
         (hcomp.sub contDiffAt_snd))).congr_of_eventuallyEq

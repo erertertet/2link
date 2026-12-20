@@ -35,11 +35,14 @@ structure BallChart where
 
 /-- An ambient diffeomorphism fixed on a neighborhood of the outer sphere
 and beyond. The inverse is required to be smooth as well. -/
-structure AmbientChange where
-  map : E 5 ≃ E 5
+structure AmbientMotion (n : ℕ) where
+  map : E n ≃ E n
   smooth : ContDiff ℝ ∞ map
   inverse : ContDiff ℝ ∞ map.symm
   fixed : ∃ a : ℝ, a < 1 ∧ ∀ x, a ≤ ‖x‖ → map x = x
+
+/-- The five-dimensional case for moving a ball in the slicing problem. -/
+abbrev AmbientChange := AmbientMotion 5
 
 /-- Local form of relative ambient extension for an oriented disk. -/
 def RelativeDisk : Prop :=
