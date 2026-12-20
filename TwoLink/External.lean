@@ -11,6 +11,7 @@ public import TwoLink.External.MorseStageCurve
 public import TwoLink.External.ParamSlice
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
+public import TwoLink.External.CurveTwist
 
 /-!
 # Results on the external inputs

@@ -940,3 +940,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.EndShift.strip
 #print axioms FibreBody.Height.plane_collar
 #print axioms Meridian.Trace.State.Sheet.level_orientation
+
+#print axioms Curve.rotate_smooth
+#print axioms Curve.Tube.family_smooth
+#print axioms Curve.Tube.family_inverse_smooth
+#print axioms Curve.Tube.twist_dehn
