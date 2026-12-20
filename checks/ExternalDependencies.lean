@@ -1180,3 +1180,12 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Obstruction.least
 #print axioms FibreBody.Height.Obstruction.Least.impossible
 #print axioms FibreBody.Height.resolve
+
+#print axioms Morse.Cancellation.Stripe.joint_exists
+#print axioms Morse.Cancellation.Stripe.Joint.bearing
+#print axioms Morse.Cancellation.Span.make
+#print axioms Morse.Cancellation.Span.band_smooth
+#print axioms Morse.Cancellation.Span.band_range
+#print axioms Morse.Cancellation.Span.band_time
+#print axioms Morse.Cancellation.Span.band_x
+#print axioms Morse.Cancellation.Span.band_v

@@ -5,6 +5,8 @@ public import TwoLink.External.MorseCancelWeight
 public import TwoLink.External.PeakDescent
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
+public import TwoLink.External.MorseCancelBearing
+public import TwoLink.External.MorseCancelSpanPartial
 
 /-!
 # Results on the external inputs
