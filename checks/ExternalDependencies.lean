@@ -1085,3 +1085,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Label.reduced_or_pair
 #print axioms FibreBody.Height.Minimal.reduced
 #print axioms FibreBody.Height.minimal_ordered
+
+#print axioms Morse.Track.read_smooth
+#print axioms Morse.Track.face
+#print axioms Morse.Passage.go_local
+#print axioms Morse.Track.change_smooth
+#print axioms Morse.Track.compare
+#print axioms Morse.Track.passage
