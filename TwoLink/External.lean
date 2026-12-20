@@ -2,6 +2,7 @@ module
 
 public import TwoLink.External.Slicing
 public import TwoLink.External.SurgeryConclusion
+public import TwoLink.External.EngulfCover
 
 /-!
 # Results on the external inputs

@@ -535,3 +535,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms InitialFilling.slice
 #print axioms every_two_link_is_slice_of_filling
 #print axioms any_two_links_are_concordant_of_filling
+
+#print axioms Engulf.exists_stretch
+#print axioms Engulf.Cell.transfer
+#print axioms Engulf.patch_of_cover
