@@ -743,3 +743,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms any_two_links_are_concordant_of_initial
 
 #print axioms Morse.relative
+
+#print axioms Morse.Shift.complete

@@ -57,6 +57,7 @@ public import TwoLink.External.MorsePerturb
 public import TwoLink.External.EngulfSweepCover
 public import TwoLink.External.EngulfConclusion
 public import TwoLink.External.MorseDistinct
+public import TwoLink.External.MorseFlowLocal
 
 /-!
 # Results on the external inputs
