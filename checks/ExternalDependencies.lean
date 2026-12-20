@@ -562,3 +562,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Milnor.projective
 #print axioms Milnor.exact_next
 #print axioms Milnor.resolution
+
+#print axioms Sard.critical_values_null
