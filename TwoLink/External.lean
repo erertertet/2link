@@ -13,6 +13,7 @@ public import TwoLink.External.GPSmooth
 public import TwoLink.External.HurPrism
 public import TwoLink.External.SingularSubdivision
 public import TwoLink.External.HurHopf
+public import TwoLink.External.GPOutside
 
 /-!
 # Results on the external inputs

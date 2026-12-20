@@ -207,3 +207,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Hur.kernel_sphere
 #print axioms Hur.sphereClass_unit
 #print axioms Hur.hopfKernel
+
+#print axioms GP.collar_open
+#print axioms GP.push_interior
+#print axioms GP.generalPosition
