@@ -564,3 +564,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Milnor.resolution
 
 #print axioms Sard.critical_values_null
+
+#print axioms HigherHur.null_two
+#print axioms HigherHur.null_three
+#print axioms HigherHur.null_four

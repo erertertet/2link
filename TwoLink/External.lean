@@ -8,6 +8,7 @@ public import TwoLink.External.HigherHurCycle
 public import TwoLink.External.SardChart
 public import TwoLink.External.MilnorResolution
 public import TwoLink.External.Sard
+public import TwoLink.External.HigherHurSphere
 
 /-!
 # Results on the external inputs
