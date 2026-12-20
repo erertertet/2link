@@ -9,8 +9,8 @@ public import TwoLink.ParafreeProof.Slice
 # A slicing quotient for every smooth two-link
 
 The complement computation and the construction of the prime quotient
-are unconditional. The two geometric conclusions in this file still
-use Cochran's epimorphism criterion.
+are unconditional. The last two theorems record the shorter deduction
+from Cochran's epimorphism criterion.
 -/
 
 @[expose] public section

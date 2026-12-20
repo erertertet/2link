@@ -39,7 +39,7 @@ def furniture(width, height, total):
         sheet.drawString(left + 8, baseline, "GEOMETRIC TOPOLOGY")
         sheet.setFillColor(SLATE)
         sheet.setFont("Helvetica", 8.4)
-        sheet.drawRightString(right, baseline, "19 DECEMBER 2026")
+        sheet.drawRightString(right, baseline, "20 DECEMBER 2026")
         sheet.setStrokeColor(HAIR)
         sheet.setLineWidth(.48)
         sheet.line(left, baseline - 8, right, baseline - 8)
@@ -66,7 +66,7 @@ def build():
     mb = content.pages[0].mediabox
     folios = furniture(float(mb.width), float(mb.height), len(content.pages))
     writer = PdfWriter()
-    writer.add_metadata({"/Title": TITLE, "/Subject": "A deduction from the strong parafree conjecture",
+    writer.add_metadata({"/Title": TITLE, "/Subject": "Smooth sliceness, concordance and verification in Lean",
                          "/Creator": "Typst and ReportLab"})
     for index, page in enumerate(content.pages):
         dest = writer.add_page(page)

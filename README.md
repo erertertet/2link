@@ -1,17 +1,26 @@
 # Every smooth 2-link in $S^4$ is slice
 
-**Main theorem.** Let $L$ be a smooth link of $m \ge 2$ two-spheres in $S^4$. Its components bound pairwise disjoint, smoothly embedded 3-balls in $D^5$ with the prescribed boundary parametrizations.
+**Main theorem.** For every $m \ge 2$, the components of an ordered smooth link of $m$ two-spheres in $S^4$ bound pairwise disjoint, smoothly embedded 3-balls in the standard $D^5$. The balls induce the prescribed parametrizations on their boundaries.
 
-**Formalization status.** The [Lean proof](TwoLink/External/EngulfConclusion.lean) is conditional on one construction. It needs disjoint 3-balls in a stably framed cobordism with a prescribed map on the fundamental group of their exterior. Lean has constructed disjoint smooth 3-manifolds there with the correct boundary and map. Their topology is the remaining issue.
+The [Lean proof](TwoLink/Theorem.lean) takes only the link and the bound on its number of components as arguments. The [definition of `SmoothlySlice`](TwoLink/Reduction.lean) requires the fillings to agree with the original embeddings on a common radial collar.
 
 ```lean
-theorem every_two_link_is_slice_of_initial
-    (initial : ∀ {m : ℕ}, 2 ≤ m → ∀ L : TwoLink m, Nonempty (InitialFilling L))
-    {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) : SmoothlySlice L :=
-  every_two_link_is_slice_of_filling initial capChart hm L
+theorem every_two_link_is_slice {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) :
+    SmoothlySlice L := by
+  by_contra hn
+  obtain ⟨B,h,hk⟩ := FibreBody.blocked_of_not_slice hm hn
+  exact FibreBody.Height.resolve (fun p => p.pair.cancel12) h hk
 ```
 
-The [definition of `SmoothlySlice`](TwoLink/Reduction.lean) requires each filling to agree with the given sphere embedding on a radial collar of the boundary.
+**Concordance.** Any two such links with the same number of components are smoothly concordant with the endpoint maps fixed.
+
+```lean
+theorem any_two_links_are_concordant {m : ℕ} (hm : 2 ≤ m) (L K : TwoLink m) :
+    Concordant L K :=
+  concordant_of_slice hm (every_two_link_is_slice hm L) (every_two_link_is_slice hm K)
+```
+
+The [concordance construction](TwoLink/External/PunctureBody.lean) punctures the fillings along a common parametrized unlink and glues the resulting cylinders. The [definition](TwoLink/Basic.lean) allows the height on each cylinder to have critical points.
 
 ## Proof roadmap
 
@@ -25,46 +34,38 @@ The proof constructs a quotient of the link group, realizes it by surgery on the
 
    $$H_2(P;\mathbb Z), \qquad H_3(P;\mathbb Z/2), \qquad H_4(P;\mathbb Z).$$
 
-6. **[Construct the meridian fibres](TwoLink/External/MeridianTrace.lean).** Attach disks to the classifying space of $P$ along the meridians. Extend the resulting map across the five-ball. Take smooth regular inverse images of the disk centres, retaining the prescribed radial collars. [Remove a small ball](TwoLink/External/MeridianHollow.lean) away from all the fibres to obtain a framed cobordism.
-7. **Obtain balls inside the cobordism (open in Lean).** The fibres can have extra closed components and nontrivial topology. The [tangential surgery calculation](TwoLink/External/MeridianSurgery.lean) describes how a compatible surgery changes one fibre and preserves the other fibres and the boundary data. A construction reducing all the fibres to balls is still needed.
+6. **[Construct the meridian fibres](TwoLink/External/MeridianTrace.lean).** Attach disks to the classifying space of $P$ along the meridians. Extend the map across the five-ball and take smooth regular inverse images of the disk centres, retaining the prescribed collars. [Join the components of each fibre](TwoLink/External/ConnectTrace.lean) and [remove a small ball](TwoLink/External/MeridianHollow.lean) away from the fibres.
+7. **[Turn the fibres into balls](TwoLink/External/PeakDescent.lean).** If a connected fibre cannot be reduced to a ball, choose such a fibre and a Morse height with as few critical points as possible. An adjacent pair of handles of indices 1 and 2 gives two marked circles on a regular level. Minimize their intersection rank among these choices. A [single crossing](TwoLink/External/MorseCancel12.lean) permits cancellation. Otherwise, [one surgery circle](TwoLink/External/PeakReduction.lean) lowers the rank for either of the two possible framings. This contradicts minimality. The [framing argument](TwoLink/External/FibreStep.lean) preserves the other fibres, so the procedure applies successively to all components.
 8. **[Correct the exterior group](TwoLink/External/SurgeryFinite.lean).** The exterior of such a filling is [path connected with finitely generated fundamental group](TwoLink/External/ExteriorConnected.lean). A [framed circle surgery](TwoLink/External/SurgeryCircleStep.lean) kills exactly the normal closure of one chosen element. Finite presentation of $P$ makes finitely many surgeries sufficient to obtain the required isomorphism with $P$.
 9. **[Remove the second homology](TwoLink/External/SurgeryReduction.lean).** Every integral class has a [framed sphere representative](TwoLink/External/SurgeryLift.lean) away from the filling disks. The [intersection pairing](TwoLink/External/CrossIsotropic.lean) and [cap product](TwoLink/External/SingularCapFree.lean) control torsion and free rank under surgery. The process terminates with $H_2=0$.
 10. **[Cap both ends](TwoLink/External/CapEndsProof.lean).** The result is a closed, simply connected smooth 5-manifold with $H_2=0$. [Engulfing](TwoLink/External/EngulfConclusion.lean) gives a smooth chart off a chosen point. [Straightening the cap and inverting the radial coordinate](TwoLink/External/UncapSlice.lean) then produces the required disks in $D^5$.
 
-The group argument builds on [Tursunbaev and Ignatev, §§3–4](https://arxiv.org/pdf/2612.22867v1#page=3). The slicing proof uses the cover construction directly. The [general rank comparison of Jaikin-Zapirain](docs/README.md#1-division-rings-and-matrix-invertibility) is no longer an input to this proof.
+The proof initially allows a change of boundary parametrization when it identifies each fibre with a ball. A [collar construction](TwoLink/External/ParamSlice.lean) restores the original parametrizations.
 
-## External inputs
+## External inputs and references
 
-The remaining hypothesis is the existence of an [`InitialFilling`](TwoLink/External/SurgeryConclusion.lean) for each link. This gives collared disjoint balls in a simply connected cobordism from $S^4$ to $S^4$ with stably framed interior. The prime projection must extend across their exterior. At this stage the cobordism can have nonzero second homology.
+Neither theorem takes an external result as a hypothesis. Lean proves the needed statements for the link and its chosen quotient. The references explain the mathematics behind the proof. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) distinguish the direct proof from earlier conditional deductions.
 
-The [meridian construction](TwoLink/External/MeridianRegular.lean) provides regular fibres for every link. The [marking argument](TwoLink/External/MeridianState.lean) proves that a parametrization of the resulting fibres by balls suffices to produce the required extension.
-
-The [shorter deduction](TwoLink/Slice.lean) uses [Cochran's criterion](TwoLink/Reduction.lean) as a single hypothesis. See [Cochran, §2 and Theorem 3.6](https://doi.org/10.1090/S0002-9947-1984-0748845-8) and [the collar argument in the note](docs/TwoLink-Concordance.pdf#page=3). The proof above develops the surgery argument directly for the chosen quotient.
-
-| Result | Lean proof | Background |
+| Step | Treatment in Lean | Background |
 | --- | --- | --- |
-| Complement group and meridians | [`complementFacts`](TwoLink/External/Complement.lean) | [Complement argument, §1](docs/TwoLink-Concordance.pdf#page=2) |
+| Division rings and matrix invertibility | [Direct construction for the prime quotient](TwoLink/External/UniversalMatrix.lean) | [Jaikin-Zapirain, Corollary 1.3](https://link.springer.com/article/10.1007/s00029-021-00691-w) gives a more general result |
 | Two-sided Novikov expansions | [`Published.okunSchreve`](TwoLink/External/OSProof.lean) | [Okun and Schreve, proof of Theorem 7.1](https://arxiv.org/pdf/2403.16102v3#page=14) |
-| Slicing quotient | [`exists_slicing_quotient`](TwoLink/Slice.lean) | [Group-theoretic construction, §§3–4](https://arxiv.org/pdf/2612.22867v1#page=3) |
+| Complement group and meridians | [`complementFacts`](TwoLink/External/Complement.lean) | [Complement argument, §1](docs/TwoLink-Concordance.pdf#page=2) |
+| Passage from the quotient to slice disks | [Direct construction for the chosen quotient](TwoLink/External/FibreObstruction.lean) | [Cochran, §2 and Theorem 3.6](https://doi.org/10.1090/S0002-9947-1984-0748845-8) |
 | Concordance from two fillings | [`concordant_of_slice`](TwoLink/External/PunctureBody.lean) | [Puncturing and gluing, §3](docs/TwoLink-Concordance.pdf#page=3) |
 
-## Concordance corollary
-
-Any two such links with the same number of components are smoothly concordant, with both endpoint maps fixed. Lean proves [`TwoLink.concordant_of_slice`](TwoLink/External/PunctureBody.lean) directly from the two fillings. The [construction in §3](docs/TwoLink-Concordance.pdf#page=3) punctures both families of fillings and joins the resulting cylinders along a common parametrized unlink.
-
-## Future work
-
-Complete step 7, then remove the `initial` argument from the slicing and concordance theorems. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) describe the verified intermediate results.
+The [slicing quotient](TwoLink/Slice.lean) builds on the covering argument in [Tursunbaev and Ignatev, §§3–4](https://arxiv.org/pdf/2612.22867v1#page=3). Lean constructs the covers and proves the required finite presentation and homology statements directly.
 
 ## Check the proof
 
-With [Elan](https://github.com/leanprover/elan) installed, run the following from the repository root. The project pins Lean and mathlib to v4.37.1.
+The project pins Lean and mathlib to v4.37.1. With [Elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
 
 ```sh
 lake exe cache get
 lake build TwoLink
 lake env lean checks/SliceDependencies.lean
 lake env lean checks/ExternalDependencies.lean
+lake env lean --run checks/Replay.lean
 ```
 
-The [main audit](checks/SliceDependencies.lean) and [external input audit](checks/ExternalDependencies.lean) print theorem signatures and axiom dependencies. The assumptions appear as arguments in the signatures. The proofs use only `propext`, `Classical.choice` and `Quot.sound`.
+The [main audit](checks/SliceDependencies.lean) checks both theorem types and prints their axiom dependencies. The [intermediate audit](checks/ExternalDependencies.lean) covers the steps of the proof. The [replay check](checks/Replay.lean) collects the transitive dependencies of both theorems, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and checks the proof terms again in an empty Lean kernel environment.

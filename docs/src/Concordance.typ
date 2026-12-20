@@ -67,7 +67,7 @@
     [*#source* #linebreak()#body])
 ]
 #note[
-  The two short proofs cite Tursunbaev and Ignatev (TI). The Lean proof derives TI's Theorem 1.1 from JZ and OS and proves finite presentation directly. See page 10 for the remaining hypotheses.
+  The two short proofs below cite Tursunbaev and Ignatev (TI). A separate Lean proof establishes smooth sliceness and concordance directly, with no external mathematical hypotheses. See page 10.
 ]
 #subhead[Common inputs]
 #dep[S][#link(st)[Stallings (1965), Theorem 3.4.]][_Homology and central series of groups._ The integral theorem identifies the nilpotent quotients of the complement group $G$ with those of a free group. Thus #box[$P=G \/ (inter.big_n gamma_n G)$] is finitely generated and parafree.]
@@ -272,11 +272,11 @@ Conjugation by $t$ thus permutes these finitely many conjugacy classes. If $r>0$
 
 #subhead[What the Lean project proves]
 #small[
-  *Group theory.* #raw("TwoLink.Algebra.theorem_1_1") derives both assertions of TI from explicit forms of JZ and OS. It proves $H_2(P;ZZ)=0$, $cd_ZZ P <= 2$ and, for nontrivial $P$, the normal cover of prime-power index for each prescribed prime.
+  *Group theory.* Lean constructs the common finite-prime quotient, proves finite presentation using two covers of coprime index and checks the homology needed for surgery. This proof uses ideas from TI, §§3-4.
 
-  *Slicing.* #raw("TwoLink.every_two_link_is_slice") uses JZ, OS, #raw("ComplementFacts") and #raw("CochranCriterion"). Lean constructs the quotient and the two finite covers, proves finite presentation and checks the homology required by Cochran. The proof draws on TI, §§3-4, without taking TI, FS or FH as hypotheses.
+  *Slicing.* #raw("TwoLink.every_two_link_is_slice") takes a smooth link and the bound $m >= 2$. Lean uses framed surgery and Morse cancellation to turn connected meridian fibres into balls. It corrects the exterior group, removes the ambient second homology and constructs the disks in the standard $D^5$.
 
-  *Concordance.* #raw("TwoLink.any_two_links_are_concordant") also assumes #raw("PunctureAndGlue") for the prescribed endpoints. These five inputs remain explicit. Lean checks the deduction from them.
+  *Concordance.* #raw("TwoLink.any_two_links_are_concordant") punctures two fillings and glues them with both endpoint parametrizations fixed. Neither theorem takes a paper result as a hypothesis.
 
-  *Short proofs.* The original routes A and B remain available as #raw("no_nonconcordant_pair_of_coherence") and #raw("no_nonconcordant_pair_of_fibering"). The appendix and the Lean proof differ in some intermediate arguments.
+  *Verification.* #raw("checks/SliceDependencies.lean") checks the two statements and reports the axioms. #raw("checks/Replay.lean") rechecks their dependencies in an empty kernel environment.
 ]

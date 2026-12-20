@@ -9,8 +9,9 @@ This route needs the expansion theorem and the topological
 inputs only. In particular it does not assume the parafree conjecture,
 a dimension theorem for free groups, or a coherence theorem.
 
-The original four-input signatures remain available. Their proofs are
-constant in the Jaikin-Zapirain argument.
+The earlier conditional slicing and concordance statements carry the
+suffix `_of_inputs`. Their proofs are constant in the Jaikin-Zapirain
+argument.
 -/
 
 @[expose] public section
@@ -77,7 +78,7 @@ theorem every_two_link_is_slice_of_expansion
     (primeProjection_surjective _) (prime_slicing_group_of_expansion os hm hG)
 
 /-- Compatibility with the original four-input statement. -/
-theorem every_two_link_is_slice
+theorem every_two_link_is_slice_of_inputs
     (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion)
     {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) : SmoothlySlice L :=
@@ -93,21 +94,21 @@ theorem any_two_links_are_concordant_of_expansion
 
 /-- Two links with the same number of components admit a smooth concordance
 with both endpoint maps prescribed, given the additional gluing input. -/
-theorem any_two_links_are_concordant
+theorem any_two_links_are_concordant_of_inputs
     (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion) (glue : PunctureAndGlue)
     {m : ℕ} (hm : 2 ≤ m) (L K : TwoLink m) : Concordant L K :=
   Function.const _ (any_two_links_are_concordant_of_expansion os top cochran glue hm L K) jz
 
-theorem no_nonconcordant_pair (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
+theorem no_nonconcordant_pair_of_inputs (jz : Published.JaikinZapirain) (os : Published.OkunSchreve)
     (top : ComplementFacts) (cochran : CochranCriterion) (glue : PunctureAndGlue) :
     ¬ Problem := by
   rintro ⟨_,hm,L,K,h⟩
-  exact h (any_two_links_are_concordant jz os top cochran glue hm L K)
+  exact h (any_two_links_are_concordant_of_inputs jz os top cochran glue hm L K)
 
-theorem no_geometrically_nonconcordant_pair (jz : Published.JaikinZapirain)
+theorem no_geometrically_nonconcordant_pair_of_inputs (jz : Published.JaikinZapirain)
     (os : Published.OkunSchreve) (top : ComplementFacts) (cochran : CochranCriterion)
     (glue : PunctureAndGlue) : ¬ GeometricProblem :=
-  fun h => no_nonconcordant_pair jz os top cochran glue h.toProblem
+  fun h => no_nonconcordant_pair_of_inputs jz os top cochran glue h.toProblem
 
 end TwoLink

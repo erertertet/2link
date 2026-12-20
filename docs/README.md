@@ -7,13 +7,13 @@
 
 ## The main proof for the 4-sphere
 
-The [surgery proof](../TwoLink/External/EngulfConclusion.lean) has one explicit input, `InitialFilling`. [Slice.lean](../TwoLink/Slice.lean) also gives the earlier proof from Cochran's criterion alone. Both proofs use the unconditional quotient theorem, and concordance follows from sliceness alone. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements.
+[Theorem.lean](../TwoLink/Theorem.lean) proves `TwoLink.every_two_link_is_slice` and `TwoLink.any_two_links_are_concordant` for every finite number of components $m \ge 2$. The [signature checks](../checks/SliceDependencies.lean) require both results with no mathematical inputs beyond the links and the bound on $m$. The [kernel replay](../checks/Replay.lean) follows their dependencies through the project and mathlib. The earlier conditional versions have the suffix `_of_inputs`.
 
 ### 1. Division rings and matrix invertibility
 
 The slicing proof uses a special feature of its quotient $P$. Finite $p$-groups separate points of $P$ for every prime $p$. This gives a [bi-invariant order](../TwoLink/External/UniversalOrder.lean) on $P$. The [ordered series construction](../TwoLink/External/UniversalSeries.lean) then provides a Linnell division ring over each prime field. [Augmentation.invertible](../TwoLink/External/UniversalMatrix.lean) uses a Novikov expansion of a normalized left kernel vector and the regular representation of a finite $p$-group to prove invertibility. A second use of expansion gives the inverse matrix rows. The two applications may choose different levels of the tower.
 
-[`Published.JaikinZapirain`](../TwoLink/ParafreeProof/Linnell.lean) states the existence of a universal Linnell division ring for a finitely generated RFRS group over a prime field. The original [rank comparison argument](../TwoLink/ParafreeProof/Inputs.lean) and the separate [dimension theorem](../TwoLink/ParafreeProof/Dimension.lean) retain this hypothesis. The new slicing proof bypasses it. The old theorem `every_two_link_is_slice` accepts the same four arguments for compatibility.
+[`Published.JaikinZapirain`](../TwoLink/ParafreeProof/Linnell.lean) states the existence of a universal Linnell division ring for a finitely generated RFRS group over a prime field. The original [rank comparison argument](../TwoLink/ParafreeProof/Inputs.lean) and the separate [dimension theorem](../TwoLink/ParafreeProof/Dimension.lean) retain this hypothesis. The main slicing proof uses the direct matrix argument.
 
 The reference is Andrei Jaikin-Zapirain, [*The universality of Hughes-free division rings*](https://link.springer.com/article/10.1007/s00029-021-00691-w), Corollary 1.3. For the formulation using Linnell independence, see Okun and Schreve, §3.
 
@@ -37,9 +37,24 @@ For the homology calculation Lean proves [local degree-two vanishing on the ambi
 
 [`CochranCriterion`](../TwoLink/Reduction.lean) uses the epimorphism case of Tim Cochran, *Slice links in* $S^4$, §2 and Theorem 3.6. The input includes parametrizations and radial collars for the smooth fillings. The group quotient and the checks of [`SlicingGroup`](../TwoLink/SlicingGroup.lean) are internal to the Lean proof. They include finite presentation, normal generation, abelianization and the vanishing of $H_2(P;\mathbb Z)$, $H_3(P;\mathbb Z/2)$ and $H_4(P;\mathbb Z)$.
 
-The [direct proof](../TwoLink/External/SurgeryConclusion.lean) starts with an `InitialFilling`. This supplies disjoint collared balls in a simply connected smooth cobordism between two copies of the four-sphere, a stable frame on its interior and an extension of the particular prime projection across the exterior of the balls.
+The main proof constructs fillings for the prime projection directly. It first works with a simply connected smooth cobordism between two copies of the four-sphere, a stable frame on its interior and a map on the exterior of its marked fibres. The [surgery argument](../TwoLink/External/SurgeryConclusion.lean) applies once those fibres are balls.
 
-Lean constructs a [classifying map](../TwoLink/External/MilnorClassify.lean) and attaches meridian disks. [Simple connectivity](../TwoLink/External/MeridianGroup.lean), [homology vanishing](../TwoLink/External/MeridianHomology.lean) and [extension over the ball](../TwoLink/External/MeridianExtend.lean) lead to [smooth regular fibres](../TwoLink/External/MeridianTrace.lean). [Puncturing away from those fibres](../TwoLink/External/MeridianHollow.lean) gives a cobordism. The outstanding step is to turn the fibres into parametrized 3-balls. [Circle surgery along a fibre](../TwoLink/External/MeridianSurgery.lean) has been verified under an explicit matching condition on the framing. [The exterior marking](../TwoLink/External/MeridianState.lean) follows whenever the fibres become balls.
+#### Constructing and resolving the fibres
+
+Lean constructs a [classifying map](../TwoLink/External/MilnorClassify.lean) and attaches meridian disks. [Simple connectivity](../TwoLink/External/MeridianGroup.lean), [homology vanishing](../TwoLink/External/MeridianHomology.lean) and [extension over the ball](../TwoLink/External/MeridianExtend.lean) lead to [smooth regular fibres](../TwoLink/External/MeridianTrace.lean). A [local modification](../TwoLink/External/ConnectTrace.lean) joins components of each fibre. [Puncturing away from those fibres](../TwoLink/External/MeridianHollow.lean) gives the cobordism.
+
+Suppose the link is not slice. The [obstruction argument](../TwoLink/External/FibreObstruction.lean) supplies a connected fibre that cannot be turned into a ball while preserving the other domains and the marking. A [framing calculation](../TwoLink/External/SpinSite.lean) permits at least one of two adjacent framings on any chosen surgery circle. [Realizing the surgery](../TwoLink/External/FibreStep.lean) must preserve the obstruction for at least one choice.
+
+Choose an obstructed connected fibre and a [Morse height](../TwoLink/External/MorseRim.lean) minimizing the number of critical points. A [single critical point](../TwoLink/External/MorseBall.lean) already gives a ball. Otherwise, [sorting the handles](../TwoLink/External/MorseSorting.lean) and [cancelling extra extrema](../TwoLink/External/MorseCancel01.lean) give an [adjacent pair of indices 1 and 2](../TwoLink/External/PeakStart.lean). On an intermediate regular surface, the belt circle and attaching circle are nonseparating and transverse.
+
+Among all such marked pairs at the minimum, choose one with least [intersection rank](../TwoLink/External/PeakReduction.lean). For $n$ intersection points the rank is $0$ at $n=1$, $1$ at $n=0$, and $n$ for $n>1$. A [single crossing](../TwoLink/External/MorseCancel12.lean) permits cancellation, contradicting the first minimum. In every other case the [curve argument](../TwoLink/External/CurveReduction.lean) supplies one surgery circle that works for both possible framings.
+
+- In the [twisted framing](../TwoLink/External/PeakTwisted.lean), the critical points persist. The attaching circle undergoes a Dehn twist that lowers the rank.
+- In the [level framing](../TwoLink/External/PeakRound.lean), a new two-handle and a new one-handle appear. The new one-handle cancels the old two-handle, leaving a lower pair with smaller rank.
+
+[Minimization](../TwoLink/External/PeakDescent.lean) now rules out any such obstruction. [Finite induction](../TwoLink/External/FibreParam.lean) produces all the balls while allowing a diffeomorphism of each boundary sphere. After the construction below, [a collar argument](../TwoLink/External/ParamSlice.lean) recovers the prescribed parametrizations.
+
+#### From a marked filling to the standard five-ball
 
 1. [Exterior connectivity and finite generation](../TwoLink/External/ExteriorConnected.lean) use local product charts and a compact core. The bottom map makes the extended homomorphism surjective. Its kernel is finitely normally generated because the quotient is finitely presented. [Circle surgeries](../TwoLink/External/SurgeryFinite.lean) kill precisely that kernel and preserve the filling.
 2. The [relative Thom argument](../TwoLink/External/Thom.lean) lifts each ambient second homology class to the exterior. The [Hopf kernel theorem](../TwoLink/External/HurHopf.lean), [smooth general position](../TwoLink/External/GPOutside.lean) and the framing give a [sphere with a tube](../TwoLink/External/SurgeryLift.lean) representing the class.
