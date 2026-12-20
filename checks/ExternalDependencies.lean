@@ -785,3 +785,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.State.compatible_or_twisted
 #print axioms SurgerySpace.Site.twisted
 #print axioms FibreBody.Site.twisted
+
+#print axioms Morse.Normal.wallModel
+#print axioms Morse.Normal.small_product

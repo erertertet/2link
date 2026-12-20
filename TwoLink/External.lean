@@ -18,6 +18,7 @@ public import TwoLink.External.FibreSurgery
 public import TwoLink.External.FibreUniform
 public import TwoLink.External.SpinSite
 public import TwoLink.External.SpinFibre
+public import TwoLink.External.MorseHandle
 
 /-!
 # Results on the external inputs
