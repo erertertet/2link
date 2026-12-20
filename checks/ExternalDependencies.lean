@@ -178,3 +178,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.classOf_surjective
 #print axioms TwoLink.Singular.push_classOf
 #print axioms TwoLink.Singular.class_eq_iff
+
+#print axioms Hur.Spherical.add
+#print axioms Hur.Spherical.neg
+#print axioms Hur.score_tetra
+#print axioms Hur.Sweep.quotient

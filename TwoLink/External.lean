@@ -5,6 +5,8 @@ public import TwoLink.External.SingularChains
 public import TwoLink.External.HurHorn
 public import TwoLink.External.SphereTriangle
 public import TwoLink.External.SingularClasses
+public import TwoLink.External.HurSphere
+public import TwoLink.External.HurSweep
 
 /-!
 # Results on the external inputs
