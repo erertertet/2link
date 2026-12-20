@@ -11,6 +11,8 @@ public import TwoLink.External.CurveRegion
 public import TwoLink.External.FibreParam
 public import TwoLink.External.CurvePath
 public import TwoLink.External.ParamAnchor
+public import TwoLink.External.MorseBallCenter
+public import TwoLink.External.MorseBallProfile
 
 /-!
 # Results on the external inputs

@@ -863,3 +863,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Param.fill_reg
 #print axioms Param.collar
 #print axioms Param.anchor
+
+#print axioms FibreBody.Height.center_exists
+#print axioms FibreBody.Height.Center.low
+#print axioms FibreBody.Height.Profile.exists_profile
