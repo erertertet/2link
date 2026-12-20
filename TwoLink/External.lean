@@ -28,6 +28,7 @@ public import TwoLink.External.MorseRimTop
 public import TwoLink.External.FibreResult
 public import TwoLink.External.SpinCharacter
 public import TwoLink.External.ConnectComponents
+public import TwoLink.External.MorseHandleFace
 
 /-!
 # Results on the external inputs

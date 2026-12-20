@@ -822,3 +822,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.pieces_finite
 #print axioms Meridian.Trace.part_connected_iff
 #print axioms Meridian.Trace.split_points
+
+#print axioms Morse.Hyperbola.cap_flip
+#print axioms Morse.Hyperbola.cap_flip_reverse
+#print axioms Morse.Face.tube
