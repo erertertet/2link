@@ -323,3 +323,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms GP.general_position_of_le
 #print axioms GP.circle_position
 #print axioms GP.circle_embedding
+
+#print axioms TwoLink.Singular.finite_inclusion
+#print axioms TwoLink.Singular.finite_homology
