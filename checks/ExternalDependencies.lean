@@ -42,6 +42,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #check LocalCochain.sphere_four
 #check complementFacts_of_homology
 #check cochran_of_surgery
+#check surgery_sphere
+#check correct_on_sphere
 #check slice_of_prime_surgery
 #print axioms simplyConnected_sphere
 #print axioms ProductTube.connected
@@ -214,3 +216,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TwoLink.Singular.small_representative
 #print axioms TwoLink.Singular.small_filling
+
+#print axioms sphere_h₂_zero
+#print axioms prime_representative
+#print axioms surgery_sphere
+#print axioms correct_on_sphere
+#print axioms product_of_endTheory
