@@ -741,3 +741,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms InitialFilling.smoothlySlice
 #print axioms every_two_link_is_slice_of_initial
 #print axioms any_two_links_are_concordant_of_initial
+
+#print axioms Morse.relative
