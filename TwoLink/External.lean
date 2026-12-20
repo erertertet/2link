@@ -70,6 +70,7 @@ public import TwoLink.External.FrameCircle
 public import TwoLink.External.SingularCapFree
 public import TwoLink.External.SurgeryLoop
 public import TwoLink.External.FrameCircleOutside
+public import TwoLink.External.SurgeryCircleStep
 
 /-!
 # Results on the external inputs

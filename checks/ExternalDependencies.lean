@@ -477,3 +477,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Thom.boundary_model
 #print axioms fg_of_compact_source_nhds
 #print axioms fg_of_compact_core_nhds
+
+#print axioms SurgerySpace.Domain.extend
+#print axioms SurgerySpace.Domain.restrict
+#print axioms SurgerySpace.Domain.circle_group
+#print axioms SurgerySpace.Site.simple_circle
+#print axioms SurgerySpace.Site.kill
+#print axioms SurgerySpace.circle_step
