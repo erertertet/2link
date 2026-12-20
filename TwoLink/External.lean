@@ -45,6 +45,7 @@ public import TwoLink.External.SingularLocalPatch
 public import TwoLink.External.DiagPair
 public import TwoLink.External.SurgeryCollar
 public import TwoLink.External.DiagCharts
+public import TwoLink.External.SingularLocalOrientation
 
 /-!
 # Results on the external inputs

@@ -358,3 +358,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Diag.index_surjective
 #print axioms Diag.Chart.small_square
 #print axioms Diag.Chart.projection_val
+
+#print axioms TwoLink.Singular.Local.Generator.transition
+#print axioms TwoLink.Singular.Local.orient
+#print axioms TwoLink.Singular.Local.fundamental
