@@ -227,3 +227,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Cover.δ_eq_zero
 #print axioms TwoLink.Singular.Cover.sum_eq_zero
 #print axioms TwoLink.Singular.Cover.equiv
+
+#print axioms FrameTube.Stable.comp
+#print axioms FrameTube.Germ.exists_positive
+#print axioms FrameTube.Germ.derivative
