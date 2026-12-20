@@ -781,3 +781,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms thick_injective
 #print axioms Meridian.Trace.State.Sheet.thicken_immersion
 #print axioms Meridian.Trace.State.Sheet.at_site
+
+#print axioms Meridian.Trace.State.compatible_or_twisted
+#print axioms SurgerySpace.Site.twisted
+#print axioms FibreBody.Site.twisted
