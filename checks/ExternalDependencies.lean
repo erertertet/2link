@@ -484,3 +484,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Site.simple_circle
 #print axioms SurgerySpace.Site.kill
 #print axioms SurgerySpace.circle_step
+
+#print axioms Uncap.extend
+#print axioms Uncap.standard
+#print axioms Uncap.straighten
+#print axioms Uncap.invert_regular
+#print axioms Uncap.ray_regular
+#print axioms Uncap.ray_injective
