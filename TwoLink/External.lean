@@ -1,19 +1,14 @@
 module
 
-public import TwoLink.External.ConnectRoute
-public import TwoLink.External.FibreStep
-public import TwoLink.External.MorseHandleEnds
-public import TwoLink.External.MorseRimTop
-public import TwoLink.External.Slicing
-public import TwoLink.External.SpinParity
-public import TwoLink.External.MorseFlowCollar
-public import TwoLink.External.CurveRegion
-public import TwoLink.External.FibreParam
+public import TwoLink.External.ConnectMarker
 public import TwoLink.External.CurvePath
-public import TwoLink.External.ParamAnchor
+public import TwoLink.External.FibreParam
 public import TwoLink.External.MorseBallCenter
 public import TwoLink.External.MorseBallProfile
-public import TwoLink.External.ConnectMarker
+public import TwoLink.External.MorseHandleEnds
+public import TwoLink.External.ParamStraight
+public import TwoLink.External.Slicing
+public import TwoLink.External.SpinParity
 
 /-!
 # Results on the external inputs

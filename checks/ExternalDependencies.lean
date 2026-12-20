@@ -873,3 +873,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Connect.smooth_arc
 #print axioms Meridian.Trace.Ends.arc
 #print axioms Meridian.Trace.Ends.Arc.relative
+
+#print axioms Param.level_deriv
+#print axioms Param.uniform
+#print axioms Param.Anchored.straight
