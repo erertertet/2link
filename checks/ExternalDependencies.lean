@@ -666,3 +666,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms RegularLevel.seed
 #print axioms RegularLevel.inverse_near_compact
 #print axioms RegularLevel.exact_lift
+
+#print axioms smoothProductTube
+#print axioms ProductTube.smoothInv
+#print axioms ProductTube.localDiffeo

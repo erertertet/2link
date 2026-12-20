@@ -34,6 +34,7 @@ public import TwoLink.External.EngulfCompose
 public import TwoLink.External.RegularLevel
 public import TwoLink.External.MeridianPerturb
 public import TwoLink.External.RegularNormalize
+public import TwoLink.External.SmoothProductTube
 
 /-!
 # Results on the external inputs
