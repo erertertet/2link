@@ -70,3 +70,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Polar.Disk.local_step
 #print axioms Polar.relativeDisk
 #print axioms Polar.roundPosition_of_commonBall
+
+#print axioms Published.OS.clear_expansion
+#print axioms Published.OS.expand_inv
+#print axioms Published.OS.Layers.Has.inv
+#print axioms Published.OS.expand_sum_coeff

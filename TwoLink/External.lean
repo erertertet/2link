@@ -7,6 +7,7 @@ public import TwoLink.External.PolarDifferential
 public import TwoLink.External.InnerBall
 public import TwoLink.External.OSOre
 public import TwoLink.External.DiskLinear
+public import TwoLink.External.OSLeading
 
 /-!
 # Proofs and reductions for the five external inputs
