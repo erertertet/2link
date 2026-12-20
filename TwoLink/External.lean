@@ -7,6 +7,7 @@ public import TwoLink.External.MorseFlowLocal
 public import TwoLink.External.SardManifold
 public import TwoLink.External.Slicing
 public import TwoLink.External.MorseFlowStep
+public import TwoLink.External.MorseFlow
 
 /-!
 # Results on the external inputs

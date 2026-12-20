@@ -756,3 +756,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Morse.Shift.graph_local
 #print axioms Morse.Shift.step
+
+#print axioms Morse.regular_band
