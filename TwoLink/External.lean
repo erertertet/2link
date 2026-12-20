@@ -21,6 +21,8 @@ public import TwoLink.External.MorseOrderSwap
 public import TwoLink.External.SiteCritical
 public import TwoLink.External.MorseSorting
 public import TwoLink.External.CurveRibbon
+public import TwoLink.External.MorsePassageTrans
+public import TwoLink.External.MorsePassageTwist
 
 /-!
 # Results on the external inputs

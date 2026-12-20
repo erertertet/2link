@@ -999,3 +999,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Axis.splice
 #print axioms Curve.Axis.ends
 #print axioms Curve.Tube.Bridge.ribbon
+
+#print axioms Morse.Passage.exists_passage
+#print axioms Morse.Passage.trans_e
+#print axioms Morse.Passage.twisted
+#print axioms Morse.Passage.twist_e
