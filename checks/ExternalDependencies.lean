@@ -257,3 +257,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.straighten
 #print axioms FrameTube.complete_frame
+
+#print axioms Thom.align
+#print axioms Thom.Box.patch
+#print axioms Thom.criterion
+#print axioms Thom.Box.initial
