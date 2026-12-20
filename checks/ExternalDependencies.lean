@@ -545,3 +545,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Milnor.quotient_cover
 #print axioms Milnor.group
 #print axioms Milnor.group_lift
+
+#print axioms HigherHur.Table.symmetry
+#print axioms HigherHur.Table.alternating
+#print axioms HigherHur.Based.horn
+#print axioms HigherHur.Based.caps_of_zero

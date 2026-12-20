@@ -4,6 +4,7 @@ public import TwoLink.External.Slicing
 public import TwoLink.External.SurgeryConclusion
 public import TwoLink.External.EngulfCover
 public import TwoLink.External.MilnorCover
+public import TwoLink.External.HigherHurCycle
 
 /-!
 # Results on the external inputs
