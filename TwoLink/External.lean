@@ -10,6 +10,7 @@ public import TwoLink.External.MorseFlowStep
 public import TwoLink.External.MorseFlow
 public import TwoLink.External.SpinRoot
 public import TwoLink.External.SpinTwice
+public import TwoLink.External.FibreInitial
 
 /-!
 # Results on the external inputs

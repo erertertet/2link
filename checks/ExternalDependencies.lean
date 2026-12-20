@@ -762,3 +762,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Spin.root_choice
 #print axioms Spin.square
 #print axioms Spin.twice
+
+#print axioms Meridian.Trace.State.slice_of_balls
+#print axioms Meridian.Trace.part_frontier
+#print axioms Meridian.Trace.Hole.sheet
+#print axioms Meridian.Trace.family
