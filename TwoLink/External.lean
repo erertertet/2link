@@ -37,6 +37,7 @@ public import TwoLink.External.BandInverse
 public import TwoLink.External.MorseAcross
 public import TwoLink.External.MorseCancelLowEnd
 public import TwoLink.External.MorseCancel01
+public import TwoLink.External.MorsePeakOnce
 
 /-!
 # Results on the external inputs

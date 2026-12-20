@@ -1132,3 +1132,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.remove_pair_eq
 #print axioms Morse.Stage.cancel01
 #print axioms Morse.Stage.Consecutive.cancel01
+
+#print axioms Curve.Tube.Transverse.congr
+#print axioms Curve.Tube.Transverse.finite
+#print axioms Morse.Passage.perturb
+#print axioms Curve.Tube.Transverse.nonseparating
