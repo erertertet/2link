@@ -372,3 +372,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.exterior_group
 #print axioms SurgerySpace.Tube.exterior_simple
 #print axioms SurgerySpace.Tube.fill_simple
+
+#print axioms Diag.diagonal_vanish
+#print axioms Diag.Chart.small_section
+#print axioms Diag.Chart.orient
