@@ -44,6 +44,7 @@ public import TwoLink.External.MeridianTraceAtlas
 public import TwoLink.External.EngulfSweepMotion
 public import TwoLink.External.EngulfSweepPoint
 public import TwoLink.External.EngulfSweepArc
+public import TwoLink.External.EngulfHomSide
 
 /-!
 # Results on the external inputs

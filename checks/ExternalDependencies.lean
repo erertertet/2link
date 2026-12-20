@@ -697,3 +697,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.Sweep.Family.push
 #print axioms Engulf.add_point
 #print axioms Engulf.Sweep.Arc.engulf
+
+#print axioms Engulf.Sweep.prism_fill
+#print axioms Engulf.Sweep.continuous_move
