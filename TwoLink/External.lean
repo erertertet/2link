@@ -51,6 +51,7 @@ public import TwoLink.External.MeridianState
 public import TwoLink.External.EngulfHomSmooth
 public import TwoLink.External.EngulfSweepSheet
 public import TwoLink.External.MeridianSurgery
+public import TwoLink.External.EngulfHomotopy
 
 /-!
 # Results on the external inputs

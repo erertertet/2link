@@ -722,3 +722,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.State.Tangent.surgery
 #print axioms Meridian.Trace.State.Tangent.changed
 #print axioms Meridian.Trace.State.Tangent.other
+
+#print axioms Engulf.Sweep.regular_relative
+#print axioms Engulf.engulf_homotopy
