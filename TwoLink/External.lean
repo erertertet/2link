@@ -18,6 +18,8 @@ public import TwoLink.External.ParamGraph
 public import TwoLink.External.ParamSlice
 public import TwoLink.External.CurveBanks
 public import TwoLink.External.ConnectTube
+public import TwoLink.External.CurveOrientation
+public import TwoLink.External.CurveFacing
 
 /-!
 # Results on the external inputs

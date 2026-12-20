@@ -915,3 +915,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Connect.splice
 #print axioms Meridian.Trace.Ends.Arc.chart
 #print axioms Meridian.Trace.Ends.Arc.tube
+
+#print axioms Curve.Tube.aligned_or_flip
