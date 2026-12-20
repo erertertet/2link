@@ -388,3 +388,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Domain.group
 #print axioms SurgerySpace.Domain.simple_of_base
 #print axioms SurgerySpace.Domain.group_of_base
+
+#print axioms TwoLink.Singular.Local.top_exists
+#print axioms TwoLink.Singular.Local.shell_top
