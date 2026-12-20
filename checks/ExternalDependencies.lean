@@ -643,3 +643,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.exists_cell_in
 #print axioms Engulf.exists_cell
+
+#print axioms MeridianAttach.vanish
+#print axioms Meridian.Classifier.vanish
+#print axioms Meridian.extension
+#print axioms Meridian.Classifier.Boundary.Extension.compact_band
+#print axioms Meridian.Classifier.Boundary.Extension.coords_on_ray
