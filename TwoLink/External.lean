@@ -28,6 +28,7 @@ public import TwoLink.External.MeridianGroup
 public import TwoLink.External.EngulfTransverse
 public import TwoLink.External.MeridianBall
 public import TwoLink.External.EngulfDiagram
+public import TwoLink.External.EngulfBall
 
 /-!
 # Results on the external inputs

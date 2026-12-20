@@ -640,3 +640,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.Mesh.diagram
 #print axioms Engulf.Mesh.graph_mem
+
+#print axioms Engulf.exists_cell_in
+#print axioms Engulf.exists_cell
