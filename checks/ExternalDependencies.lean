@@ -131,3 +131,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.OS.characters
 #print axioms Published.OS.Direction.prod
 #print axioms Published.OS.filtration
+
+#print axioms Published.OS.complete
+#print axioms Published.OS.Complete.kernel_eq
+#print axioms Published.OS.Complete.layers
