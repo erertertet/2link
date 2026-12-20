@@ -28,6 +28,7 @@ public import TwoLink.External.SingularCutProduct
 public import TwoLink.External.GPEnd
 public import TwoLink.External.SurgeryPolar
 public import TwoLink.External.FrameStable
+public import TwoLink.External.SurgeryChart
 
 /-!
 # Results on the external inputs

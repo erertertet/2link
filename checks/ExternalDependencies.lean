@@ -279,3 +279,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FrameTube.framable_of_marked_stable
 #print axioms FrameTube.framable_of_stable
 #print axioms FrameTube.framable_of_open
+
+#print axioms SurgerySpace.Tube.keep_eq_insert
+#print axioms SurgerySpace.Tube.keep_open
+#print axioms SurgerySpace.Tube.insert_open
+#print axioms SurgerySpace.Tube.hausdorff
