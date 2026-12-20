@@ -1011,3 +1011,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.embedding
 #print axioms FibreBody.Height.Horizontal.site
 #print axioms FibreBody.Height.Horizontal.clear
+
+#print axioms Curve.Tube.Ribbon.collar
+#print axioms Curve.Strips.annulus
+#print axioms Curve.Tube.Ready.wrap
+#print axioms Curve.Tube.Wrap.fibre
+#print axioms Curve.Tube.Wrap.inter
+#print axioms Curve.Tube.Wrap.transverse

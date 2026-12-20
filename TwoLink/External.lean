@@ -12,6 +12,7 @@ public import TwoLink.External.MorseSorting
 public import TwoLink.External.MorseStageCurve
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
+public import TwoLink.External.CurveWrap
 
 /-!
 # Results on the external inputs
