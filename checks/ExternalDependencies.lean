@@ -1124,3 +1124,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Across.trans
 #print axioms Morse.Track.across
 #print axioms Morse.Across.move
+
+#print axioms Morse.Cancellation.Window.under_slope
+#print axioms Morse.Stage.minimum_home
+#print axioms Morse.Stage.low_panel

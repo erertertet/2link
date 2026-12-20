@@ -35,6 +35,7 @@ public import TwoLink.External.TwistedMove
 public import TwoLink.External.BandCircle
 public import TwoLink.External.BandInverse
 public import TwoLink.External.MorseAcross
+public import TwoLink.External.MorseCancelLowEnd
 
 /-!
 # Results on the external inputs
