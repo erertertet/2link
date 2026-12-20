@@ -30,6 +30,7 @@ public import TwoLink.External.SurgeryPolar
 public import TwoLink.External.FrameStable
 public import TwoLink.External.SurgeryChart
 public import TwoLink.External.SurgeryManifold
+public import TwoLink.External.SingularCut
 
 /-!
 # Results on the external inputs

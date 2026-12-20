@@ -289,3 +289,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.manifold
 #print axioms SurgerySpace.Tube.keep_local
 #print axioms SurgerySpace.Tube.insert_local
+
+#print axioms TwoLink.Singular.Cut.Tube.parallel_push
+#print axioms TwoLink.Singular.Cut.Tube.surjective
+#print axioms TwoLink.Singular.Cut.Tube.kernel
