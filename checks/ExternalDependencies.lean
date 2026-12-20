@@ -818,3 +818,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Spin.trans_null
 #print axioms Spin.compose_iff
 #print axioms Spin.character
+
+#print axioms Meridian.Trace.pieces_finite
+#print axioms Meridian.Trace.part_connected_iff
+#print axioms Meridian.Trace.split_points
