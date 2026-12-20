@@ -1,6 +1,8 @@
 module
 
 public import TwoLink.External.SurgeryMiddle
+public import TwoLink.External.CrossIsotropic
+public import TwoLink.External.SingularCapFree
 public import TwoLink.External.SurgeryLift
 public import TwoLink.External.SingularFiniteCollar
 public import TwoLink.External.Cochran
@@ -9,8 +11,9 @@ public import TwoLink.External.Cochran
 # Integral descent by embedded surgery in a marked filling
 
 Over the four-sphere both end groups vanish. Use the integral functionals
-on the actual middle homology directly. This leaves just the meridian
-relation for a functional and isotropy on the concrete surgery shell.
+on the actual middle homology directly. The meridian relation follows
+from cap products, and the alternating diagonal class gives isotropy
+on the concrete surgery shell.
 -/
 
 @[expose] public section
@@ -64,23 +67,34 @@ def stage : Stage (H₂ (Sphere 4)) where
 def move (w : StableState L x) : Prop :=
   ∃ (s : v.F.Embedded) (T : Cobordism.Filling.Tube s), w = v.operate T
 
-theorem correct (hm : 2 ≤ m)
-    (iso : ∀ (u : StableState L x) (s : u.F.Embedded) (T : Cobordism.Filling.Tube s),
-      Singular.Cut.Isotropic (Middle.shell T) (pole 2) (pole 2) Singular.orientation₂)
-    (mer : ∀ (u : StableState L x) (s : u.F.Embedded) (T : Cobordism.Filling.Tube s)
-      (g : H₂ u.V.Space →+ ℤ), g (s.cls Singular.orientation₂) •
-        push 2 (Singular.Cut.meridian (Middle.shell T) (pole 2)) (Singular.orientation₂ 1) = 0) :
+/-- The polar exchange gives precisely the integral cut used by descent. -/
+theorem operates {s : v.F.Embedded} (T : Cobordism.Filling.Tube s) :
+    v.stage.Operates (v.operate T).stage (s.cls Singular.orientation₂) :=
+  ⟨_,_,Middle.cut T Singular.orientation₂ (pole 2) (pole 2)
+    (Singular.Collar.isotropic T (Middle.shell T) (Middle.shell_spec T) _ _ _),
+    Singular.Cap.free_step T (Middle.shell T) (Middle.shell_spec T) _ _⟩
+
+theorem step (hm : 2 ≤ m) : SingleSurgery (stage (x := x)) move := by
+  intro u z _ _
+  obtain ⟨s,⟨T⟩,he⟩ := prime_surgery_representative hm u.prime z
+  subst z
+  exact ⟨u.operate T,⟨s,T,rfl⟩,u.operates T⟩
+
+/-- Starting with any marked filling with the sphere framing property,
+a finite sequence of actual surgeries suffices to kill integral H₂. -/
+theorem correct (hm : 2 ≤ m) :
     ∃ w : StableState L x, Relation.ReflTransGen move v w ∧ Subsingleton (H₂ w.V.Space) := by
   have : Subsingleton (H₂ (Sphere 4)) := sphere_h₂_zero (by decide)
-  have op : SingleSurgery (stage (x := x)) move := by
-    intro u z _ _
-    obtain ⟨s,⟨T⟩,he⟩ := prime_surgery_representative hm u.prime z
-    subst z
-    exact ⟨u.operate T,⟨s,T,rfl⟩,_,_,Middle.cut T Singular.orientation₂ (pole 2) (pole 2)
-      (iso u s T),mer u s T⟩
-  obtain ⟨w,hw,hl,_,_⟩ := finish stage move op v
+  obtain ⟨w,hw,hl,_,_⟩ := finish stage move (step hm) v
   exact ⟨w,hw,hl.2.subsingleton⟩
 
 end StableState
+
+theorem slice_of_stable_state (hm : 2 ≤ m) (v : StableState L x)
+    (identify : ∀ V : Cobordism (Sphere 4), Subsingleton (H₂ V.Space) → Nonempty V.Product) :
+    SmoothlySlice L := by
+  obtain ⟨w,_,hw⟩ := v.correct hm
+  obtain ⟨D⟩ := identify w.V hw
+  exact ⟨Radial.balls (D.balls w.F)⟩
 
 end TwoLink.External

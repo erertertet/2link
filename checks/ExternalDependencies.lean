@@ -459,3 +459,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.stable_circle_surgery
 
 #print axioms Singular.Cap.free_step
+
+#print axioms Singular.Cross.intersection
+#print axioms Singular.Cross.isotropic
+#print axioms Singular.Collar.isotropic
+#print axioms StableState.operates
+#print axioms StableState.step
+#print axioms slice_of_stable_state
