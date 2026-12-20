@@ -655,3 +655,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms RegularLevel.embedding
 #print axioms RegularLevel.lift_smooth
+
+#print axioms Meridian.pasteFamily
+#print axioms Meridian.Classifier.Boundary.Extension.collar_submersion
+#print axioms Meridian.Classifier.Boundary.Extension.adjust
+#print axioms Meridian.Classifier.Boundary.Extension.Adjustment.disk_iff
+#print axioms Meridian.Classifier.Boundary.Extension.Adjustment.ray

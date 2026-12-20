@@ -21,11 +21,12 @@ open scoped unitInterval
 variable {A B X Z ι : Type} [TopologicalSpace A] [TopologicalSpace B]
   [TopologicalSpace X] [TopologicalSpace Z]
 
-theorem paste (u : A → X) (v : ι → B → X) (hu : IsOpenEmbedding u)
+theorem pasteFamily {W : ι → Type} [∀ i, TopologicalSpace (W i)]
+    (u : A → X) (v : ∀ i, W i → X) (hu : IsOpenEmbedding u)
     (hv : ∀ i, IsOpenEmbedding (v i))
     (hd : ∀ i j b c, v i b = v j c → i = j)
     (hc : ∀ x, x ∈ range u ∨ ∃ i, x ∈ range (v i))
-    (f : C(A,Z)) (g : ι → C(B,Z)) (h : ∀ a i b, u a = v i b → f a = g i b) :
+    (f : C(A,Z)) (g : ∀ i, C(W i,Z)) (h : ∀ a i b, u a = v i b → f a = g i b) :
     ∃ F : C(X,Z), (∀ a, F (u a) = f a) ∧ ∀ i b, F (v i b) = g i b := by
   have H (x : X) : ∃ z, (∀ a, x = u a → z = f a) ∧ ∀ i b, x = v i b → z = g i b := by
     rcases hc x with ⟨a,rfl⟩ | ⟨i,b,rfl⟩
@@ -44,6 +45,14 @@ theorem paste (u : A → X) (v : ι → B → X) (hu : IsOpenEmbedding u)
     exact f.continuous.continuousAt
   rw [← (hv i).continuousAt_iff,h₁]
   exact (g i).continuous.continuousAt
+
+theorem paste (u : A → X) (v : ι → B → X) (hu : IsOpenEmbedding u)
+    (hv : ∀ i, IsOpenEmbedding (v i))
+    (hd : ∀ i j b c, v i b = v j c → i = j)
+    (hc : ∀ x, x ∈ range u ∨ ∃ i, x ∈ range (v i))
+    (f : C(A,Z)) (g : ι → C(B,Z)) (h : ∀ a i b, u a = v i b → f a = g i b) :
+    ∃ F : C(X,Z), (∀ a, F (u a) = f a) ∧ ∀ i b, F (v i b) = g i b :=
+  pasteFamily (W := fun _ => B) u v hu hv hd hc f g h
 
 variable {m : ℕ} {L : TwoLink m} (T : ProductTube L)
 
