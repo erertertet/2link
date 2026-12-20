@@ -777,3 +777,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Site.result
 #print axioms FibreBody.Site.keep_int
 #print axioms FibreBody.Site.side_rim
+
+#print axioms thick_injective
+#print axioms Meridian.Trace.State.Sheet.thicken_immersion
+#print axioms Meridian.Trace.State.Sheet.at_site
