@@ -45,6 +45,8 @@ public import TwoLink.External.EngulfSweepMotion
 public import TwoLink.External.EngulfSweepPoint
 public import TwoLink.External.EngulfSweepArc
 public import TwoLink.External.EngulfHomSide
+public import TwoLink.External.HollowFrame
+public import TwoLink.External.MeridianHollow
 
 /-!
 # Results on the external inputs

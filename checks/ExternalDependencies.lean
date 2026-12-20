@@ -700,3 +700,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.Sweep.prism_fill
 #print axioms Engulf.Sweep.continuous_move
+
+#print axioms Hollow.body
+#print axioms Hollow.stable
+#print axioms Meridian.Trace.gap
+#print axioms Meridian.Trace.hole
+#print axioms Meridian.Trace.Hole.region_disk
+#print axioms Meridian.Trace.Hole.interior_disk
