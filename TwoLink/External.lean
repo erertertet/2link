@@ -34,6 +34,7 @@ public import TwoLink.External.SingularCut
 public import TwoLink.External.SingularCutSwap
 public import TwoLink.External.SurgeryRegion
 public import TwoLink.External.FrameTransport
+public import TwoLink.External.ThomBoundary
 
 /-!
 # Results on the external inputs

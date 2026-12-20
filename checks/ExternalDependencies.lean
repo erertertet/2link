@@ -302,3 +302,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.Stable.push
 #print axioms FrameTube.Stable.pull
+
+#print axioms Thom.interior_flat
+#print axioms Thom.collar_off
+#print axioms Thom.boundary_chart
+#print axioms Thom.flat_all
