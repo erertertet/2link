@@ -591,3 +591,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms RelativeSmooth.refine_map
 #print axioms RelativeSmooth.regularize_ball
+
+#print axioms Milnor.rows
+#print axioms Milnor.Rows.classify_map
+#print axioms Milnor.Rows.homotopic

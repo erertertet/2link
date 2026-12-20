@@ -16,6 +16,7 @@ public import TwoLink.External.SardManifold
 public import TwoLink.External.EngulfCutoff
 public import TwoLink.External.EngulfPush
 public import TwoLink.External.RelativeBall
+public import TwoLink.External.MilnorInterleave
 
 /-!
 # Results on the external inputs
