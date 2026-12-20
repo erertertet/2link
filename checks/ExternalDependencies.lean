@@ -807,3 +807,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Spin.homotopy_of_continuous
 #print axioms Spin.inverse_iff
 #print axioms Spin.comp_iff
+
+#print axioms FibreBody.Height.rimDiffeo
+#print axioms FibreBody.Height.near_top
