@@ -769,3 +769,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.family
 
 #print axioms Spin.dichotomy
+
+#print axioms Morse.Nondegenerate.normal

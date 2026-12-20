@@ -12,6 +12,7 @@ public import TwoLink.External.SpinRoot
 public import TwoLink.External.SpinTwice
 public import TwoLink.External.FibreInitial
 public import TwoLink.External.SpinDichotomy
+public import TwoLink.External.MorseLemma
 
 /-!
 # Results on the external inputs
