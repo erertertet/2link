@@ -54,6 +54,7 @@ public import TwoLink.External.MeridianSurgery
 public import TwoLink.External.EngulfHomotopy
 public import TwoLink.External.EngulfSweepMove
 public import TwoLink.External.MorsePerturb
+public import TwoLink.External.EngulfSweepCover
 
 /-!
 # Results on the external inputs
