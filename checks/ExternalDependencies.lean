@@ -411,3 +411,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Collar.fundamental_chain
 #print axioms TwoLink.Singular.Collar.shell_boundary
 #print axioms TwoLink.Singular.Collar.shell_ends
+
+#print axioms SurgerySpace.Middle.connected
+#print axioms SurgerySpace.Middle.framed
+#print axioms SurgerySpace.Middle.marked
+#print axioms SurgerySpace.Middle.exchange
+#print axioms SurgerySpace.Middle.cut
