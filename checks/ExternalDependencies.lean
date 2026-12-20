@@ -330,3 +330,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms GP.circle_outside
 
 #print axioms TwoLink.Singular.finite_cobordism
+
+#print axioms SurgerySpace.Tube.modified_continuous
+#print axioms SurgerySpace.Tube.extend_map

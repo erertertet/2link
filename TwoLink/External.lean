@@ -39,6 +39,7 @@ public import TwoLink.External.FrameAvoid
 public import TwoLink.External.SurgeryFrame
 public import TwoLink.External.SingularFinite
 public import TwoLink.External.SingularFiniteCollar
+public import TwoLink.External.SurgeryMark
 
 /-!
 # Results on the external inputs
