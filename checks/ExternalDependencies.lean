@@ -1070,3 +1070,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.Transverse.symm
 #print axioms Curve.Tube.reduce
 #print axioms Curve.Tube.reduce_disjoint
+
+#print axioms Morse.Cancellation.Window.make
+#print axioms Morse.Cancellation.Panel.replace
+#print axioms Morse.Cancellation.ProductPanel.replace
+#print axioms Morse.Stage.panel
+#print axioms Morse.Stage.high_panel
