@@ -117,3 +117,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.OS.expand_pair_coeff
 #print axioms Published.OS.expand_cut
 #print axioms Published.OS.Filtration.restricts_of
+
+#print axioms Polar.Motion.match_germs
+#print axioms Puncture.layer_embedding
+#print axioms Puncture.SmallBall.round

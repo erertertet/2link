@@ -21,6 +21,7 @@ public import TwoLink.External.OSTower
 public import TwoLink.External.ComplementWinding
 public import TwoLink.External.OSProduct
 public import TwoLink.External.OSProjection
+public import TwoLink.External.PunctureTrim
 
 /-!
 # Proofs and reductions for the five external inputs
