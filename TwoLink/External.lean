@@ -13,6 +13,8 @@ public import TwoLink.External.MorseStageCurve
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.CurveWrap
+public import TwoLink.External.SiteConnected
+public import TwoLink.External.TwistedIndex
 
 /-!
 # Results on the external inputs

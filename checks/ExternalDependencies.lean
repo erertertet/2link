@@ -1018,3 +1018,11 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.Wrap.fibre
 #print axioms Curve.Tube.Wrap.inter
 #print axioms Curve.Tube.Wrap.transverse
+
+#print axioms FibreBody.Site.connected
+#print axioms Spin.turn_flip
+#print axioms FibreBody.Height.Horizontal.no_added
+#print axioms FibreBody.Height.Horizontal.twisted_transfer
+#print axioms FibreBody.Height.Horizontal.twisted_count
+#print axioms FibreBody.Height.Horizontal.twisted_label
+#print axioms FibreBody.Height.Horizontal.twisted_sorted
