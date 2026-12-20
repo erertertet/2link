@@ -897,3 +897,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Normal.lower
 #print axioms Morse.Normal.raise
 #print axioms FibreBody.Height.retune
+
+#print axioms Param.Anchored.pointed
+#print axioms Param.Deform.separate
+#print axioms Param.Anchored.isotopy
