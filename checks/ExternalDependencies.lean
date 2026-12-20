@@ -693,3 +693,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Atlas.full_iff
 #print axioms Meridian.Trace.Atlas.separated
 #print axioms Meridian.Trace.FramedTube.inv_smooth
+
+#print axioms Engulf.Sweep.Family.push
+#print axioms Engulf.add_point
+#print axioms Engulf.Sweep.Arc.engulf
