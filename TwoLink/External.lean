@@ -36,6 +36,7 @@ public import TwoLink.External.MeridianPerturb
 public import TwoLink.External.RegularNormalize
 public import TwoLink.External.SmoothProductTube
 public import TwoLink.External.MeridianTrace
+public import TwoLink.External.MeridianTraceTube
 
 /-!
 # Results on the external inputs

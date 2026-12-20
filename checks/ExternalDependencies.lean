@@ -676,3 +676,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.boundary
 #print axioms Meridian.Trace.exterior_mark
 #print axioms Meridian.Trace.normal_value
+
+#print axioms RegularLevel.relative_tube
+#print axioms Meridian.Trace.framed_tube
+#print axioms Meridian.Trace.FramedTube.norm_le_iff
+#print axioms Meridian.Trace.FramedTube.on_ray
