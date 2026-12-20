@@ -917,3 +917,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Ends.Arc.tube
 
 #print axioms Curve.Tube.aligned_or_flip
+
+#print axioms Curve.Tube.Transverse.crosses
+#print axioms Curve.Tube.Transverse.push
+#print axioms Morse.Passage.back_end
+#print axioms Morse.Stage.beltCurve_smooth
+#print axioms Morse.Stage.attachCurve_smooth

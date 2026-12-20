@@ -20,6 +20,9 @@ public import TwoLink.External.CurveBanks
 public import TwoLink.External.ConnectTube
 public import TwoLink.External.CurveOrientation
 public import TwoLink.External.CurveFacing
+public import TwoLink.External.MorseStageCurve
+public import TwoLink.External.MorsePassage
+public import TwoLink.External.CurveTransverse
 
 /-!
 # Results on the external inputs
