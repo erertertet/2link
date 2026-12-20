@@ -793,3 +793,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms PlanePair.polar_band
 #print axioms Meridian.Trace.State.Sheet.ambient_embedding
 #print axioms Meridian.Trace.State.Sheet.admissible_or_twisted
+
+#print axioms Meridian.Trace.State.Sheet.collar
+#print axioms Meridian.Trace.State.Sheet.height
