@@ -21,6 +21,7 @@ public import TwoLink.External.SardFiber
 public import TwoLink.External.EngulfThin
 public import TwoLink.External.MeridianAttach
 public import TwoLink.External.SardAt
+public import TwoLink.External.MilnorMeridian
 
 /-!
 # Results on the external inputs

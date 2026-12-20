@@ -611,3 +611,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Sard.critical_values_null_at
 #print axioms Sard.ae_regular_at
 #print axioms Sard.dense_regular_at
+
+#print axioms Milnor.Rows.split_factor
+#print axioms Meridian.kills_product
+#print axioms Meridian.test
+#print axioms Meridian.normal
