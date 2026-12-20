@@ -250,3 +250,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TwoLink.Singular.sphereTop
 #print axioms TwoLink.Singular.orientation₂
+
+#print axioms OpenJoin.manifold
+#print axioms OpenJoin.left_local
+#print axioms OpenJoin.right_local
