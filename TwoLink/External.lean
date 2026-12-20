@@ -5,6 +5,7 @@ public import TwoLink.External.VKExtension
 public import TwoLink.External.SphereCochain
 public import TwoLink.External.PolarDifferential
 public import TwoLink.External.InnerBall
+public import TwoLink.External.OSOre
 
 /-!
 # Proofs and reductions for the five external inputs

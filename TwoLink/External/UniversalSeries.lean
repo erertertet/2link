@@ -17,16 +17,16 @@ namespace TwoLink.Algebra.Published.OrderedSeries
 open scoped Classical
 open Function Set
 
-variable {G K : Type} [Group G] [LinearOrder G] [Field K]
+variable {G K : Type} [Group G] [LinearOrder G] [DivisionRing K]
   [MulLeftMono G] [MulRightMono G]
 
-def space (G K : Type) [LinearOrder G] [Field K] : AddSubgroup (G → K) where
+def space (G K : Type) [LinearOrder G] [DivisionRing K] : AddSubgroup (G → K) where
   carrier := {f | (support f).IsPWO}
   zero_mem' := by simp
   add_mem' {x y} hx hy := (Set.IsPWO.union hx hy).mono (support_add x y)
   neg_mem' {x} hx := by simpa only [Set.mem_ofPred_eq,support_neg] using hx
 
-abbrev Series (G K : Type) [LinearOrder G] [Field K] := ↥(space G K)
+abbrev Series (G K : Type) [LinearOrder G] [DivisionRing K] := ↥(space G K)
 
 omit [Group G] [MulLeftMono G] [MulRightMono G] in
 lemma ordered (x : Series G K) : (support x.val).IsPWO := x.property

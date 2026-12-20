@@ -61,3 +61,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Polar.punctureAndGlue_of_round
 #print axioms slice_of_invariant_rings
 #print axioms concordance_of_round_position
+
+#print axioms Published.OS.Crossed.eval_injective
+#print axioms Published.OS.Crossed.finite_decomposition
+#print axioms Published.OS.Crossed.ore
+#print axioms Published.OS.Crossed.clear
