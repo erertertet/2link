@@ -24,6 +24,7 @@ public import TwoLink.External.SardAt
 public import TwoLink.External.MilnorMeridian
 public import TwoLink.External.EngulfLattice
 public import TwoLink.External.MilnorClassify
+public import TwoLink.External.MeridianGroup
 
 /-!
 # Results on the external inputs
