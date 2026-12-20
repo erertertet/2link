@@ -82,3 +82,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TubeRadius.globalize
 #print axioms Polar.Disk.extend_germs
 #print axioms Polar.Disk.linear_extends
+
+#print axioms LocalCochain.edges
+#print axioms LocalCochain.Integrates.unique
+#print axioms VK.Transport.lift
+#print axioms LocalCochain.exact_of_overlap
+#print axioms LocalCochain.exact_on_open

@@ -10,6 +10,8 @@ public import TwoLink.External.DiskLinear
 public import TwoLink.External.OSLeading
 public import TwoLink.External.ComplementInverse
 public import TwoLink.External.ComplementRadius
+public import TwoLink.External.LocalDescent
+public import TwoLink.External.LocalTransport
 
 /-!
 # Proofs and reductions for the five external inputs
