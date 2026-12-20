@@ -745,3 +745,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.relative
 
 #print axioms Morse.Shift.complete
+
+#print axioms NormalShift.Step.at_point
+#print axioms NormalShift.uniform
