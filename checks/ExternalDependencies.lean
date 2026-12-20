@@ -400,3 +400,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Site.mark_exists
 #print axioms SurgerySpace.Site.simple
 #print axioms SurgerySpace.Site.body
+
+#print axioms FrameTube.Product.matching_twist
+#print axioms FrameTube.Product.StableOn.matched_tube
