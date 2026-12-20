@@ -1,46 +1,16 @@
 module
 
-public import TwoLink.External.CurveDisjoint
-public import TwoLink.External.CurveRibbon
-public import TwoLink.External.CurveTransverse
-public import TwoLink.External.CurveTwist
-public import TwoLink.External.FibreObstruction
-public import TwoLink.External.HorizontalTube
-public import TwoLink.External.MorsePassageTrans
-public import TwoLink.External.MorsePassageTwist
-public import TwoLink.External.MorseSorting
-public import TwoLink.External.MorseStageCurve
-public import TwoLink.External.Slicing
-public import TwoLink.External.SpinParity
-public import TwoLink.External.CurveWrap
-public import TwoLink.External.SiteConnected
-public import TwoLink.External.TwistedIndex
-public import TwoLink.External.MorseCancelCollar
-public import TwoLink.External.RoundEdit
-public import TwoLink.External.MorseMergeMinimum
-public import TwoLink.External.MorseMergeLower
-public import TwoLink.External.CurveCount
-public import TwoLink.External.TwistedMotion
-public import TwoLink.External.RoundNormal
 public import TwoLink.External.CurveReduction
-public import TwoLink.External.MorseCancelProduct
-public import TwoLink.External.MorseCancelHighEnd
-public import TwoLink.External.MorseMergeReduced
-public import TwoLink.External.MorseCancelPair
-public import TwoLink.External.TrackMotion
-public import TwoLink.External.MorsePeakExistence
-public import TwoLink.External.MorseCancelGlow
-public import TwoLink.External.TwistedMovePatch
-public import TwoLink.External.TwistedMove
-public import TwoLink.External.BandCircle
-public import TwoLink.External.BandInverse
-public import TwoLink.External.MorseAcross
-public import TwoLink.External.MorseCancelLowEnd
-public import TwoLink.External.MorseCancel01
+public import TwoLink.External.FibreObstruction
 public import TwoLink.External.MorsePeakOnce
+public import TwoLink.External.PeakCancel
 public import TwoLink.External.PeakStart
 public import TwoLink.External.RoundBand
+public import TwoLink.External.SiteConnected
+public import TwoLink.External.Slicing
+public import TwoLink.External.SpinParity
 public import TwoLink.External.TrackScale
+public import TwoLink.External.TwistedMove
 
 /-!
 # Results on the external inputs
