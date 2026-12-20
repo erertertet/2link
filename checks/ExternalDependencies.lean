@@ -170,3 +170,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.d_tetrahedron
 #print axioms TwoLink.Singular.d_push
 #print axioms Hur.Horn.fill
+
+#print axioms SimplexSphere.quotient
+#print axioms sphereTriangle_descend

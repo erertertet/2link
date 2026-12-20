@@ -3,6 +3,7 @@ module
 public import TwoLink.External.Slicing
 public import TwoLink.External.SingularChains
 public import TwoLink.External.HurHorn
+public import TwoLink.External.SphereTriangle
 
 /-!
 # Results on the external inputs
