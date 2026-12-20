@@ -6,6 +6,19 @@ The signatures show the external inputs. The axiom reports detect
 additional assumptions inside the proof terms, including sorryAx.
 -/
 
+-- Current proof and the two unconditional intermediate results.
+#check TwoLink.prime_quotient_is_slicing_group
+#check TwoLink.exists_slicing_quotient
+#check TwoLink.concordant_of_slice
+#check TwoLink.every_two_link_is_slice_of_cochran
+#check TwoLink.any_two_links_are_concordant_of_cochran
+#print axioms TwoLink.prime_quotient_is_slicing_group
+#print axioms TwoLink.exists_slicing_quotient
+#print axioms TwoLink.concordant_of_slice
+#print axioms TwoLink.every_two_link_is_slice_of_cochran
+#print axioms TwoLink.any_two_links_are_concordant_of_cochran
+
+-- Earlier reductions.
 #check TwoLink.Algebra.theorem_1_1
 #check TwoLink.Algebra.prime_slicing_group
 #check TwoLink.every_two_link_is_slice_of_expansion

@@ -1,43 +1,14 @@
 module
 
 public import TwoLink.External.Slicing
-public import TwoLink.External.VKExtension
-public import TwoLink.External.SphereCochain
-public import TwoLink.External.PolarDifferential
-public import TwoLink.External.InnerBall
-public import TwoLink.External.OSOre
-public import TwoLink.External.DiskLinear
-public import TwoLink.External.OSLeading
-public import TwoLink.External.ComplementInverse
-public import TwoLink.External.ComplementRadius
-public import TwoLink.External.LocalDescent
-public import TwoLink.External.LocalTransport
-public import TwoLink.External.ComplementNormalTube
-public import TwoLink.External.CircleAtlas
-public import TwoLink.External.ComplementSecond
-public import TwoLink.External.PunctureView
-public import TwoLink.External.DiskLocal
-public import TwoLink.External.OSTower
-public import TwoLink.External.ComplementWinding
-public import TwoLink.External.OSProduct
-public import TwoLink.External.OSProjection
-public import TwoLink.External.PunctureTrim
-public import TwoLink.External.ComplementProduct
-public import TwoLink.External.OSFlag
-public import TwoLink.External.OSIterated
-public import TwoLink.External.PunctureWidth
-public import TwoLink.External.PunctureDepth
-public import TwoLink.External.PunctureBody
-public import TwoLink.External.OSProof
-public import TwoLink.External.Complement
 
 /-!
-# Proofs and reductions for the five external inputs
+# Results on the external inputs
 
-The slicing route through the prime quotient uses no universality theorem.
-The two results below expose the remaining ordered-ring construction
-and the geometric normalization at the common inner ball. For a separate
-decomposition of the topological inputs see `slice_of_prime_surgery`.
+The prime quotient, its homology and the passage from slice disks to
+concordance are proved in `TwoLink.Slice` and its imports. The remaining
+geometric requirements for slicing are separated in `slice_of_prime_surgery`.
+The earlier reductions below are kept for comparison.
 -/
 
 @[expose] public section

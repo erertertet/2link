@@ -8,6 +8,13 @@ unproved declarations in the proof terms.
 
 open TwoLink TwoLink.Algebra TwoLink.External
 
+-- Discharged inputs.
+#check Published.okunSchreve
+#check Published.OS.invariantRings
+#check circleTriviality_four
+#check exists_slicing_quotient
+#check every_two_link_is_slice_of_cochran
+
 -- The proof for the common prime quotient needs no universal rank comparison.
 #check every_two_link_is_slice_of_expansion
 #check any_two_links_are_concordant_of_expansion
