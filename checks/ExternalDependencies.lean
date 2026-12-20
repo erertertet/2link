@@ -858,3 +858,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Family.slice_changed
 
 #print axioms Curve.Tube.path
+
+#print axioms Param.fill_inj
+#print axioms Param.fill_reg
+#print axioms Param.collar
+#print axioms Param.anchor
