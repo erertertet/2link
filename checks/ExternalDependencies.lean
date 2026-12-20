@@ -238,3 +238,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.product_tube
 #print axioms FrameTube.tube
+
+#print axioms OpenJoin.left_open
+#print axioms OpenJoin.right_open
+#print axioms OpenJoin.descend_continuous
+#print axioms OpenJoin.hausdorff

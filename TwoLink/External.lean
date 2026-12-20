@@ -19,6 +19,7 @@ public import TwoLink.External.SingularMV
 public import TwoLink.External.FrameGerm
 public import TwoLink.External.ThomOne
 public import TwoLink.External.FrameRadius
+public import TwoLink.External.OpenJoin
 
 /-!
 # Results on the external inputs
