@@ -27,12 +27,19 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.Ordered.okunSchreve_of_invariantRings
 
 -- Complement and surgery.
+#check complementFacts_of_tubes
+#check LocalCochain.sphere_four
 #check complementFacts_of_homology
 #check cochran_of_surgery
 #check slice_of_prime_surgery
 #print axioms simplyConnected_sphere
 #print axioms ProductTube.connected
 #print axioms ProductTube.compactCore
+#print axioms VK.transport_of_local
+#print axioms vanKampenExtension
+#print axioms normalGenerators_of_tube
+#print axioms complementFacts_of_tubes
+#print axioms LocalCochain.sphere_four
 #print axioms ProductTube.normalGenerators
 #print axioms complementFacts_of_homology
 #print axioms Hurewicz.hopf

@@ -29,7 +29,7 @@ The reference is Boris Okun and Kevin Schreve, [*Orders and fibering*](https://e
 
 [`ComplementFacts`](../TwoLink/Reduction.lean) supplies a basepoint and a [`Meridional`](../TwoLink/SlicingGroup.lean) group for the actual link complement. Its fundamental group $G$ is finitely generated. It has a normally generating $m$-tuple whose classes form an integral basis of the abelianization, and $H_2(G;\mathbb Z)=0$. The argument in §1 of the concordance note uses a compact exterior, Alexander duality, van Kampen and the Hopf exact sequence.
 
-The [formal reduction](../TwoLink/External/ComplementNormal.lean) assumes the two Alexander duality calculations, the degree-one Hurewicz isomorphism, the Hopf surjection, a product tubular neighborhood and a van Kampen extension property. Lean constructs a [compact core](../TwoLink/External/ComplementTube.lean), proves [path connectivity](../TwoLink/External/ComplementConnected.lean) and [finite generation](../TwoLink/External/ComplementFinite.lean), and obtains normal generators from the cyclic intersection groups.
+The [formal reduction](../TwoLink/External/VKExtension.lean) assumes the two Alexander duality calculations, the degree-one Hurewicz isomorphism, the Hopf surjection and a product tubular neighborhood. Lean proves the van Kampen extension property by [subdividing paths and homotopies](../TwoLink/External/VKTransport.lean). Lean constructs a [compact core](../TwoLink/External/ComplementTube.lean), proves [path connectivity](../TwoLink/External/ComplementConnected.lean) and [finite generation](../TwoLink/External/ComplementFinite.lean), and obtains normal generators from the cyclic intersection groups.
 
 ### 4. From the quotient to slice disks
 

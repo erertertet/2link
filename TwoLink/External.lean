@@ -1,7 +1,8 @@
 module
 
 public import TwoLink.External.Slicing
-public import TwoLink.External.ComplementNormal
+public import TwoLink.External.VKExtension
+public import TwoLink.External.SphereCochain
 public import TwoLink.External.PolarDifferential
 public import TwoLink.External.InnerBall
 
