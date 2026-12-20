@@ -877,3 +877,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Param.level_deriv
 #print axioms Param.uniform
 #print axioms Param.Anchored.straight
+
+#print axioms Curve.moves_of_joined
+#print axioms Curve.Tube.choose_exit
+#print axioms Curve.Tube.Exit.regular_tail
+#print axioms Curve.Tube.Exit.strict
