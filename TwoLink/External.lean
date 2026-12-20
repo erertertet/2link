@@ -75,6 +75,7 @@ public import TwoLink.External.UncapChart
 public import TwoLink.External.UncapCone
 public import TwoLink.External.SurgeryFinite
 public import TwoLink.External.CapEndsTopology
+public import TwoLink.External.UncapSlice
 
 /-!
 # Results on the external inputs

@@ -502,3 +502,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms CapEnds.Attachment.lift_glue
 #print axioms CapEnds.Attachment.simple
 #print axioms CapEnds.Attachment.h2
+
+#print axioms Uncap.slice_of_patch
+#print axioms Uncap.slice
