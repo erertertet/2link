@@ -384,3 +384,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Collar.equivalence
 #print axioms TwoLink.Singular.Collar.simplyConnected
 #print axioms TwoLink.Singular.Collar.retract_off
+
+#print axioms SurgerySpace.Domain.group
+#print axioms SurgerySpace.Domain.simple_of_base
+#print axioms SurgerySpace.Domain.group_of_base

@@ -51,6 +51,7 @@ public import TwoLink.External.SurgeryGroup
 public import TwoLink.External.DiagSign
 public import TwoLink.External.DiagSlice
 public import TwoLink.External.SingularCollar
+public import TwoLink.External.SurgeryDomain
 
 /-!
 # Results on the external inputs
