@@ -945,3 +945,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.family_smooth
 #print axioms Curve.Tube.family_inverse_smooth
 #print axioms Curve.Tube.twist_dehn
+
+#print axioms Morse.Drop.exists_drop
+#print axioms Morse.Direction.of_regular
+#print axioms Morse.Mask.revalue
+#print axioms Morse.Mask.glue
+#print axioms Morse.Trivialization.bridge
