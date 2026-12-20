@@ -629,3 +629,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms MeridianAttach.equivalence
 #print axioms MeridianAttach.Stage.Built.extend
 #print axioms MeridianAttach.simple
+
+#print axioms Engulf.transverse
