@@ -923,3 +923,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Passage.back_end
 #print axioms Morse.Stage.beltCurve_smooth
 #print axioms Morse.Stage.attachCurve_smooth
+
+#print axioms Meridian.Connect.paste_chart
+#print axioms Meridian.Trace.Ends.Arc.Tube.straight
+#print axioms Meridian.Trace.Ends.Arc.Tube.prepare

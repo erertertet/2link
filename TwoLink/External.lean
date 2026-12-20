@@ -23,6 +23,7 @@ public import TwoLink.External.CurveFacing
 public import TwoLink.External.MorseStageCurve
 public import TwoLink.External.MorsePassage
 public import TwoLink.External.CurveTransverse
+public import TwoLink.External.ConnectReady
 
 /-!
 # Results on the external inputs
