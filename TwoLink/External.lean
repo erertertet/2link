@@ -24,6 +24,7 @@ public import TwoLink.External.MorseStageCurve
 public import TwoLink.External.MorsePassage
 public import TwoLink.External.CurveTransverse
 public import TwoLink.External.ConnectReady
+public import TwoLink.External.CurveDisjoint
 
 /-!
 # Results on the external inputs

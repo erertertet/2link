@@ -927,3 +927,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Connect.paste_chart
 #print axioms Meridian.Trace.Ends.Arc.Tube.straight
 #print axioms Meridian.Trace.Ends.Arc.Tube.prepare
+
+#print axioms Curve.Tube.first_bridge
+#print axioms Curve.Tube.second_bridge
+#print axioms Curve.Tube.arc_disjoint
