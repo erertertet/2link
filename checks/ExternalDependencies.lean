@@ -951,3 +951,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Mask.revalue
 #print axioms Morse.Mask.glue
 #print axioms Morse.Trivialization.bridge
+
+#print axioms Morse.quadratic
+#print axioms Morse.Normal.converse
+#print axioms Morse.critical_pull
+#print axioms Morse.Normal.push

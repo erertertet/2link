@@ -13,6 +13,7 @@ public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.CurveTwist
 public import TwoLink.External.MorseOrderTransport
+public import TwoLink.External.NormalTransfer
 
 /-!
 # Results on the external inputs
