@@ -12,6 +12,8 @@ public import TwoLink.External.ComplementInverse
 public import TwoLink.External.ComplementRadius
 public import TwoLink.External.LocalDescent
 public import TwoLink.External.LocalTransport
+public import TwoLink.External.ComplementNormalTube
+public import TwoLink.External.CircleAtlas
 
 /-!
 # Proofs and reductions for the five external inputs

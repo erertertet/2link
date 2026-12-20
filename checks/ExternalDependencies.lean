@@ -88,3 +88,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms VK.Transport.lift
 #print axioms LocalCochain.exact_of_overlap
 #print axioms LocalCochain.exact_on_open
+
+#print axioms TubeRadius.regular_global
+#print axioms normalTube
