@@ -856,3 +856,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.State.finish_changed
 #print axioms Meridian.Trace.Family.resolve_either
 #print axioms Meridian.Trace.Family.slice_changed
+
+#print axioms Curve.Tube.path

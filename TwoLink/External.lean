@@ -9,6 +9,7 @@ public import TwoLink.External.SpinParity
 public import TwoLink.External.MorseFlowCollar
 public import TwoLink.External.CurveRegion
 public import TwoLink.External.FibreParam
+public import TwoLink.External.CurvePath
 
 /-!
 # Results on the external inputs
