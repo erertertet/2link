@@ -52,6 +52,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms slice_of_prime_surgery
 
 -- Puncturing and gluing.
+#check punctureAndGlue
+#check concordant_of_slice
 #check punctureAndGlue_of_inner_ball
 #check Polar.punctureAndGlue_of_round
 #check concordance_of_round_position
@@ -141,3 +143,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Puncture.exists_width
 #print axioms Puncture.Projection.Background.good
 #print axioms Puncture.Projection.Background.hit
+
+#print axioms roundPosition
+#print axioms punctureAndGlue
+#print axioms concordant_of_slice

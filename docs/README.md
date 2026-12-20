@@ -7,7 +7,7 @@
 
 ## The main proof for the 4-sphere
 
-[Slice.lean](../TwoLink/ParafreeProof/Slice.lean) proves `every_two_link_is_slice_of_expansion` from three hypotheses. The concordance corollary adds a fourth. The PDF describes an earlier proof. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements. Matching each remaining proposition to a result in the literature is part of the mathematical review.
+[Slice.lean](../TwoLink/ParafreeProof/Slice.lean) proves `every_two_link_is_slice_of_expansion` from three hypotheses. The concordance corollary now follows from sliceness alone. The PDF describes an earlier proof. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements. Matching each remaining proposition to a result in the literature is part of the mathematical review.
 
 ### 1. Division rings and matrix invertibility
 
@@ -41,9 +41,9 @@ The [surgery reduction](../TwoLink/External/Cochran.lean) checks how an epimorph
 
 ### 5. From slice disks to concordance
 
-[`PunctureAndGlue`](../TwoLink/Reduction.lean) assumes that two slice links admit a concordance with their specified endpoint maps. Section 3 of the concordance note describes the shared parametrized unlink, the inner ball and the gluing along collars. This step is needed only for concordance.
+Lean proves [`PunctureAndGlue`](../TwoLink/External/PunctureBody.lean), which says that two slice links admit a concordance with their specified endpoint maps. Section 3 of the concordance note describes the shared parametrized unlink, the inner ball and the gluing along collars. This step is needed only for concordance.
 
-The remaining geometric input is [a common parametrized inner ball](../TwoLink/External/InnerBall.lean). Lean proves [relative disk extension](../TwoLink/External/DiskLinear.lean) by extending small deformations, reducing a chart to its derivative and factoring positive-determinant matrices. The formal statement only requires the seam link to be fixed ahead of the two fillings. Lean transports the disks to round coordinates, proves [the interior immersion normal form](../TwoLink/External/NormalForm.lean), [punctures the fillings](../TwoLink/External/Polar.lean), and [glues the cylinders](../TwoLink/External/Glue.lean) with the prescribed endpoints.
+The [angular projection](../TwoLink/External/PunctureAngular.lean) separates the centers of the disks. The proof matches their germs, adjusts the [radial depth](../TwoLink/External/PunctureDepth.lean), and [reparametrizes the disks](../TwoLink/External/PunctureTrim.lean) away from the boundary before using the inner ball. Lean proves [relative disk extension](../TwoLink/External/DiskLinear.lean) by extending small deformations, reducing a chart to its derivative and factoring positive-determinant matrices. The formal statement only requires the seam link to be fixed ahead of the two fillings. Lean transports the disks to round coordinates, proves [the interior immersion normal form](../TwoLink/External/NormalForm.lean), [punctures the fillings](../TwoLink/External/Polar.lean), and [glues the cylinders](../TwoLink/External/Glue.lean) with the prescribed endpoints.
 
 ## Other routes and ambient manifolds
 

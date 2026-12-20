@@ -42,7 +42,7 @@ The group argument builds on [Tursunbaev and Ignatev, §§3–4](https://arxiv.o
 
 ## Concordance corollary
 
-Any two such links with the same number of components are smoothly concordant, with both endpoint maps fixed. [`TwoLink.any_two_links_are_concordant_of_expansion`](TwoLink/ParafreeProof/Slice.lean) uses one additional input, [`PunctureAndGlue`](TwoLink/Reduction.lean). The [construction in §3](docs/TwoLink-Concordance.pdf#page=3) punctures the two families of fillings and joins the resulting cylinders along a common parametrized unlink.
+Any two such links with the same number of components are smoothly concordant, with both endpoint maps fixed. Lean proves [`TwoLink.concordant_of_slice`](TwoLink/External/PunctureBody.lean) directly from the two fillings. The [construction in §3](docs/TwoLink-Concordance.pdf#page=3) punctures both families of fillings and joins the resulting cylinders along a common parametrized unlink.
 
 ## Future work
 
@@ -51,7 +51,7 @@ The [proofs and reductions](TwoLink/External.lean) separate the steps checked by
 - [ ] **Complement.** Trivialize the [embedded normal plane bundle](TwoLink/External/ComplementNormalTube.lean). Given a product tube, Lean proves [all the complement group facts](TwoLink/External/ComplementWinding.lean), including the [integral second homology calculation](TwoLink/External/ComplementSecond.lean).
 - [ ] **Novikov expansions.** Complete the restriction and character choices for the [tower of invariant subrings](TwoLink/External/OSTower.lean). Lean proves [simultaneous expansion in both directions](TwoLink/External/Novikov.lean) from the full tower data.
 - [ ] **Slicing.** Complete the [marked bordism and surgery construction](TwoLink/External/Slicing.lean) for the chosen quotient, including the relative product theorem. The [radial collar calculation](TwoLink/External/Radial.lean) is proved.
-- [ ] **Concordance.** Construct the [common inner ball](TwoLink/External/InnerBall.lean). Lean verifies [relative disk extension](TwoLink/External/DiskLinear.lean), [puncturing in polar coordinates](TwoLink/External/PolarDifferential.lean) and [smooth gluing](TwoLink/External/Glue.lean).
+- [x] **Concordance.** Lean proves [relative disk extension](TwoLink/External/DiskLinear.lean), [construction of the common inner ball](TwoLink/External/PunctureBody.lean), [puncturing](TwoLink/External/PolarDifferential.lean) and [smooth gluing](TwoLink/External/Glue.lean).
 
 ## Check the proof
 
