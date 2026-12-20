@@ -347,3 +347,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Diag.boundaryClass_zero_iff
 #print axioms Diag.boundaryClass_surjective
 #print axioms Diag.boundaryClass_natural
+
+#print axioms SurgerySpace.Shrink.pos
+#print axioms SurgerySpace.Shrink.near
+#print axioms SurgerySpace.Tube.collar
+#print axioms SurgerySpace.Tube.Collar.disjoint

@@ -43,6 +43,7 @@ public import TwoLink.External.SurgeryMark
 public import TwoLink.External.DiagGlue
 public import TwoLink.External.SingularLocalPatch
 public import TwoLink.External.DiagPair
+public import TwoLink.External.SurgeryCollar
 
 /-!
 # Results on the external inputs
