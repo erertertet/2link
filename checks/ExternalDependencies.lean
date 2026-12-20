@@ -147,3 +147,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms roundPosition
 #print axioms punctureAndGlue
 #print axioms concordant_of_slice
+
+#print axioms Published.OS.invariantRings
+#print axioms Published.okunSchreve
