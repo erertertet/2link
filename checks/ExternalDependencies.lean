@@ -748,3 +748,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms NormalShift.Step.at_point
 #print axioms NormalShift.uniform
+
+#print axioms NormalShift.regular_uniform
+#print axioms Meridian.Trace.Hole.regular
+#print axioms Meridian.Trace.State.translations
+#print axioms Meridian.Trace.start_regular
