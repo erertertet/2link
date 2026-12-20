@@ -315,3 +315,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FrameTube.FramedOn.across_tube
 #print axioms FrameTube.FramedOn.pull
 #print axioms FrameTube.FramedOn.framable
+
+#print axioms SurgerySpace.Tube.transfer_local
+#print axioms SurgerySpace.Tube.undo_local
+#print axioms SurgerySpace.Tube.framed

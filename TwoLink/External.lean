@@ -36,6 +36,7 @@ public import TwoLink.External.SurgeryRegion
 public import TwoLink.External.FrameTransport
 public import TwoLink.External.ThomBoundary
 public import TwoLink.External.FrameAvoid
+public import TwoLink.External.SurgeryFrame
 
 /-!
 # Results on the external inputs
