@@ -960,3 +960,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Normal.routing
 #print axioms Morse.Normal.lower_across
 #print axioms Morse.Normal.pass_lower
+
+#print axioms Meridian.Connect.Neck.replacement_regular
+#print axioms Meridian.Connect.Neck.bridge_connected
+#print axioms Meridian.Trace.Ends.Arc.Tube.change
+#print axioms Meridian.Trace.Ends.Arc.Tube.Change.block_connected
+#print axioms Meridian.Trace.Ends.Arc.Tube.Change.regular

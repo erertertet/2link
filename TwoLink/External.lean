@@ -15,6 +15,7 @@ public import TwoLink.External.CurveTwist
 public import TwoLink.External.MorseOrderTransport
 public import TwoLink.External.NormalTransfer
 public import TwoLink.External.MorseOrderAdjacent
+public import TwoLink.External.ConnectGerm
 
 /-!
 # Results on the external inputs
