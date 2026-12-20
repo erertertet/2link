@@ -13,6 +13,7 @@ public import TwoLink.External.CurvePath
 public import TwoLink.External.ParamAnchor
 public import TwoLink.External.MorseBallCenter
 public import TwoLink.External.MorseBallProfile
+public import TwoLink.External.ConnectMarker
 
 /-!
 # Results on the external inputs

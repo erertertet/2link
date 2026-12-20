@@ -867,3 +867,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.center_exists
 #print axioms FibreBody.Height.Center.low
 #print axioms FibreBody.Height.Profile.exists_profile
+
+#print axioms Meridian.Trace.ends
+#print axioms Meridian.Connect.generic_arc
+#print axioms Meridian.Connect.smooth_arc
+#print axioms Meridian.Trace.Ends.arc
+#print axioms Meridian.Trace.Ends.Arc.relative
