@@ -982,3 +982,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Revalue.unreflect
 #print axioms Morse.Normal.pass_raise
 #print axioms Morse.Swap.adjacent
+
+#print axioms FibreBody.Site.cases_result
+#print axioms FibreBody.Site.Edit.smooth_f
+#print axioms FibreBody.Site.Edit.transfer_normal
+#print axioms FibreBody.Site.Edit.points_eq
+#print axioms FibreBody.Site.Edit.install
+#print axioms FibreBody.Site.Edit.Valid.height
