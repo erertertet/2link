@@ -707,3 +707,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.hole
 #print axioms Meridian.Trace.Hole.region_disk
 #print axioms Meridian.Trace.Hole.interior_disk
+
+#print axioms Meridian.Trace.start
+#print axioms Meridian.Trace.State.finish
+#print axioms Meridian.Trace.State.rim
