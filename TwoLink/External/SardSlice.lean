@@ -44,7 +44,7 @@ lemma surjective_of_section {g : ℝ × E → ℝ × G} {t : ℝ} {y : E}
 
 variable {V : Set (ℝ × E)} {g : ℝ × E → ℝ × G}
 
-lemma critical_slice (ho : IsOpen V) (hg : ContDiffOn ℝ ∞ g V)
+lemma critical_slice (ho : IsOpen V) (hg : ContDiffOn ℝ (order (Module.finrank ℝ E)) g V)
     (he : ∀ z ∈ V, (g z).1 = z.1) (t : ℝ) :
     slice (g '' critical g V) t ⊆ sectionMap g t '' critical (sectionMap g t) (slice V t) := by
   intro b hb
@@ -52,7 +52,7 @@ lemma critical_slice (ho : IsOpen V) (hg : ContDiffOn ℝ ∞ g V)
   obtain rfl : a = t := (he (a,y) hv).symm.trans (congrArg Prod.fst hy)
   refine ⟨y,⟨hv,?_⟩,congrArg Prod.snd hy⟩
   exact fun h => hc (surjective_of_section
-    ((hg.contDiffAt (ho.mem_nhds hv)).differentiableAt (by simp))
+    ((hg.contDiffAt (ho.mem_nhds hv)).differentiableAt (order_ne_zero _))
     (by filter_upwards [ho.mem_nhds hv] with z hz using he z hz) h)
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ G]
@@ -71,11 +71,11 @@ theorem null_of_slices (A : F ≃L[ℝ] ℝ × G) {s : Set F} (hs : IsCompact s)
   rwa [Measure.map_apply A.continuous.measurable hm,preimage_image_eq _ A.injective] at hk
 
 theorem sliced_null (ih : Result (Module.finrank ℝ E)) (A : F ≃L[ℝ] ℝ × G)
-    (ho : IsOpen V) (hg : ContDiffOn ℝ ∞ g V) (he : ∀ z ∈ V, (g z).1 = z.1)
+    (ho : IsOpen V) (hg : ContDiffOn ℝ (order (Module.finrank ℝ E)) g V) (he : ∀ z ∈ V, (g z).1 = z.1)
     {s : Set F} (hs : IsCompact s) (h : A '' s ⊆ g '' critical g V) : μ s = 0 := by
   apply null_of_slices μ A hs
   intro t
-  have hc : ContDiffOn ℝ ∞ (sectionMap g t) (slice V t) := (slice_smooth hg t).snd
+  have hc : ContDiffOn ℝ (order (Module.finrank ℝ E)) (sectionMap g t) (slice V t) := (slice_smooth hg t).snd
   refine measure_mono_null ?_ (ih Measure.addHaar rfl (slice_open ho t) hc)
   exact (preimage_mono h).trans (critical_slice ho hg he t)
 

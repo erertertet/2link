@@ -606,3 +606,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms MeridianAttach.disk_unique
 #print axioms MeridianAttach.retract_disk
 #print axioms MeridianAttach.retract_base
+
+#print axioms Sard.critical_values_null_order
+#print axioms Sard.critical_values_null_at
+#print axioms Sard.ae_regular_at
+#print axioms Sard.dense_regular_at

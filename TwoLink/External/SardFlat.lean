@@ -38,7 +38,7 @@ lemma Flat.first {k : ℕ} {x : E} (h : Flat f k x) (hk : 1 ≤ k) :
   rw [← norm_eq_zero,← norm_iteratedFDeriv_one,h 1 le_rfl hk,norm_zero]
 
 theorem flat_bound (k : ℕ) (hc : Convex ℝ U) {C : ℝ} (hC : 0 ≤ C)
-    (hf : ∀ z ∈ U, ContDiffAt ℝ ∞ f z) (hb : ∀ z ∈ U, ‖iteratedFDeriv ℝ (k+1) f z‖ ≤ C)
+    (hf : ∀ z ∈ U, ContDiffAt ℝ (k+1 : ℕ) f z) (hb : ∀ z ∈ U, ‖iteratedFDeriv ℝ (k+1) f z‖ ≤ C)
     {x y : E} (hx : x ∈ U) (hy : y ∈ U) (h : Flat f k x) :
     ‖f y - f x‖ ≤ C * ‖y - x‖ ^ (k+1) := by
   induction k generalizing F y with
@@ -50,7 +50,7 @@ theorem flat_bound (k : ℕ) (hc : Convex ℝ U) {C : ℝ} (hC : 0 ≤ C)
     rw [← norm_iteratedFDeriv_one]
     exact hb z hz
   | succ k ih =>
-    have hd (z : E) (hz : z ∈ U) : ContDiffAt ℝ ∞ (fderiv ℝ f) z :=
+    have hd (z : E) (hz : z ∈ U) : ContDiffAt ℝ (k+1 : ℕ) (fderiv ℝ f) z :=
       (hf z hz).fderiv_right (by simp)
     have he (z : E) (hz : z ∈ U) : ‖iteratedFDeriv ℝ (k+1) (fderiv ℝ f) z‖ ≤ C := by
       rw [norm_iteratedFDeriv_fderiv]
@@ -69,7 +69,8 @@ theorem flat_bound (k : ℕ) (hc : Convex ℝ U) {C : ℝ} (hC : 0 ≤ C)
 
 variable [FiniteDimensional ℝ E]
 
-theorem flat_dimH_lt_one (ho : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (hs : s ⊆ U)
+theorem flat_dimH_lt_one (ho : IsOpen U)
+    (hf : ContDiffOn ℝ (Module.finrank ℝ E + 1 : ℕ) f U) (hs : s ⊆ U)
     (h : ∀ x ∈ s, Flat f (Module.finrank ℝ E) x) :
     dimH (f '' s) < 1 := by
   let k := Module.finrank ℝ E
@@ -77,7 +78,7 @@ theorem flat_dimH_lt_one (ho : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (hs : s �
   refine lt_of_le_of_lt (dimH_image_le_of_locally_holder_on hp ?_) ?_
   · intro x hx
     have hc : ContinuousAt (iteratedFDeriv ℝ (k+1) f) x :=
-      (hf.contDiffAt (ho.mem_nhds (hs hx))).continuousAt_iteratedFDeriv (by simp)
+      (hf.contDiffAt (ho.mem_nhds (hs hx))).continuousAt_iteratedFDeriv (by simp [k])
     let C : ℝ≥0 := ‖iteratedFDeriv ℝ (k+1) f x‖₊ + 1
     have hl : ‖iteratedFDeriv ℝ (k+1) f x‖ < C := by simp [C]
     obtain ⟨r,hr,hn⟩ := Metric.mem_nhds_iff.mp
@@ -110,11 +111,17 @@ theorem null_of_small_dimH (μ : Measure F) [μ.IsAddHaarMeasure] {A : Set F}
     exact Measure.absolutelyContinuous_isAddHaarMeasure μ _
   simpa only [ENNReal.coe_natCast] using h
 
-theorem flat_null (μ : Measure F) [μ.IsAddHaarMeasure] [Nontrivial F]
-    (ho : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (hs : s ⊆ U)
+theorem flat_null_order (μ : Measure F) [μ.IsAddHaarMeasure] [Nontrivial F]
+    (ho : IsOpen U) (hf : ContDiffOn ℝ (Module.finrank ℝ E + 1 : ℕ) f U) (hs : s ⊆ U)
     (h : ∀ x ∈ s, Flat f (Module.finrank ℝ E) x) :
     μ (f '' s) = 0 := by
   refine null_of_small_dimH μ ((flat_dimH_lt_one ho hf hs h).trans_le ?_)
   exact_mod_cast Module.finrank_pos (R := ℝ) (M := F)
+
+theorem flat_null (μ : Measure F) [μ.IsAddHaarMeasure] [Nontrivial F]
+    (ho : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (hs : s ⊆ U)
+    (h : ∀ x ∈ s, Flat f (Module.finrank ℝ E) x) :
+    μ (f '' s) = 0 :=
+  flat_null_order μ ho (hf.of_le (by simp)) hs h
 
 end TwoLink.External.Sard
