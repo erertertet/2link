@@ -59,6 +59,7 @@ public import TwoLink.External.FrameFit
 public import TwoLink.External.SurgeryFilling
 public import TwoLink.External.SingularCollarTube
 public import TwoLink.External.SurgeryMiddle
+public import TwoLink.External.CrossSym
 
 /-!
 # Results on the external inputs

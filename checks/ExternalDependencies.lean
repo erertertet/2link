@@ -417,3 +417,11 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Middle.marked
 #print axioms SurgerySpace.Middle.exchange
 #print axioms SurgerySpace.Middle.cut
+
+#print axioms Singular.Cross.Op.natural
+#print axioms Singular.Cross.Op.inside
+#print axioms Singular.Cross.d_s22
+#print axioms Singular.Cross.d_s23
+#print axioms Singular.Cross.d_s32
+#print axioms Singular.Cross.d_s33
+#print axioms Singular.Cross.swap_s23
