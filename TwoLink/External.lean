@@ -61,6 +61,7 @@ public import TwoLink.External.SingularCollarTube
 public import TwoLink.External.SurgeryMiddle
 public import TwoLink.External.CrossSym
 public import TwoLink.External.SurgeryReduction
+public import TwoLink.External.FrameBridge
 
 /-!
 # Results on the external inputs

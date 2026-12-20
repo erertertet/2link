@@ -429,3 +429,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms StableState.operate
 #print axioms StableState.stage
 #print axioms StableState.correct
+
+#print axioms FrameTube.Transition.flip_vector
+#print axioms FrameTube.Transition.extend_matrix
