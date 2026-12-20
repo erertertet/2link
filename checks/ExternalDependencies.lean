@@ -243,3 +243,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms OpenJoin.right_open
 #print axioms OpenJoin.descend_continuous
 #print axioms OpenJoin.hausdorff
+
+#print axioms Thom.OneOn.normalized
+#print axioms Thom.zero_of_local
+#print axioms Thom.propagate

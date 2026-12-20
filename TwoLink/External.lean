@@ -20,6 +20,7 @@ public import TwoLink.External.FrameGerm
 public import TwoLink.External.ThomOne
 public import TwoLink.External.FrameRadius
 public import TwoLink.External.OpenJoin
+public import TwoLink.External.ThomPropagation
 
 /-!
 # Results on the external inputs
