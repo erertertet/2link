@@ -1066,3 +1066,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.round_added
 #print axioms FibreBody.Height.Horizontal.round_valid
 #print axioms FibreBody.Height.Horizontal.round_points
+
+#print axioms Curve.Tube.Transverse.symm
+#print axioms Curve.Tube.reduce
+#print axioms Curve.Tube.reduce_disjoint

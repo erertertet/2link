@@ -22,6 +22,7 @@ public import TwoLink.External.MorseMergeLower
 public import TwoLink.External.CurveCount
 public import TwoLink.External.TwistedMotion
 public import TwoLink.External.RoundNormal
+public import TwoLink.External.CurveReduction
 
 /-!
 # Results on the external inputs
