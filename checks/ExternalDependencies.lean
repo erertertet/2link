@@ -753,3 +753,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Hole.regular
 #print axioms Meridian.Trace.State.translations
 #print axioms Meridian.Trace.start_regular
+
+#print axioms Morse.Shift.graph_local
+#print axioms Morse.Shift.step
