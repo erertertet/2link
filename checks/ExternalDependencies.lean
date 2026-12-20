@@ -299,3 +299,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.keep_interior
 #print axioms SurgerySpace.Tube.frontier_eq
 #print axioms SurgerySpace.Tube.compact
+
+#print axioms FrameTube.Stable.push
+#print axioms FrameTube.Stable.pull

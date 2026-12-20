@@ -33,6 +33,7 @@ public import TwoLink.External.SurgeryManifold
 public import TwoLink.External.SingularCut
 public import TwoLink.External.SingularCutSwap
 public import TwoLink.External.SurgeryRegion
+public import TwoLink.External.FrameTransport
 
 /-!
 # Results on the external inputs
