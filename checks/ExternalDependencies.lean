@@ -1058,3 +1058,11 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Window.move_local
 #print axioms FibreBody.Height.Window.move_open
 #print axioms FibreBody.Height.Window.move_full
+
+#print axioms FibreBody.Height.Round.axis_local
+#print axioms FibreBody.Height.Round.coord_local
+#print axioms FibreBody.Height.Horizontal.lower_normal
+#print axioms FibreBody.Height.Horizontal.upper_normal
+#print axioms FibreBody.Height.Horizontal.round_added
+#print axioms FibreBody.Height.Horizontal.round_valid
+#print axioms FibreBody.Height.Horizontal.round_points
