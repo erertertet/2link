@@ -56,6 +56,7 @@ public import TwoLink.External.SingularLocalTop
 public import TwoLink.External.DiagAlternating
 public import TwoLink.External.SurgeryBody
 public import TwoLink.External.FrameFit
+public import TwoLink.External.SurgeryFilling
 
 /-!
 # Results on the external inputs

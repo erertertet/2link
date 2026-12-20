@@ -403,3 +403,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.Product.matching_twist
 #print axioms FrameTube.Product.StableOn.matched_tube
+
+#print axioms SurgerySpace.Site.filling
+#print axioms SurgerySpace.Site.outside
+#print axioms SurgerySpace.Site.group
