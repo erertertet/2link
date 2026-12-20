@@ -771,3 +771,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Spin.dichotomy
 
 #print axioms Morse.Nondegenerate.normal
+
+#print axioms Morse.relative_band
