@@ -539,3 +539,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.exists_stretch
 #print axioms Engulf.Cell.transfer
 #print axioms Engulf.patch_of_cover
+
+#print axioms Milnor.step_valid
+#print axioms Milnor.contractible
+#print axioms Milnor.quotient_cover
+#print axioms Milnor.group
+#print axioms Milnor.group_lift
