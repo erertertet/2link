@@ -1189,3 +1189,12 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Cancellation.Span.band_time
 #print axioms Morse.Cancellation.Span.band_x
 #print axioms Morse.Cancellation.Span.band_v
+
+#print axioms Morse.Cancellation.Saddle.model_range
+#print axioms Morse.Cancellation.Saddle.model_smooth
+#print axioms Morse.Cancellation.Saddle.model_slope
+#print axioms Morse.Stage.saddle_start
+#print axioms Morse.Stage.saddle_end
+#print axioms Morse.Cancellation.Stripe.Joint.band_slope
+#print axioms Morse.Cancellation.Stripe.Joint.band_panel
+#print axioms Morse.Stage.pair_panel

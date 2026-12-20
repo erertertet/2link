@@ -7,6 +7,8 @@ public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.MorseCancelBearing
 public import TwoLink.External.MorseCancelSpanPartial
+public import TwoLink.External.MorseCancelSaddlePanel
+public import TwoLink.External.MorseCancelSpanSeam
 
 /-!
 # Results on the external inputs
