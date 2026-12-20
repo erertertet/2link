@@ -19,6 +19,7 @@ public import TwoLink.External.RelativeBall
 public import TwoLink.External.MilnorInterleave
 public import TwoLink.External.SardFiber
 public import TwoLink.External.EngulfThin
+public import TwoLink.External.MeridianAttach
 
 /-!
 # Results on the external inputs

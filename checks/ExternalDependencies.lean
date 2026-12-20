@@ -600,3 +600,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Sard.finite_charts
 #print axioms Engulf.Thin.image
 #print axioms Engulf.Thin.inter_closed
+
+#print axioms MeridianAttach.inside_open
+#print axioms MeridianAttach.disk_closed
+#print axioms MeridianAttach.disk_unique
+#print axioms MeridianAttach.retract_disk
+#print axioms MeridianAttach.retract_base
