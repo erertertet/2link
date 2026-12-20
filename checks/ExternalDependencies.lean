@@ -395,3 +395,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Diag.Reflection.antipodal_push
 #print axioms Diag.IsThom.alternating
 #print axioms Diag.alternating_thom
+
+#print axioms SurgerySpace.Site.ends
+#print axioms SurgerySpace.Site.mark_exists
+#print axioms SurgerySpace.Site.simple
+#print axioms SurgerySpace.Site.body
