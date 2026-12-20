@@ -1004,3 +1004,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Passage.trans_e
 #print axioms Morse.Passage.twisted
 #print axioms Morse.Passage.twist_e
+
+#print axioms FibreBody.Height.window
+#print axioms NormalForm.product_local
+#print axioms Spin.split_apply
+#print axioms FibreBody.Height.Horizontal.embedding
+#print axioms FibreBody.Height.Horizontal.site
+#print axioms FibreBody.Height.Horizontal.clear
