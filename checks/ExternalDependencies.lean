@@ -407,3 +407,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Site.filling
 #print axioms SurgerySpace.Site.outside
 #print axioms SurgerySpace.Site.group
+
+#print axioms TwoLink.Singular.Collar.fundamental_chain
+#print axioms TwoLink.Singular.Collar.shell_boundary
+#print axioms TwoLink.Singular.Collar.shell_ends
