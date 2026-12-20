@@ -583,3 +583,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Sard.dense_mregular
 #print axioms Sard.MRegular.finite
 #print axioms Sard.critical_values_null_manifold
+
+#print axioms Engulf.Cutoff.solve_smooth
+#print axioms Engulf.Cutoff.kernel
+#print axioms Polar.Motion.of_compact_support
+#print axioms Engulf.push

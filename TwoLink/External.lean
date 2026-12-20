@@ -13,6 +13,8 @@ public import TwoLink.External.EngulfShift
 public import TwoLink.External.MilnorHomology
 public import TwoLink.External.HigherHurDisk
 public import TwoLink.External.SardManifold
+public import TwoLink.External.EngulfCutoff
+public import TwoLink.External.EngulfPush
 
 /-!
 # Results on the external inputs
