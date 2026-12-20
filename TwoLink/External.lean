@@ -40,6 +40,7 @@ public import TwoLink.External.MeridianTraceTube
 public import TwoLink.External.EngulfSweepBox
 public import TwoLink.External.EngulfTilesGrow
 public import TwoLink.External.EngulfReduction
+public import TwoLink.External.MeridianTraceAtlas
 
 /-!
 # Results on the external inputs

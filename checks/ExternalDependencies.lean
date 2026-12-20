@@ -688,3 +688,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.engulfs_of_plates
 #print axioms Engulf.chart_of_plates
 #print axioms Engulf.capChart_of_plates
+
+#print axioms Meridian.Trace.atlas
+#print axioms Meridian.Trace.Atlas.full_iff
+#print axioms Meridian.Trace.Atlas.separated
+#print axioms Meridian.Trace.FramedTube.inv_smooth
