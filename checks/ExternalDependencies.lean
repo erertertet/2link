@@ -380,3 +380,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Diag.thom
 #print axioms Diag.IsThom.zero_iff
 #print axioms Diag.IsThom.slice_zero_iff
+
+#print axioms TwoLink.Singular.Collar.equivalence
+#print axioms TwoLink.Singular.Collar.simplyConnected
+#print axioms TwoLink.Singular.Collar.retract_off

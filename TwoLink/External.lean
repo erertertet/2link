@@ -50,6 +50,7 @@ public import TwoLink.External.FrameMatch
 public import TwoLink.External.SurgeryGroup
 public import TwoLink.External.DiagSign
 public import TwoLink.External.DiagSlice
+public import TwoLink.External.SingularCollar
 
 /-!
 # Results on the external inputs
