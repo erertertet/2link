@@ -681,3 +681,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.framed_tube
 #print axioms Meridian.Trace.FramedTube.norm_le_iff
 #print axioms Meridian.Trace.FramedTube.on_ray
+
+#print axioms Engulf.box_frontier
+#print axioms Engulf.Tile.grow

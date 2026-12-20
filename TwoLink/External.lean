@@ -37,6 +37,8 @@ public import TwoLink.External.RegularNormalize
 public import TwoLink.External.SmoothProductTube
 public import TwoLink.External.MeridianTrace
 public import TwoLink.External.MeridianTraceTube
+public import TwoLink.External.EngulfSweepBox
+public import TwoLink.External.EngulfTilesGrow
 
 /-!
 # Results on the external inputs
