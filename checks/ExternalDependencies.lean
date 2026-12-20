@@ -452,3 +452,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Singular.Cross.Form.disjoint
 #print axioms Singular.Cross.Form.boundary
 #print axioms Singular.Cross.Form.core_disk
+
+#print axioms FrameTube.Product.StableOn.glue
+#print axioms FrameTube.Transition.circle_extension
+#print axioms SurgerySpace.Tube.stable_of_matched
+#print axioms SurgerySpace.stable_circle_surgery
