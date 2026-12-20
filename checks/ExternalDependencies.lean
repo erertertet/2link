@@ -254,3 +254,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms OpenJoin.manifold
 #print axioms OpenJoin.left_local
 #print axioms OpenJoin.right_local
+
+#print axioms FrameTube.straighten
+#print axioms FrameTube.complete_frame

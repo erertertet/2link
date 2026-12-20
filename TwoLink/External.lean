@@ -22,6 +22,7 @@ public import TwoLink.External.FrameRadius
 public import TwoLink.External.OpenJoin
 public import TwoLink.External.ThomPropagation
 public import TwoLink.External.SmoothJoin
+public import TwoLink.External.FrameCancel
 
 /-!
 # Results on the external inputs
