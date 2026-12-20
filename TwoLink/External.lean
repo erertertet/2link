@@ -17,6 +17,7 @@ public import TwoLink.External.GPOutside
 public import TwoLink.External.SingularSmall
 public import TwoLink.External.SingularMV
 public import TwoLink.External.FrameGerm
+public import TwoLink.External.ThomOne
 
 /-!
 # Results on the external inputs

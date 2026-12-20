@@ -231,3 +231,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FrameTube.Stable.comp
 #print axioms FrameTube.Germ.exists_positive
 #print axioms FrameTube.Germ.derivative
+
+#print axioms Thom.detect
+#print axioms Thom.OneCocycle.homotopic
+#print axioms Thom.OneCocycle.potential
