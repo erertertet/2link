@@ -17,6 +17,7 @@ public import TwoLink.External.CircleAtlas
 public import TwoLink.External.ComplementSecond
 public import TwoLink.External.PunctureView
 public import TwoLink.External.DiskLocal
+public import TwoLink.External.OSTower
 
 /-!
 # Proofs and reductions for the five external inputs

@@ -102,3 +102,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Puncture.Perspective.separate
 #print axioms Polar.Motion.localize
 #print axioms Polar.Motion.match_points
+
+#print axioms Published.OS.Filtration.tower
+#print axioms Published.OS.Filtration.exhaustion
