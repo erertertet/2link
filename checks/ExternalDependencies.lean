@@ -796,3 +796,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Meridian.Trace.State.Sheet.collar
 #print axioms Meridian.Trace.State.Sheet.height
+
+#print axioms Morse.Level.embedding
+#print axioms Morse.Level.bandHomeomorph
+#print axioms Morse.Level.transport
