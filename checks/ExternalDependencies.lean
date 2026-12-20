@@ -343,3 +343,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Local.bdy_union
 #print axioms TwoLink.Singular.Local.bdy_of_points
 #print axioms TwoLink.Singular.Local.patch
+
+#print axioms Diag.boundaryClass_zero_iff
+#print axioms Diag.boundaryClass_surjective
+#print axioms Diag.boundaryClass_natural
