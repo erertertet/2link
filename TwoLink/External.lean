@@ -30,6 +30,7 @@ public import TwoLink.External.MeridianBall
 public import TwoLink.External.EngulfDiagram
 public import TwoLink.External.EngulfBall
 public import TwoLink.External.MeridianExtend
+public import TwoLink.External.EngulfCompose
 
 /-!
 # Results on the external inputs

@@ -649,3 +649,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.extension
 #print axioms Meridian.Classifier.Boundary.Extension.compact_band
 #print axioms Meridian.Classifier.Boundary.Extension.coords_on_ray
+
+#print axioms Engulf.Compression.exists_compression
+#print axioms Engulf.pairCover
