@@ -19,6 +19,7 @@ public import TwoLink.External.ConnectGerm
 public import TwoLink.External.FibreObstruction
 public import TwoLink.External.MorseOrderSwap
 public import TwoLink.External.SiteCritical
+public import TwoLink.External.MorseSorting
 
 /-!
 # Results on the external inputs

@@ -989,3 +989,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Site.Edit.points_eq
 #print axioms FibreBody.Site.Edit.install
 #print axioms FibreBody.Site.Edit.Valid.height
+
+#print axioms FibreBody.Height.sort_step
+#print axioms FibreBody.Height.sort
+#print axioms FibreBody.Height.ordered
