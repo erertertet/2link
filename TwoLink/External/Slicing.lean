@@ -1,6 +1,7 @@
 module
 
 public import TwoLink.External.SurgerySphere
+public import TwoLink.External.SingularSphere
 public import TwoLink.External.Cochran
 public import TwoLink.External.Novikov
 
@@ -70,19 +71,18 @@ theorem slice_of_prime_surgery (hm : 2 ≤ m) (x : L.Complement)
     (trace : Target μ (primeProjection (L.LinkGroup x)) →
       Nonempty (Bordism.Construction (L := fromSphere L) (x := x) μ
         (primeProjection (L.LinkGroup x))))
-    (o : Orientation₂)
     (dual : ∀ v : Candidate (fromSphere L), v.V.Duality)
     (handles : ∀ v : Candidate (fromSphere L), v.F.Handles x)
     (cut : ∀ (v : Candidate (fromSphere L)) (s : v.F.Embedded),
       Nonempty (Cobordism.Filling.Tube s) →
-        ∃ w, Nonempty (Candidate.Change o v w x s (dual v)))
+        ∃ w, Nonempty (Candidate.Change Singular.orientation₂ v w x s (dual v)))
     (ends : Cobordism.EndTheory (Sphere 4)) : SmoothlySlice L := by
   obtain ⟨T⟩ := hasProductTube hm L
   have mark : Marking μ := ⟨hn,T.basis hm hn⟩
   have t := mark.target_of_surjective (primeProjection_surjective (L.LinkGroup x))
     (prime_quotient_is_slicing_group hm L x)
   obtain ⟨c⟩ := trace t
-  obtain ⟨w,hw⟩ := correct_on_sphere (x := x) t.h₂ o (fun v => dual v.val)
+  obtain ⟨w,hw⟩ := correct_on_sphere (x := x) t.h₂ Singular.orientation₂ (fun v => dual v.val)
     (fun v => Cobordism.Filling.inclusion_surjective t mark.basis v.property (handles v.val))
     (fun v => cut v.val) (c.initial t)
   obtain ⟨D⟩ := product_of_endTheory ends w.val.V
