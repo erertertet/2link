@@ -910,3 +910,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Slit.stable_arc
 #print axioms Curve.Slit.bypass
 #print axioms Curve.Tube.paired_or_flip
+
+#print axioms Meridian.Connect.relative_frame
+#print axioms Meridian.Connect.splice
+#print axioms Meridian.Trace.Ends.Arc.chart
+#print axioms Meridian.Trace.Ends.Arc.tube

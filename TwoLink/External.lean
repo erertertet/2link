@@ -17,6 +17,7 @@ public import TwoLink.External.MorseOrderExtreme
 public import TwoLink.External.ParamGraph
 public import TwoLink.External.ParamSlice
 public import TwoLink.External.CurveBanks
+public import TwoLink.External.ConnectTube
 
 /-!
 # Results on the external inputs
