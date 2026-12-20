@@ -773,3 +773,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Nondegenerate.normal
 
 #print axioms Morse.relative_band
+
+#print axioms FibreBody.Site.result
+#print axioms FibreBody.Site.keep_int
+#print axioms FibreBody.Site.side_rim

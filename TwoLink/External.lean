@@ -14,6 +14,7 @@ public import TwoLink.External.FibreInitial
 public import TwoLink.External.SpinDichotomy
 public import TwoLink.External.MorseLemma
 public import TwoLink.External.MorseFlowRelative
+public import TwoLink.External.FibreSurgery
 
 /-!
 # Results on the external inputs
