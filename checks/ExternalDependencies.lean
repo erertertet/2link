@@ -515,3 +515,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms CapEnds.h2
 #print axioms CapEnds.capped
 #print axioms CapEnds.exists_capped
+
+#print axioms Exterior.sphere_chart
+#print axioms Exterior.compact_core_filling
+#print axioms Exterior.path_connected
+#print axioms Exterior.fg
