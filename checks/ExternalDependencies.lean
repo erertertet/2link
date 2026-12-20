@@ -457,3 +457,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FrameTube.Transition.circle_extension
 #print axioms SurgerySpace.Tube.stable_of_matched
 #print axioms SurgerySpace.stable_circle_surgery
+
+#print axioms Singular.Cap.free_step

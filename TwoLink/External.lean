@@ -67,6 +67,7 @@ public import TwoLink.External.CrossPair
 public import TwoLink.External.SurgeryCircleGroup
 public import TwoLink.External.CrossForm
 public import TwoLink.External.FrameCircle
+public import TwoLink.External.SingularCapFree
 
 /-!
 # Results on the external inputs
