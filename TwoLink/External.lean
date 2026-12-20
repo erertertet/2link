@@ -11,6 +11,8 @@ public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.TrackScale
 public import TwoLink.External.TwistedMove
+public import TwoLink.External.MorseCancelStripeInverse
+public import TwoLink.External.MorseCancelWeight
 
 /-!
 # Results on the external inputs

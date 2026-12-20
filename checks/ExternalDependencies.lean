@@ -1154,3 +1154,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Peak.move
 #print axioms FibreBody.Height.Peak.erase
 #print axioms FibreBody.Height.Peak.erase_above
+
+#print axioms Morse.Cancellation.Stripe.inverse_axes
+#print axioms Morse.Cancellation.Stripe.Radius.square_smooth
