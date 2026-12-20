@@ -27,6 +27,7 @@ public import TwoLink.External.ThomInitial
 public import TwoLink.External.SingularCutProduct
 public import TwoLink.External.GPEnd
 public import TwoLink.External.SurgeryPolar
+public import TwoLink.External.FrameStable
 
 /-!
 # Results on the external inputs

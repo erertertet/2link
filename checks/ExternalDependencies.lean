@@ -274,3 +274,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.flip_flip
 #print axioms SurgerySpace.flip_smooth
 #print axioms SurgerySpace.polar
+
+#print axioms FrameTube.tube_of_stable
+#print axioms FrameTube.framable_of_marked_stable
+#print axioms FrameTube.framable_of_stable
+#print axioms FrameTube.framable_of_open
