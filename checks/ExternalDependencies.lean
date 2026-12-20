@@ -509,3 +509,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Exterior.Chart.push
 #print axioms Exterior.Chart.exists_push
 #print axioms Exterior.compact_core
+
+#print axioms CapEnds.compact
+#print axioms CapEnds.simple
+#print axioms CapEnds.h2
+#print axioms CapEnds.capped
+#print axioms CapEnds.exists_capped

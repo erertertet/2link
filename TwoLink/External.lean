@@ -77,6 +77,7 @@ public import TwoLink.External.SurgeryFinite
 public import TwoLink.External.CapEndsTopology
 public import TwoLink.External.UncapSlice
 public import TwoLink.External.ExteriorCore
+public import TwoLink.External.CapEndsProof
 
 /-!
 # Results on the external inputs
