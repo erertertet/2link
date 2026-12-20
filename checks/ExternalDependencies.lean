@@ -851,3 +851,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.no_jump
 #print axioms Curve.Tube.not_regular
 #print axioms Curve.Tube.distinct_matching
+
+#print axioms changeParam_carrier
+#print axioms Meridian.Trace.State.finish_changed
+#print axioms Meridian.Trace.Family.resolve_either
+#print axioms Meridian.Trace.Family.slice_changed

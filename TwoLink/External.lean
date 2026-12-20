@@ -8,6 +8,7 @@ public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.MorseFlowCollar
 public import TwoLink.External.CurveRegion
+public import TwoLink.External.FibreParam
 
 /-!
 # Results on the external inputs
