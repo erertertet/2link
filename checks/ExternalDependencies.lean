@@ -183,3 +183,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Hur.Spherical.neg
 #print axioms Hur.score_tetra
 #print axioms Hur.Sweep.quotient
+
+#print axioms GP.allowed_dense
+#print axioms GP.perturb
+#print axioms GP.step
+#print axioms GP.finite_step
+#print axioms GP.perturb_cover

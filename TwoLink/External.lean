@@ -7,6 +7,7 @@ public import TwoLink.External.SphereTriangle
 public import TwoLink.External.SingularClasses
 public import TwoLink.External.HurSphere
 public import TwoLink.External.HurSweep
+public import TwoLink.External.GPCover
 
 /-!
 # Results on the external inputs
