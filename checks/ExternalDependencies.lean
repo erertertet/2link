@@ -333,3 +333,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms SurgerySpace.Tube.modified_continuous
 #print axioms SurgerySpace.Tube.extend_map
+
+#print axioms Diag.patch
+#print axioms Diag.glue

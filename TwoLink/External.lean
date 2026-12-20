@@ -40,6 +40,7 @@ public import TwoLink.External.SurgeryFrame
 public import TwoLink.External.SingularFinite
 public import TwoLink.External.SingularFiniteCollar
 public import TwoLink.External.SurgeryMark
+public import TwoLink.External.DiagGlue
 
 /-!
 # Results on the external inputs
