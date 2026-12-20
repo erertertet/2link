@@ -307,3 +307,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Thom.collar_off
 #print axioms Thom.boundary_chart
 #print axioms Thom.flat_all
+
+#print axioms Thom.surjective
+#print axioms prime_inclusion_surjective
+#print axioms prime_surgery_representative

@@ -1,7 +1,6 @@
 module
 
-public import TwoLink.External.SurgerySphere
-public import TwoLink.External.SingularSphere
+public import TwoLink.External.SurgeryLift
 public import TwoLink.External.Cochran
 public import TwoLink.External.Novikov
 
@@ -26,28 +25,23 @@ variable {m : ℕ} {L : TwoLink m} {x : L.Complement}
 /-- Correct the second homology of the marked cobordism using the
 integral descent. The hypotheses concern only marked fillings of this
 one link. -/
-theorem correct_on_sphere {P : Type} [Group P] {φ : L.LinkGroup x →* P}
-    (hp : H2Zero P) (o : Orientation₂)
-    (dual : ∀ v : MarkedState (L := fromSphere L) (x := x) φ, v.val.V.Duality)
-    (lift : ∀ v : MarkedState (L := fromSphere L) (x := x) φ,
-      Function.Surjective (push 2 v.val.F.inclusion))
-    (cut : ∀ (v : MarkedState (L := fromSphere L) (x := x) φ) (s : v.val.F.Embedded),
+theorem correct_on_sphere (hm : 2 ≤ m)
+    (dual : ∀ v : PrimeState L x, v.val.V.Duality)
+    (cut : ∀ (v : PrimeState L x) (s : v.val.F.Embedded),
       Nonempty (Cobordism.Filling.Tube s) →
-        ∃ w, Nonempty (Candidate.Change o v.val w x s (dual v)))
-    (initial : Nonempty (MarkedState (L := fromSphere L) (x := x) φ)) :
-    ∃ w : MarkedState (L := fromSphere L) (x := x) φ, Subsingleton (H₂ w.val.V.Space) := by
+        ∃ w, Nonempty (Candidate.Change Singular.orientation₂ v.val w x s (dual v)))
+    (initial : Nonempty (PrimeState L x)) :
+    ∃ w : PrimeState L x, Subsingleton (H₂ w.val.V.Space) := by
   have : Subsingleton (H₂ (Sphere 4)) := sphere_h₂_zero (by decide)
-  let W := MarkedState (L := fromSphere L) (x := x) φ
+  let W := PrimeState L x
   let step (v w : W) := ∃ s : v.val.F.Embedded,
-    Nonempty (Candidate.Change o v.val w.val x s (dual v))
+    Nonempty (Candidate.Change Singular.orientation₂ v.val w.val x s (dual v))
   let data := fun v : W => (dual v).stage
   have op : SingleSurgery data step := by
     intro v z _ _
-    let _ := v.val.connected
-    obtain ⟨s,ht,he,_⟩ := surgery_sphere o v.property hp v.val.framing z (lift v z)
+    obtain ⟨s,ht,he⟩ := prime_surgery_representative hm v z
     obtain ⟨w,⟨c⟩⟩ := cut v s ht
     refine ⟨⟨w,c.marked v.property⟩,⟨s,⟨c⟩⟩,?_⟩
-    change s.cls o = z at he
     subst z
     exact ⟨_,_,c.homology,c.relative⟩
   obtain ⟨v⟩ := initial
@@ -72,7 +66,6 @@ theorem slice_of_prime_surgery (hm : 2 ≤ m) (x : L.Complement)
       Nonempty (Bordism.Construction (L := fromSphere L) (x := x) μ
         (primeProjection (L.LinkGroup x))))
     (dual : ∀ v : Candidate (fromSphere L), v.V.Duality)
-    (handles : ∀ v : Candidate (fromSphere L), v.F.Handles x)
     (cut : ∀ (v : Candidate (fromSphere L)) (s : v.F.Embedded),
       Nonempty (Cobordism.Filling.Tube s) →
         ∃ w, Nonempty (Candidate.Change Singular.orientation₂ v w x s (dual v)))
@@ -82,8 +75,7 @@ theorem slice_of_prime_surgery (hm : 2 ≤ m) (x : L.Complement)
   have t := mark.target_of_surjective (primeProjection_surjective (L.LinkGroup x))
     (prime_quotient_is_slicing_group hm L x)
   obtain ⟨c⟩ := trace t
-  obtain ⟨w,hw⟩ := correct_on_sphere (x := x) t.h₂ Singular.orientation₂ (fun v => dual v.val)
-    (fun v => Cobordism.Filling.inclusion_surjective t mark.basis v.property (handles v.val))
+  obtain ⟨w,hw⟩ := correct_on_sphere (x := x) hm (fun v => dual v.val)
     (fun v => cut v.val) (c.initial t)
   obtain ⟨D⟩ := product_of_endTheory ends w.val.V
   exact ⟨Radial.balls (D.balls w.val.F)⟩
