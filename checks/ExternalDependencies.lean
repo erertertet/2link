@@ -222,3 +222,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms surgery_sphere
 #print axioms correct_on_sphere
 #print axioms product_of_endTheory
+
+#print axioms TwoLink.Singular.Cover.mem_range_δ
+#print axioms TwoLink.Singular.Cover.δ_eq_zero
+#print axioms TwoLink.Singular.Cover.sum_eq_zero
+#print axioms TwoLink.Singular.Cover.equiv

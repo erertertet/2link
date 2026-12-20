@@ -15,6 +15,7 @@ public import TwoLink.External.SingularSubdivision
 public import TwoLink.External.HurHopf
 public import TwoLink.External.GPOutside
 public import TwoLink.External.SingularSmall
+public import TwoLink.External.SingularMV
 
 /-!
 # Results on the external inputs
