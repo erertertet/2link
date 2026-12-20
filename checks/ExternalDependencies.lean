@@ -445,3 +445,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.codim_simple
 #print axioms SurgerySpace.Domain.codim_simple
 #print axioms SurgerySpace.Domain.both_connected
+
+#print axioms Singular.Cross.disk_nonzero
+#print axioms Singular.Cross.slide
+#print axioms Singular.Cross.Form.exists_form
+#print axioms Singular.Cross.Form.disjoint
+#print axioms Singular.Cross.Form.boundary
+#print axioms Singular.Cross.Form.core_disk
