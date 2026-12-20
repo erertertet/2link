@@ -1104,3 +1104,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Cancellation.tangent_decrease
 #print axioms Morse.Stage.caps_of_once
 #print axioms Morse.Stage.Caps.angular
+
+#print axioms Twisted.profile_valid
+#print axioms Twisted.factor_high
+#print axioms Twisted.correction_smooth
+#print axioms Twisted.incoming_flip
