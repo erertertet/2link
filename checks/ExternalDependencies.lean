@@ -670,3 +670,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms smoothProductTube
 #print axioms ProductTube.smoothInv
 #print axioms ProductTube.localDiffeo
+
+#print axioms Meridian.trace
+#print axioms Meridian.Trace.disjoint
+#print axioms Meridian.Trace.boundary
+#print axioms Meridian.Trace.exterior_mark
+#print axioms Meridian.Trace.normal_value
