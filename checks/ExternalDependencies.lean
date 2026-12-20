@@ -91,3 +91,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TubeRadius.regular_global
 #print axioms normalTube
+
+#print axioms LocalCochain.cyclic_exact
+#print axioms LocalCochain.h₂_zero_of_restriction
+#print axioms ProductTube.angular
+#print axioms ProductTube.group_h₂
