@@ -311,3 +311,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Thom.surjective
 #print axioms prime_inclusion_surjective
 #print axioms prime_surgery_representative
+
+#print axioms FrameTube.FramedOn.across_tube
+#print axioms FrameTube.FramedOn.pull
+#print axioms FrameTube.FramedOn.framable
