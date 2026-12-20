@@ -425,3 +425,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Singular.Cross.d_s32
 #print axioms Singular.Cross.d_s33
 #print axioms Singular.Cross.swap_s23
+
+#print axioms StableState.operate
+#print axioms StableState.stage
+#print axioms StableState.correct
