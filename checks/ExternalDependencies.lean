@@ -1092,3 +1092,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Track.change_smooth
 #print axioms Morse.Track.compare
 #print axioms Morse.Track.passage
+
+#print axioms Curve.Tube.separates_sphere
+#print axioms FibreBody.Height.Reduced.lower
+#print axioms FibreBody.Height.Reduced.upper_level
+#print axioms FibreBody.Height.Reduced.nonseparating
+#print axioms FibreBody.Height.Reduced.adjacent
+#print axioms FibreBody.Height.Reduced.stages

@@ -28,6 +28,7 @@ public import TwoLink.External.MorseCancelHighEnd
 public import TwoLink.External.MorseMergeReduced
 public import TwoLink.External.MorseCancelPair
 public import TwoLink.External.TrackMotion
+public import TwoLink.External.MorsePeakExistence
 
 /-!
 # Results on the external inputs
