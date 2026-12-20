@@ -845,3 +845,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.marked_trace
 #print axioms Meridian.Trace.exterior_connected
 #print axioms Meridian.Trace.Marked.route
+
+#print axioms Morse.collared_band

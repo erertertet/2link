@@ -6,6 +6,7 @@ public import TwoLink.External.MorseHandleEnds
 public import TwoLink.External.MorseRimTop
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
+public import TwoLink.External.MorseFlowCollar
 
 /-!
 # Results on the external inputs
