@@ -13,6 +13,7 @@ public import TwoLink.External.TrackScale
 public import TwoLink.External.TwistedMove
 public import TwoLink.External.MorseCancelStripeInverse
 public import TwoLink.External.MorseCancelWeight
+public import TwoLink.External.PeakTwisted
 
 /-!
 # Results on the external inputs
