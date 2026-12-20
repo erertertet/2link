@@ -74,6 +74,7 @@ public import TwoLink.External.SurgeryCircleStep
 public import TwoLink.External.UncapChart
 public import TwoLink.External.UncapCone
 public import TwoLink.External.SurgeryFinite
+public import TwoLink.External.CapEndsTopology
 
 /-!
 # Results on the external inputs
