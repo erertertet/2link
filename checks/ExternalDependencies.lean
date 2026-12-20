@@ -1137,3 +1137,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.Transverse.finite
 #print axioms Morse.Passage.perturb
 #print axioms Curve.Tube.Transverse.nonseparating
+
+#print axioms Morse.Meeting.cancel
+#print axioms Curve.Tube.push_count
+#print axioms Curve.Tube.push_free
+#print axioms FibreBody.Height.Peak.inside
+#print axioms FibreBody.Height.minimal_peak
