@@ -936,3 +936,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms LevelFrame.Block.sign
 #print axioms LevelFrame.Block.change_jac
 #print axioms LevelFrame.Block.orientation
+
+#print axioms Morse.EndShift.strip
+#print axioms FibreBody.Height.plane_collar
+#print axioms Meridian.Trace.State.Sheet.level_orientation

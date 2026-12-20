@@ -1,31 +1,16 @@
 module
 
-public import TwoLink.External.ConnectMarker
-public import TwoLink.External.CurvePath
-public import TwoLink.External.FibreParam
-public import TwoLink.External.MorseBallCenter
-public import TwoLink.External.MorseBallProfile
-public import TwoLink.External.MorseHandleEnds
-public import TwoLink.External.ParamStraight
-public import TwoLink.External.Slicing
-public import TwoLink.External.SpinParity
-public import TwoLink.External.CurveExit
-public import TwoLink.External.MorseBallRadial
-public import TwoLink.External.MorseBall
-public import TwoLink.External.CurveJoin
-public import TwoLink.External.MorseOrderExtreme
-public import TwoLink.External.ParamGraph
-public import TwoLink.External.ParamSlice
-public import TwoLink.External.CurveBanks
-public import TwoLink.External.ConnectTube
-public import TwoLink.External.CurveOrientation
-public import TwoLink.External.CurveFacing
-public import TwoLink.External.MorseStageCurve
-public import TwoLink.External.MorsePassage
-public import TwoLink.External.CurveTransverse
 public import TwoLink.External.ConnectReady
 public import TwoLink.External.CurveDisjoint
-public import TwoLink.External.LevelOrient
+public import TwoLink.External.CurveTransverse
+public import TwoLink.External.LevelSurface
+public import TwoLink.External.MorseBall
+public import TwoLink.External.MorseOrderExtreme
+public import TwoLink.External.MorsePassage
+public import TwoLink.External.MorseStageCurve
+public import TwoLink.External.ParamSlice
+public import TwoLink.External.Slicing
+public import TwoLink.External.SpinParity
 
 /-!
 # Results on the external inputs
