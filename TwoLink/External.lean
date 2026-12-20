@@ -33,6 +33,7 @@ public import TwoLink.External.MeridianExtend
 public import TwoLink.External.EngulfCompose
 public import TwoLink.External.RegularLevel
 public import TwoLink.External.MeridianPerturb
+public import TwoLink.External.RegularNormalize
 
 /-!
 # Results on the external inputs

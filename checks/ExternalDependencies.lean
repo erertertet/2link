@@ -661,3 +661,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Classifier.Boundary.Extension.adjust
 #print axioms Meridian.Classifier.Boundary.Extension.Adjustment.disk_iff
 #print axioms Meridian.Classifier.Boundary.Extension.Adjustment.ray
+
+#print axioms RegularLevel.normal_frame
+#print axioms RegularLevel.seed
+#print axioms RegularLevel.inverse_near_compact
+#print axioms RegularLevel.exact_lift
