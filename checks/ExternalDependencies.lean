@@ -788,3 +788,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Morse.Normal.wallModel
 #print axioms Morse.Normal.small_product
+
+#print axioms PlanePair.polar_plane
+#print axioms PlanePair.polar_band
+#print axioms Meridian.Trace.State.Sheet.ambient_embedding
+#print axioms Meridian.Trace.State.Sheet.admissible_or_twisted
