@@ -49,6 +49,7 @@ public import TwoLink.External.HollowFrame
 public import TwoLink.External.MeridianHollow
 public import TwoLink.External.MeridianState
 public import TwoLink.External.EngulfHomSmooth
+public import TwoLink.External.EngulfSweepSheet
 
 /-!
 # Results on the external inputs
