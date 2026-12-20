@@ -1041,3 +1041,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.candidates
 #print axioms FibreBody.Height.Horizontal.lower_value
 #print axioms FibreBody.Height.Horizontal.upper_value
+
+#print axioms Morse.Merge.contact
+#print axioms Morse.Merge.Sides.index_one
+#print axioms Morse.Merge.Contact.once
+#print axioms Morse.Merge.Contact.lower
+#print axioms Morse.Merge.lower_past

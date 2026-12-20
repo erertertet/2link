@@ -17,6 +17,8 @@ public import TwoLink.External.SiteConnected
 public import TwoLink.External.TwistedIndex
 public import TwoLink.External.MorseCancelCollar
 public import TwoLink.External.RoundEdit
+public import TwoLink.External.MorseMergeMinimum
+public import TwoLink.External.MorseMergeLower
 
 /-!
 # Results on the external inputs
