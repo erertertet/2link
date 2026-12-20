@@ -235,3 +235,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Thom.detect
 #print axioms Thom.OneCocycle.homotopic
 #print axioms Thom.OneCocycle.potential
+
+#print axioms FrameTube.product_tube
+#print axioms FrameTube.tube

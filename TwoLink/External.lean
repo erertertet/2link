@@ -18,6 +18,7 @@ public import TwoLink.External.SingularSmall
 public import TwoLink.External.SingularMV
 public import TwoLink.External.FrameGerm
 public import TwoLink.External.ThomOne
+public import TwoLink.External.FrameRadius
 
 /-!
 # Results on the external inputs
