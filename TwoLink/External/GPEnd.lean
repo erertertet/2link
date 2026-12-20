@@ -43,13 +43,13 @@ theorem collar_interior (x : X) {t : ℝ} (ht : 0 < t) :
   exact (c.inside y s).mpr (le_of_lt hs.2)
 
 
-variable [Nonempty X] {K : Set S} {f : C(S,Y)}
+variable {d : ℕ} [Nonempty X] {K : Set (Sphere d)} {f : C(Sphere d,Y)}
 
 /-- Move the points over a prescribed closed subset into the interior,
 leaving every other point either fixed or in the interior. -/
 theorem push_family (hf : ∀ x, f x ∈ V) (hK : IsClosed K)
     (hs : MapsTo f K (range c.c)) :
-    ∃ H : ℝ × S → Y, Continuous H ∧ (∀ x, H (0,x) = f x) ∧
+    ∃ H : ℝ × Sphere d → Y, Continuous H ∧ (∀ x, H (0,x) = f x) ∧
       ∀ t : ℝ, 0 < t → ∀ x, H (t,x) ∈ interior V ∨ (x ∉ K ∧ H (t,x) = f x) := by
   classical
   let e := (collar_open c).toOpenPartialHomeomorph c.c
@@ -57,13 +57,13 @@ theorem push_family (hf : ∀ x, f x ∈ V) (hK : IsClosed K)
   let U := f ⁻¹' e.target
   have hU : IsOpen U := e.open_target.preimage f.continuous
   have hsub : K ⊆ U := by unfold U; rw [ht]; exact hs
-  obtain ⟨a,ha,hb,hbound⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed (𝓡 2)
+  obtain ⟨a,ha,hb,hbound⟩ := exists_contMDiffMap_zero_one_nhds_of_isClosed (𝓡 d)
     (n := ⊤) hU.isClosed_compl hK (Set.disjoint_left.mpr fun _ hn hx => hn (hsub hx))
   let z := e.symm ∘ f
-  let H (p : ℝ × S) :=
+  let H (p : ℝ × Sphere d) :=
     if p.2 ∈ U then c.c ((z p.2).1,(z p.2).2 + p.1 * a p.2) else f p.2
   have he (x) (hx : x ∈ U) : c.c (z x) = f x := e.right_inv hx
-  have hz (t : ℝ) (x : S) (h : t * a x = 0) : H (t,x) = f x := by
+  have hz (t : ℝ) (x : Sphere d) (h : t * a x = 0) : H (t,x) = f x := by
     by_cases hx : x ∈ U
     · simpa [H,hx,h] using he x hx
     · exact ite_eq_right hx
@@ -71,8 +71,8 @@ theorem push_family (hf : ∀ x, f x ∈ V) (hK : IsClosed K)
   · apply continuous_iff_continuousAt.mpr
     intro p
     by_cases hx : p.2 ∈ U
-    · have hc : ContinuousAt (fun q : ℝ × S => z q.2) p :=
-        (e.symm.continuousAt hx).comp (f := fun q : ℝ × S => f q.2)
+    · have hc : ContinuousAt (fun q : ℝ × Sphere d => z q.2) p :=
+        (e.symm.continuousAt hx).comp (f := fun q : ℝ × Sphere d => f q.2)
           (f.continuous.comp continuous_snd).continuousAt
       have hd := hc.fst.prodMk_nhds (hc.snd.add
         (continuous_fst.continuousAt.mul (a.contMDiff.continuous.comp continuous_snd).continuousAt))
@@ -102,10 +102,10 @@ theorem push_family (hf : ∀ x, f x ∈ V) (hK : IsClosed K)
 
 theorem push_closed {W : Set Y} (ho : IsOpen W) (hf : ∀ x, f x ∈ V ∩ W)
     (hK : IsClosed K) (hs : MapsTo f K (range c.c)) :
-    ∃ g : C(S,Y), Deforms (Prod.snd ⁻¹' (V ∩ W)) f g ∧
+    ∃ g : C(Sphere d,Y), Deforms (Prod.snd ⁻¹' (V ∩ W)) f g ∧
       ∀ x, g x ∈ interior V ∨ (x ∉ K ∧ g x = f x) := by
   obtain ⟨H,hc,h₀,h⟩ := push_family c (fun x => (hf x).1) hK hs
-  have hsub : {(0 : ℝ)} ×ˢ (univ : Set S) ⊆ H ⁻¹' W := by
+  have hsub : {(0 : ℝ)} ×ˢ (univ : Set (Sphere d)) ⊆ H ⁻¹' W := by
     rintro ⟨t,x⟩ ⟨ht,_⟩
     change t = 0 at ht
     subst t
@@ -115,7 +115,7 @@ theorem push_closed {W : Set Y} (ho : IsOpen W) (hf : ∀ x, f x ∈ V ∩ W)
   obtain ⟨A,B,hA,_,ha,hb,hu⟩ :=
     generalized_tube_lemma isCompact_singleton isCompact_univ (ho.preimage hc) hsub
   obtain ⟨δ,hδ,hd⟩ := nhds_basis_closedBall.mem_iff.mp (hA.mem_nhds (ha (mem_singleton 0)))
-  let g : C(S,Y) := ⟨fun x => H (δ,x),hc.comp (continuous_const.prodMk continuous_id)⟩
+  let g : C(Sphere d,Y) := ⟨fun x => H (δ,x),hc.comp (continuous_const.prodMk continuous_id)⟩
   refine ⟨g,⟨{
     toFun := fun p => H ((p.1 : ℝ)*δ,p.2)
     continuous_toFun := hc.comp (by fun_prop)
@@ -143,7 +143,7 @@ of the source keeps the homotopy inside an arbitrary open avoidance set. -/
 theorem push_interior (c₀ c₁ : EndCollar X V)
     (hbd : frontier V ⊆ range c₀.c ∪ range c₁.c)
     {W : Set Y} (ho : IsOpen W) (hf : ∀ x, f x ∈ V ∩ W) :
-    ∃ g : C(S,Y), Deforms (Prod.snd ⁻¹' (V ∩ W)) f g ∧ ∀ x, g x ∈ interior V ∩ W := by
+    ∃ g : C(Sphere d,Y), Deforms (Prod.snd ⁻¹' (V ∩ W)) f g ∧ ∀ x, g x ∈ interior V ∩ W := by
   let K := (f ⁻¹' (interior V ∪ range c₁.c))ᶜ
   have hc : IsClosed K := ((isOpen_interior.union (collar_open c₁).isOpen_range).preimage
     f.continuous).isClosed_compl

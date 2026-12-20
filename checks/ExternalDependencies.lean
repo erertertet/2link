@@ -326,3 +326,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TwoLink.Singular.finite_inclusion
 #print axioms TwoLink.Singular.finite_homology
+
+#print axioms GP.circle_outside
