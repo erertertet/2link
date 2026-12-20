@@ -352,3 +352,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Shrink.near
 #print axioms SurgerySpace.Tube.collar
 #print axioms SurgerySpace.Tube.Collar.disjoint
+
+#print axioms Diag.local_vanish
+#print axioms Diag.index_zero
+#print axioms Diag.index_surjective
+#print axioms Diag.Chart.small_square
+#print axioms Diag.Chart.projection_val

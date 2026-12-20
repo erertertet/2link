@@ -44,6 +44,7 @@ public import TwoLink.External.DiagGlue
 public import TwoLink.External.SingularLocalPatch
 public import TwoLink.External.DiagPair
 public import TwoLink.External.SurgeryCollar
+public import TwoLink.External.DiagCharts
 
 /-!
 # Results on the external inputs
