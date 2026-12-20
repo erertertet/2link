@@ -1166,3 +1166,11 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Peak.Reduction.below
 #print axioms FibreBody.Height.Peak.Reduction.above
 #print axioms FibreBody.Height.Peak.Reduction.twisted_peak
+
+#print axioms FibreBody.Height.Horizontal.upper_stage
+#print axioms FibreBody.Height.Horizontal.lower_stage
+#print axioms FibreBody.Height.Horizontal.round_count_le
+#print axioms FibreBody.Height.Horizontal.round_below
+#print axioms FibreBody.Height.Horizontal.round_above
+#print axioms FibreBody.Height.Horizontal.round_lower
+#print axioms FibreBody.Height.Horizontal.round_upper
