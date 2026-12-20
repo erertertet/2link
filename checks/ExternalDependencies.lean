@@ -1114,3 +1114,13 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.travel_full
 #print axioms FibreBody.Height.Horizontal.downward_dehn
 #print axioms FibreBody.Height.Horizontal.twisted_motion
+
+#print axioms Morse.Band.critical
+#print axioms Morse.Band.of_map
+#print axioms Morse.Band.track
+#print axioms Morse.Band.stage
+#print axioms Morse.Stage.waist_time
+#print axioms Morse.Stage.foot_time
+#print axioms Morse.Across.trans
+#print axioms Morse.Track.across
+#print axioms Morse.Across.move

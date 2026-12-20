@@ -32,6 +32,9 @@ public import TwoLink.External.MorsePeakExistence
 public import TwoLink.External.MorseCancelGlow
 public import TwoLink.External.TwistedMovePatch
 public import TwoLink.External.TwistedMove
+public import TwoLink.External.BandCircle
+public import TwoLink.External.BandInverse
+public import TwoLink.External.MorseAcross
 
 /-!
 # Results on the external inputs
