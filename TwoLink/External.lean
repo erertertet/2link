@@ -26,6 +26,7 @@ public import TwoLink.External.FibreStable
 public import TwoLink.External.SpinProduct
 public import TwoLink.External.MorseRimTop
 public import TwoLink.External.FibreResult
+public import TwoLink.External.SpinCharacter
 
 /-!
 # Results on the external inputs

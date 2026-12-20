@@ -814,3 +814,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.State.Sheet.Lift.injective
 #print axioms Meridian.Trace.State.Sheet.Lift.sheet
 #print axioms Meridian.Trace.State.Sheet.Lift.other
+
+#print axioms Spin.trans_null
+#print axioms Spin.compose_iff
+#print axioms Spin.character
