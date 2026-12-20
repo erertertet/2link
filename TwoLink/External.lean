@@ -55,6 +55,7 @@ public import TwoLink.External.EngulfHomotopy
 public import TwoLink.External.EngulfSweepMove
 public import TwoLink.External.MorsePerturb
 public import TwoLink.External.EngulfSweepCover
+public import TwoLink.External.EngulfConclusion
 
 /-!
 # Results on the external inputs

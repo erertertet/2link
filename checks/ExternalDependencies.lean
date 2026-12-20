@@ -734,3 +734,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.MorseOn.finite
 
 #print axioms Engulf.Sweep.movePatch_at
+
+#print axioms Engulf.engulfs
+#print axioms Engulf.add_square
+#print axioms capChart
+#print axioms InitialFilling.smoothlySlice
+#print axioms every_two_link_is_slice_of_initial
+#print axioms any_two_links_are_concordant_of_initial
