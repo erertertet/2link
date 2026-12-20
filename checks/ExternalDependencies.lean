@@ -847,3 +847,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Marked.route
 
 #print axioms Morse.collared_band
+
+#print axioms Curve.Tube.no_jump
+#print axioms Curve.Tube.not_regular
+#print axioms Curve.Tube.distinct_matching
