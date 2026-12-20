@@ -505,3 +505,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Uncap.slice_of_patch
 #print axioms Uncap.slice
+
+#print axioms Exterior.Chart.push
+#print axioms Exterior.Chart.exists_push
+#print axioms Exterior.compact_core
