@@ -729,3 +729,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Engulf.Sweep.ae_few
 #print axioms Engulf.Sweep.Bridge.transfer
 #print axioms Engulf.Sweep.MovePatch.often_bad
+
+#print axioms Morse.approximate
+#print axioms Morse.MorseOn.finite
