@@ -319,3 +319,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.transfer_local
 #print axioms SurgerySpace.Tube.undo_local
 #print axioms SurgerySpace.Tube.framed
+
+#print axioms GP.general_position_of_le
+#print axioms GP.circle_position
+#print axioms GP.circle_embedding

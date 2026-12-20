@@ -18,31 +18,33 @@ namespace TwoLink.External.GP
 open scoped ContDiff Topology Manifold unitInterval
 open Function Set Filter Metric Manifold
 
+variable {d : ℕ}
+
 variable {Y : Type} [TopologicalSpace Y]
 
-def Respects (Ω : Set (S × Y)) (f : C(S,Y)) : Prop := ∀ x, (x,f x) ∈ Ω
+def Respects (Ω : Set (Sphere d × Y)) (f : C(Sphere d,Y)) : Prop := ∀ x, (x,f x) ∈ Ω
 
-abbrev Deforms (Ω : Set (S × Y)) (f g : C(S,Y)) : Prop :=
+abbrev Deforms (Ω : Set (Sphere d × Y)) (f g : C(Sphere d,Y)) : Prop :=
   f.HomotopicWith g (Respects Ω)
 
-lemma endpoint {Ω : Set (S × Y)} {f g : C(S,Y)} (h : Deforms Ω f g) : Respects Ω g := by
+lemma endpoint {Ω : Set (Sphere d × Y)} {f g : C(Sphere d,Y)} (h : Deforms Ω f g) : Respects Ω g := by
   obtain ⟨H⟩ := h
   intro x
   have hh : (x,H (1,x)) ∈ Ω := H.prop' 1 x
   rwa [H.apply_one] at hh
 
 /-- An additive change in a single target chart. -/
-structure Update (e : OpenPartialHomeomorph Y (E 5)) (f g : C(S,Y)) (u : S → E 5) : Prop where
+structure Update (e : OpenPartialHomeomorph Y (E 5)) (f g : C(Sphere d,Y)) (u : Sphere d → E 5) : Prop where
   inside : ∀ x, f x ∈ e.source → g x ∈ e.source ∧ e (g x) = e (f x) + u x
   away : ∀ x, f x ∉ e.source → ⇑g =ᶠ[𝓝 x] ⇑f
 
-variable {Ω : Set (S × Y)} {e : OpenPartialHomeomorph Y (E 5)} {f g : C(S,Y)}
-  {K : Set S} {u : S → E 5}
+variable {Ω : Set (Sphere d × Y)} {e : OpenPartialHomeomorph Y (E 5)} {f g : C(Sphere d,Y)}
+  {K : Set (Sphere d)} {u : Sphere d → E 5}
 
-lemma Update.outside (h : Update e f g u) {x : S} (hx : f x ∉ e.source) :
+lemma Update.outside (h : Update e f g u) {x : Sphere d} (hx : f x ∉ e.source) :
     g x ∉ e.source := by rw [(h.away x hx).eq_of_nhds]; exact hx
 
-lemma Update.equation (h : Update e f g u) {x : S} (hx : f x ∈ e.source) :
+lemma Update.equation (h : Update e f g u) {x : Sphere d} (hx : f x ∈ e.source) :
     e ∘ g =ᶠ[𝓝 x] (e ∘ f) + u := by
   filter_upwards [f.continuous.continuousAt.eventually (e.open_source.mem_nhds hx)] with z hz
   exact (h.inside z hz).2
@@ -51,15 +53,15 @@ lemma perturbation_radius (ho : IsOpen Ω) (hf : Respects Ω f)
     (hK : IsClosed K) (hsub : MapsTo f K e.source) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ x ∈ K, ∀ w : E 5, ‖w‖ < δ →
       e (f x) + w ∈ e.target ∧ (x,e.symm (e (f x) + w)) ∈ Ω := by
-  let A (p : S × E 5) := e (f p.1) + p.2
-  let W := {p : S × E 5 | f p.1 ∈ e.source ∧ A p ∈ e.target ∧ (p.1,e.symm (A p)) ∈ Ω}
+  let A (p : Sphere d × E 5) := e (f p.1) + p.2
+  let W := {p : Sphere d × E 5 | f p.1 ∈ e.source ∧ A p ∈ e.target ∧ (p.1,e.symm (A p)) ∈ Ω}
   have hw : IsOpen W := by
     apply isOpen_iff_mem_nhds.mpr
     intro p hp
-    have h₁ : ContinuousAt (fun q : S × E 5 => f q.1) p :=
+    have h₁ : ContinuousAt (fun q : Sphere d × E 5 => f q.1) p :=
       (f.continuous.comp continuous_fst).continuousAt
     have h₂ : ContinuousAt A p :=
-      ((e.continuousAt hp.1).comp (f := fun q : S × E 5 => f q.1) h₁).add continuous_snd.continuousAt
+      ((e.continuousAt hp.1).comp (f := fun q : Sphere d × E 5 => f q.1) h₁).add continuous_snd.continuousAt
     have h₃ : ContinuousAt (fun q => (q.1,e.symm (A q))) p :=
       continuous_fst.continuousAt.prodMk_nhds ((e.symm.continuousAt hp.2.1).comp h₂)
     exact inter_mem (h₁.preimage_mem_nhds (e.open_source.mem_nhds hp.1))
@@ -81,20 +83,20 @@ lemma perturbation_radius (ho : IsOpen Ω) (hf : Respects Ω f)
 
 theorem perturb (ho : IsOpen Ω) (hf : Respects Ω f)
     (hK : IsClosed K) (hsub : MapsTo f K e.source) :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ u : S → E 5, Continuous u → (∀ x ∉ K, u x = 0) →
+    ∃ δ : ℝ, 0 < δ ∧ ∀ u : Sphere d → E 5, Continuous u → (∀ x ∉ K, u x = 0) →
       (∀ x, ‖u x‖ < δ) →
-      ∃ g : C(S,Y), Deforms Ω f g ∧ Update e f g u := by
+      ∃ g : C(Sphere d,Y), Deforms Ω f g ∧ Update e f g u := by
   classical
   obtain ⟨δ,hδ,h⟩ := perturbation_radius ho hf hK hsub
   refine ⟨δ,hδ,?_⟩
   intro u hu hzero hnorm
-  let v (p : I × S) := e (f p.2) + (p.1 : ℝ) • u p.2
-  let H (p : I × S) := if f p.2 ∈ e.source then e.symm (v p) else f p.2
-  have hid (p : I × S) (hp : p.2 ∉ K) : H p = f p.2 := by
+  let v (p : I × Sphere d) := e (f p.2) + (p.1 : ℝ) • u p.2
+  let H (p : I × Sphere d) := if f p.2 ∈ e.source then e.symm (v p) else f p.2
+  have hid (p : I × Sphere d) (hp : p.2 ∉ K) : H p = f p.2 := by
     by_cases hx : f p.2 ∈ e.source
     · simp [H,hx,v,hzero p.2 hp,e.left_inv hx]
     · exact ite_eq_right hx
-  have hinside (p : I × S) (hp : f p.2 ∈ e.source) :
+  have hinside (p : I × Sphere d) (hp : f p.2 ∈ e.source) :
       v p ∈ e.target ∧ (p.2,e.symm (v p)) ∈ Ω := by
     by_cases hk : p.2 ∈ K
     · apply h _ hk
@@ -108,7 +110,7 @@ theorem perturb (ho : IsOpen Ω) (hf : Respects Ω f)
     by_cases hx : f p.2 ∈ e.source
     · have hc₁ := (f.continuous.comp (continuous_snd (X := I))).continuousAt (x := p)
       have hc₂ : ContinuousAt v p :=
-        ((e.continuousAt hx).comp (f := fun q : I × S => f q.2) hc₁).add
+        ((e.continuousAt hx).comp (f := fun q : I × Sphere d => f q.2) hc₁).add
           ((continuous_subtypeVal.comp continuous_fst).continuousAt.smul
             (hu.comp continuous_snd).continuousAt)
       refine ((e.symm.continuousAt (hinside p hx).1).comp hc₂).congr ?_
@@ -119,7 +121,7 @@ theorem perturb (ho : IsOpen Ω) (hf : Respects Ω f)
       filter_upwards [continuous_snd.continuousAt.eventually
         (hK.isOpen_compl.mem_nhds hnk)] with q hq
       exact (hid q hq).symm
-  let g : C(S,Y) := ⟨fun x => H (1,x),hc.comp (continuous_const.prodMk continuous_id)⟩
+  let g : C(Sphere d,Y) := ⟨fun x => H (1,x),hc.comp (continuous_const.prodMk continuous_id)⟩
   refine ⟨g,⟨{
     toFun := H
     continuous_toFun := hc
