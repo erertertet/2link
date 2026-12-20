@@ -12,6 +12,7 @@ public import TwoLink.External.HigherHurSphere
 public import TwoLink.External.EngulfShift
 public import TwoLink.External.MilnorHomology
 public import TwoLink.External.HigherHurDisk
+public import TwoLink.External.SardManifold
 
 /-!
 # Results on the external inputs

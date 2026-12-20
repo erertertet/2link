@@ -579,3 +579,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms HigherHur.extend_four
 #print axioms HigherHur.hurewiczTwo
+
+#print axioms Sard.dense_mregular
+#print axioms Sard.MRegular.finite
+#print axioms Sard.critical_values_null_manifold
