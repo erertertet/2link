@@ -173,3 +173,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms SimplexSphere.quotient
 #print axioms sphereTriangle_descend
+
+#print axioms TwoLink.Singular.Compare.equiv
+#print axioms TwoLink.Singular.classOf_surjective
+#print axioms TwoLink.Singular.push_classOf
+#print axioms TwoLink.Singular.class_eq_iff
