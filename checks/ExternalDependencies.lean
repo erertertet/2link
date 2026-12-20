@@ -1047,3 +1047,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Merge.Contact.once
 #print axioms Morse.Merge.Contact.lower
 #print axioms Morse.Merge.lower_past
+
+#print axioms Curve.Tube.perturb_upper
+#print axioms Curve.Tube.perturb_hit
+#print axioms Curve.Tube.Wrap.core_pieces
+#print axioms Curve.Tube.Wrap.turn_pieces
+#print axioms Curve.Tube.Layout.realize

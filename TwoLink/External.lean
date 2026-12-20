@@ -19,6 +19,7 @@ public import TwoLink.External.MorseCancelCollar
 public import TwoLink.External.RoundEdit
 public import TwoLink.External.MorseMergeMinimum
 public import TwoLink.External.MorseMergeLower
+public import TwoLink.External.CurveCount
 
 /-!
 # Results on the external inputs
