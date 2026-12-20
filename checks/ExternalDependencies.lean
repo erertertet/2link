@@ -1143,3 +1143,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.push_free
 #print axioms FibreBody.Height.Peak.inside
 #print axioms FibreBody.Height.minimal_peak
+
+#print axioms FibreBody.Height.Horizontal.roundBand
+#print axioms FibreBody.Height.Horizontal.roundBand_far
+#print axioms FibreBody.Height.Horizontal.roundBand_pole
+#print axioms Morse.Track.scale

@@ -39,6 +39,8 @@ public import TwoLink.External.MorseCancelLowEnd
 public import TwoLink.External.MorseCancel01
 public import TwoLink.External.MorsePeakOnce
 public import TwoLink.External.PeakStart
+public import TwoLink.External.RoundBand
+public import TwoLink.External.TrackScale
 
 /-!
 # Results on the external inputs
