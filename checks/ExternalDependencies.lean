@@ -293,3 +293,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Cut.Tube.parallel_push
 #print axioms TwoLink.Singular.Cut.Tube.surjective
 #print axioms TwoLink.Singular.Cut.Tube.kernel
+
+#print axioms TwoLink.Singular.Cut.swap
