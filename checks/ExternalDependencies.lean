@@ -767,3 +767,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.part_frontier
 #print axioms Meridian.Trace.Hole.sheet
 #print axioms Meridian.Trace.family
+
+#print axioms Spin.dichotomy
