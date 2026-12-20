@@ -436,3 +436,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Singular.Cap.cap_d
 #print axioms Singular.Cap.split_kernel
 #print axioms Singular.Cap.representative
+
+#print axioms Singular.Cross.descent_equiv
+#print axioms Singular.Cross.pair_nonzero
+#print axioms Singular.Cross.sphere_nonzero
