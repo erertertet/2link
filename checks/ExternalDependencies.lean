@@ -711,3 +711,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.start
 #print axioms Meridian.Trace.State.finish
 #print axioms Meridian.Trace.State.rim
+
+#print axioms Engulf.Sweep.smooth_relative
