@@ -56,15 +56,15 @@ def comp {B G N : Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
 
 end Stable
 
-/-- Three independent vectors modulo the tangent plane, varying
+/-- A frame of complementary rank modulo the tangent space, varying
 smoothly along the embedded sphere. -/
-structure Transverse (f : S → Y) where
-  field : ∀ x, E 3 →L[ℝ] TangentSpace (𝓡 5) (f x)
+structure Transverse {m : ℕ} (f : Sphere m → Y) where
+  field : ∀ x, E (5-m) →L[ℝ] TangentSpace (𝓡 5) (f x)
   smooth : ∀ p x, f x ∈ (chart p).source →
-    ContMDiffAt (𝓡 2) 𝓘(ℝ,E 3 →L[ℝ] E 5) ∞
+    ContMDiffAt (𝓡 m) 𝓘(ℝ,E (5-m) →L[ℝ] E 5) ∞
       (fun z => (coord p (f z)).comp (field z)) x
-  independent : ∀ x (v : TangentSpace (𝓡 2) x) (u : E 3),
-    mfderiv (𝓡 2) (𝓡 5) f x v + field x u = 0 → v = 0 ∧ u = 0
+  independent : ∀ x (v : TangentSpace (𝓡 m) x) (u : E (5-m)),
+    mfderiv (𝓡 m) (𝓡 5) f x v + field x u = 0 → v = 0 ∧ u = 0
 
 variable [IsManifold (𝓡 5) ∞ Y]
 

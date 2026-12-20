@@ -336,3 +336,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Diag.patch
 #print axioms Diag.glue
+
+#print axioms FrameTube.circle_tube_of_stable

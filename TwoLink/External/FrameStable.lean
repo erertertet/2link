@@ -6,10 +6,10 @@ public import TwoLink.External.FrameRadius
 /-!
 # From stable tangent frames to framed surgery spheres
 
-Add one line to the ambient frame, and use the sphere tangent plane
-plus that line as a trivial three-plane. Completing this plane together
+Add one line to the ambient frame, and use the sphere tangent space
+plus that line as a trivial bundle. Completing this bundle together
 with the original stabilizing summands leaves a smooth complementary
-three-frame. Projection to the actual tangent bundle gives the required
+frame. Projection to the actual tangent bundle gives the required
 transverse vectors.
 -/
 
@@ -22,26 +22,26 @@ open scoped Manifold ContDiff Topology
 open Function Set Filter Metric Manifold
 
 variable {Y : Type} [TopologicalSpace Y] [ChartedSpace (E 5) Y]
-  {k : ℕ} {f : S → Y}
+  {k m : ℕ} {f : Sphere m → Y}
 
 namespace Stable
 
-variable (T : Stable (𝓡 2) f k)
+variable (T : Stable (𝓡 m) f k)
 
-def matrix (p : Y) (x : S) : E (5+k) →L[ℝ] (E 5 × E k) :=
+def matrix (p : Y) (x : Sphere m) : E (5+k) →L[ℝ] (E 5 × E k) :=
   (stabilizedCoord k p (f x)).comp (T.basis x).toContinuousLinearMap
 
-def column (f : S → Y) (x : S) : E 3 →L[ℝ] TangentSpace (𝓡 5) (f x) :=
-  (mfderiv (𝓡 2) (𝓡 5) f x).comp (tangent x)
+def column (f : Sphere m → Y) (x : Sphere m) : E (m+1) →L[ℝ] TangentSpace (𝓡 5) (f x) :=
+  (mfderiv (𝓡 m) (𝓡 5) f x).comp (tangent x)
 
-def represent (x : S) : (E 3 × E k) →L[ℝ] E (5+k) :=
+def represent (x : Sphere m) : (E (m+1) × E k) →L[ℝ] E (5+k) :=
   (T.basis x).symm.toContinuousLinearMap.comp
     ((column f x).prodMap (ContinuousLinearMap.id ℝ _))
 
-def inclusion (x : S) : (E 3 × E k) →L[ℝ] (E (5+k) × ℝ) :=
+def inclusion (x : Sphere m) : (E (m+1) × E k) →L[ℝ] (E (5+k) × ℝ) :=
   (T.represent x).prod ((radius x).comp (ContinuousLinearMap.fst ℝ _ _))
 
-lemma inclusion_inj (hf : IsSmoothEmbedding (𝓡 2) (𝓡 5) ∞ f) (x : S) :
+lemma inclusion_inj (hf : IsSmoothEmbedding (𝓡 m) (𝓡 5) ∞ f) (x : Sphere m) :
     Injective (T.inclusion x) := by
   intro v w h
   have h₁ : (T.basis x).symm (column f x v.1,v.2) =
@@ -55,15 +55,15 @@ lemma inclusion_inj (hf : IsSmoothEmbedding (𝓡 2) (𝓡 5) ∞ f) (x : S) :
 
 variable [IsManifold (𝓡 5) ∞ Y]
 
-lemma matrix_invertible {p : Y} {x : S} (hx : f x ∈ (chart p).source) :
+lemma matrix_invertible {p : Y} {x : Sphere m} (hx : f x ∈ (chart p).source) :
     (T.matrix p x).IsInvertible := by
   have h : Bijective (T.matrix p x) :=
     (stable_bijective k hx).comp (T.basis x).bijective
   exact ⟨ContinuousLinearEquiv.ofBijective (T.matrix p x)
     (LinearMap.ker_eq_bot.mpr h.1) (LinearMap.range_eq_top.mpr h.2),rfl⟩
 
-lemma represent_chart (hf : GP.Smooth f) {p : Y} {x : S} (hx : f x ∈ (chart p).source)
-    (w : E 3 × E k) :
+lemma represent_chart (hf : GP.Smooth f) {p : Y} {x : Sphere m} (hx : f x ∈ (chart p).source)
+    (w : E (m+1) × E k) :
     T.represent x w = (T.matrix p x).inverse (tangentChart f p x w.1,w.2) := by
   symm
   apply (T.matrix_invertible hx).inverse_apply_eq.mpr
@@ -96,14 +96,14 @@ lemma inclusion_smooth (hf : GP.Smooth f) : Smooth T.inclusion := by
       ((radius_smooth x).clm_apply (contMDiffAt_const (c := w.1)))
 
 
-def project (C : S → E 3 →L[ℝ] (E (5+k) × ℝ)) (x : S) :
-    E 3 →L[ℝ] TangentSpace (𝓡 5) (f x) :=
+def project (C : Sphere m → E (5-m) →L[ℝ] (E (5+k) × ℝ)) (x : Sphere m) :
+    E (5-m) →L[ℝ] TangentSpace (𝓡 5) (f x) :=
   (ContinuousLinearMap.fst ℝ _ _).comp ((T.basis x).toContinuousLinearMap.comp
     ((ContinuousLinearMap.fst ℝ _ _).comp (C x)))
 
 omit [IsManifold (𝓡 5) ∞ Y] in
-lemma project_smooth {C : S → E 3 →L[ℝ] (E (5+k) × ℝ)} (hC : Smooth C)
-    {p : Y} {x : S} (hx : f x ∈ (chart p).source) :
+lemma project_smooth {C : Sphere m → E (5-m) →L[ℝ] (E (5+k) × ℝ)} (hC : Smooth C)
+    {p : Y} {x : Sphere m} (hx : f x ∈ (chart p).source) :
     SmoothAt (fun z => (coord p (f z)).comp (T.project C z)) x := by
   apply smooth_clm
   intro v
@@ -114,17 +114,17 @@ lemma project_smooth {C : S → E 3 →L[ℝ] (E (5+k) × ℝ)} (hC : Smooth C)
   exact (ContinuousLinearMap.fst ℝ (E 5) (E k)).contDiff.contDiffAt.contMDiffAt.comp x h₂
 
 omit [IsManifold (𝓡 5) ∞ Y] in
-lemma project_independent {C : S → E 3 →L[ℝ] (E (5+k) × ℝ)}
+lemma project_independent {C : Sphere m → E (5-m) →L[ℝ] (E (5+k) × ℝ)}
     (hi : ∀ x z u, T.inclusion x z + C x u = 0 → z = 0 ∧ u = 0)
-    (x : S) (v : TangentSpace (𝓡 2) x) (u : E 3)
-    (he : mfderiv (𝓡 2) (𝓡 5) f x v + T.project C x u = 0) :
+    (x : Sphere m) (v : TangentSpace (𝓡 m) x) (u : E (5-m))
+    (he : mfderiv (𝓡 m) (𝓡 5) f x v + T.project C x u = 0) :
     v = 0 ∧ u = 0 := by
   obtain ⟨w,hw⟩ := tangent_radius_surj x (v,-(C x u).2)
   have h₁ : tangent x w = v := congrArg Prod.fst hw
   have h₂ : radius x w = -(C x u).2 := congrArg Prod.snd hw
   let y := T.basis x (C x u).1
   have hy : column f x w + y.1 = 0 := by
-    change mfderiv (𝓡 2) (𝓡 5) f x (tangent x w) + T.project C x u = 0
+    change mfderiv (𝓡 m) (𝓡 5) f x (tangent x w) + T.project C x u = 0
     rwa [h₁]
   have hz : T.inclusion x (w,-y.2) + C x u = 0 := by
     apply Prod.ext
@@ -139,11 +139,12 @@ lemma project_independent {C : S → E 3 →L[ℝ] (E (5+k) × ℝ)}
   exact ⟨h₁.symm.trans (by rw [hw',map_zero]),hzero⟩
 
 include T in
-theorem transverse (hf : IsSmoothEmbedding (𝓡 2) (𝓡 5) ∞ f) : Nonempty (Transverse f) := by
-  have hd : Module.finrank ℝ (E (5+k) × ℝ) = Module.finrank ℝ (E 3 × E k) + 3 := by
+theorem transverse (hf : IsSmoothEmbedding (𝓡 m) (𝓡 5) ∞ f)
+    (hdim : m ≤ 2 := by decide) : Nonempty (Transverse f) := by
+  have hd : Module.finrank ℝ (E (5+k) × ℝ) = Module.finrank ℝ (E (m+1) × E k) + (5-m) := by
     simp only [Module.finrank_prod,finrank_euclideanSpace_fin,Module.finrank_self]
     omega
-  obtain ⟨C,hC,hi⟩ := complete_frame hd (T.inclusion_smooth hf.contMDiff) (T.inclusion_inj hf)
+  obtain ⟨C,hC,hi⟩ := complete_frame hd (T.inclusion_smooth hf.contMDiff) (T.inclusion_inj hf) hdim
   exact ⟨⟨T.project C,fun _ _ hx => T.project_smooth hC hx,T.project_independent hi⟩⟩
 
 end Stable
@@ -152,12 +153,22 @@ end Stable
 /-- Stable triviality along a smoothly embedded sphere suffices to
 construct a product tube in any open neighborhood of it. -/
 theorem tube_of_stable [IsManifold (𝓡 5) ∞ Y] [T2Space Y]
-    (hf : IsSmoothEmbedding (𝓡 2) (𝓡 5) ∞ f) (T : Stable (𝓡 2) f k)
-    {U : Set Y} (ho : IsOpen U) (hu : ∀ x, f x ∈ U) :
-    ∃ g : Domain → Y, IsSmoothEmbedding model (𝓡 5) ∞ g ∧
+    (hf : IsSmoothEmbedding (𝓡 m) (𝓡 5) ∞ f) (T : Stable (𝓡 m) f k)
+    {U : Set Y} (ho : IsOpen U) (hu : ∀ x, f x ∈ U)
+    (hdim : m ≤ 2 := by decide) :
+    ∃ g : Domain m → Y, IsSmoothEmbedding (model m) (𝓡 5) ∞ g ∧
       (∀ x, g (x,0) = f x) ∧ ∀ z, g z ∈ U := by
-  obtain ⟨B⟩ := T.transverse hf
-  exact product_tube hf B ho hu
+  obtain ⟨B⟩ := T.transverse hf hdim
+  exact product_tube hf B ho hu (by omega)
+
+/-- A product neighborhood of a framed circle, with arbitrary open
+control on the tube's image. -/
+theorem circle_tube_of_stable [IsManifold (𝓡 5) ∞ Y] [T2Space Y]
+    {f : Sphere 1 → Y} (hf : IsSmoothEmbedding (𝓡 1) (𝓡 5) ∞ f) (T : Stable (𝓡 1) f k)
+    {U : Set Y} (ho : IsOpen U) (hu : ∀ x, f x ∈ U) :
+    ∃ g : Sphere 1 × E 4 → Y, IsSmoothEmbedding ((𝓡 1).prod (𝓡 4)) (𝓡 5) ∞ g ∧
+      (∀ x, g (x,0) = f x) ∧ ∀ z, g z ∈ U :=
+  tube_of_stable hf T ho hu
 
 section Filling
 

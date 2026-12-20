@@ -8,9 +8,9 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Rotating one vector of a smooth family to a fixed axis
 
-A sphere of parameters has dimension two. The union of lines in one
-smooth family thus has Hausdorff dimension at most three. In dimension
-at least four this leaves a missing unit vector. Reflection through
+For a sphere of dimension m the union of lines in one smooth family
+has Hausdorff dimension at most m + 1. In dimension at least m + 2
+this leaves a missing unit vector. Reflection through
 the bisecting hyperplanes gives a smooth choice of rotations or
 reflections without making local choices of angles.
 -/
@@ -23,20 +23,22 @@ namespace TwoLink.External.FrameTube
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Function Set Filter Metric Manifold Polar
 
+variable {m : ℕ}
+
 abbrev SmoothAt {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (f : S → F) (x : S) := ContMDiffAt (𝓡 2) 𝓘(ℝ,F) ∞ f x
+    (f : Sphere m → F) (x : Sphere m) := ContMDiffAt (𝓡 m) 𝓘(ℝ,F) ∞ f x
 
 abbrev Smooth {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (f : S → F) := ContMDiff (𝓡 2) 𝓘(ℝ,F) ∞ f
+    (f : Sphere m → F) := ContMDiff (𝓡 m) 𝓘(ℝ,F) ∞ f
 
 lemma smooth_clm {D F : Type} [NormedAddCommGroup D] [NormedSpace ℝ D]
     [FiniteDimensional ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : S → D →L[ℝ] F} {x : S}
+    {f : Sphere m → D →L[ℝ] F} {x : Sphere m}
     (h : ∀ v, SmoothAt (fun z => f z v) x) : SmoothAt f x := by
-  let c := chartAt (E 2) x
-  have hc : ContMDiffAt (𝓡 2) (𝓡 2) ∞ c x :=
+  let c := chartAt (E m) x
+  have hc : ContMDiffAt (𝓡 m) (𝓡 m) ∞ c x :=
     contMDiffOn_chart.contMDiffAt (c.open_source.mem_nhds (mem_chart_source _ _))
-  have hi : ContMDiffAt (𝓡 2) (𝓡 2) ∞ c.symm (c x) :=
+  have hi : ContMDiffAt (𝓡 m) (𝓡 m) ∞ c.symm (c x) :=
     contMDiffOn_chart_symm.contMDiffAt (c.open_target.mem_nhds
       (c.map_source (mem_chart_source _ _)))
   have hf : ContDiffAt ℝ ∞ (f ∘ c.symm) (c x) := by
@@ -97,15 +99,15 @@ lemma axis_unit (n : ℕ) : ‖axis n‖ = 1 := by
   nlinarith [norm_nonneg (axis n)]
 
 open GP.Direction in
-lemma missing_unit (hn : 3 < n) {v : S → E n} (hv : Smooth v) :
-    ∃ a : E n, ‖a‖ = 1 ∧ ∀ x : S, normalize (v x) ≠ a := by
-  let c := GP.Direction.chart
+lemma missing_unit (hn : m + 1 < n) {v : Sphere m → E n} (hv : Smooth v) :
+    ∃ a : E n, ‖a‖ = 1 ∧ ∀ x : Sphere m, normalize (v x) ≠ a := by
+  let c := GP.Direction.sourceChart (d := m)
   obtain ⟨I,hI⟩ := isCompact_univ.elim_finite_subcover
-    (fun p : S => (c p).source) (fun p => (c p).open_source)
+    (fun p : Sphere m => (c p).source) (fun p => (c p).open_source)
     (fun x _ => mem_iUnion.mpr ⟨x,mem_chart_source _ _⟩)
-  let F (p : S) (u : E 2 × ℝ) : E n := u.2 • v ((c p).symm u.1)
-  let D (p : S) := (c p).target ×ˢ (univ : Set ℝ)
-  have hd (p) : dimH (F p '' D p) ≤ 3 := by
+  let F (p : Sphere m) (u : E m × ℝ) : E n := u.2 • v ((c p).symm u.1)
+  let D (p : Sphere m) := (c p).target ×ˢ (univ : Set ℝ)
+  have hd (p) : dimH (F p '' D p) ≤ m + 1 := by
     have hf : DifferentiableOn ℝ (F p) (D p) := by
       intro u hu
       have hl := local_smooth (U := univ) (p := p) (fun x _ => hv x)
@@ -120,21 +122,21 @@ lemma missing_unit (hn : 3 < n) {v : S → E n} (hv : Smooth v) :
   let Bad := ⋃ p : I, F p '' D p
   have hh : Dense Badᶜ := by
     apply dense_compl_of_dimH_lt_finrank
-    apply lt_of_le_of_lt (b := 3)
+    apply lt_of_le_of_lt (b := (m : ENNReal) + 1)
     · unfold Bad
       rw [dimH_iUnion]
       exact iSup_le fun p => hd p
     · rw [finrank_euclideanSpace_fin]
       exact_mod_cast hn
   obtain ⟨b,hb⟩ := hh.nonempty
-  have hline (x : S) (t : ℝ) : t • v x ≠ b := by
+  have hline (x : Sphere m) (t : ℝ) : t • v x ≠ b := by
     obtain ⟨p,hp,hx⟩ := mem_iUnion₂.mp (hI (mem_univ x))
     intro h
     apply hb
     refine mem_iUnion.mpr
       ⟨⟨p,hp⟩,(c p x,t),⟨(c p).map_source hx,mem_univ _⟩,?_⟩
     simpa [F,(c p).left_inv hx] using h
-  let x : S := ⟨axis 2,by simp [axis_unit]⟩
+  let x : Sphere m := ⟨axis m,by simp [axis_unit]⟩
   have hb' : b ≠ 0 := by
     simpa [ne_comm] using hline x 0
   refine ⟨normalize b,normalize_unit hb',fun x he => ?_⟩
@@ -142,14 +144,14 @@ lemma missing_unit (hn : 3 < n) {v : S → E n} (hv : Smooth v) :
   rw [← smul_smul,show ‖v x‖⁻¹ • v x = normalize b from he,
     normalize,smul_inv_smul₀ (norm_ne_zero_iff.mpr hb')]
 
-theorem straighten (hn : 3 < n + 1) {v : S → E (n+1)} (hv : Smooth v)
+theorem straighten (hn : m + 1 < n + 1) {v : Sphere m → E (n+1)} (hv : Smooth v)
     (hnz : ∀ x, v x ≠ 0) :
-    ∃ Q : S → E (n+1) ≃L[ℝ] E (n+1),
+    ∃ Q : Sphere m → E (n+1) ≃L[ℝ] E (n+1),
       Smooth (fun x => (Q x).toContinuousLinearMap) ∧
       Smooth (fun x => (Q x).symm.toContinuousLinearMap) ∧
       ∀ x, Q x (v x) = ‖v x‖ • axis n := by
   obtain ⟨a,ha,hne⟩ := missing_unit hn hv
-  let R (x : S) := swap (normalize (v x)) a
+  let R (x : Sphere m) := swap (normalize (v x)) a
   let T := swap a (axis n)
   have hR : Smooth (fun x => (R x).toContinuousLinearMap) := by
     intro x
@@ -161,12 +163,12 @@ theorem straighten (hn : 3 < n + 1) {v : S → E (n+1)} (hv : Smooth v)
     exact (swap_smooth (hne x) z).contMDiffAt.comp (f := fun y => normalize (v y)) x hi
   refine ⟨fun x => (R x).trans T,?_,?_,?_⟩
   · change Smooth (fun x => T.toContinuousLinearMap.comp (R x).toContinuousLinearMap)
-    have ht : Smooth (fun _ => T.toContinuousLinearMap) := contMDiff_const
+    have ht : Smooth (fun _ : Sphere m => T.toContinuousLinearMap) := contMDiff_const
     exact ht.clm_comp hR
   · have hh : Smooth (fun x => (R x).symm.toContinuousLinearMap) := by
       simpa only [R,swap_involutive] using hR
     change Smooth (fun x => (R x).symm.toContinuousLinearMap.comp T.symm.toContinuousLinearMap)
-    have ht : Smooth (fun _ => T.symm.toContinuousLinearMap) := contMDiff_const
+    have ht : Smooth (fun _ : Sphere m => T.symm.toContinuousLinearMap) := contMDiff_const
     exact hh.clm_comp ht
   · intro x
     have he : R x (normalize (v x)) = a := swap_apply ((normalize_unit (hnz x)).trans ha.symm)
