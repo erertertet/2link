@@ -893,3 +893,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.extend
 #print axioms Curve.Tube.join
 #print axioms Curve.Tube.arc
+
+#print axioms Morse.Normal.lower
+#print axioms Morse.Normal.raise
+#print axioms FibreBody.Height.retune
