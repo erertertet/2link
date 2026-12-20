@@ -826,3 +826,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Hyperbola.cap_flip
 #print axioms Morse.Hyperbola.cap_flip_reverse
 #print axioms Morse.Face.tube
+
+#print axioms Meridian.Trace.Family.realize
+#print axioms Meridian.Trace.Family.surgery
+#print axioms Meridian.Trace.Family.initial
