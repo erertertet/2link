@@ -838,3 +838,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Spin.extends_iff_period
 #print axioms Spin.parity_connected_sum
 #print axioms Spin.parity_homologous
+
+#print axioms Morse.Normal.birth
+#print axioms Morse.Normal.death
