@@ -1026,3 +1026,11 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.twisted_count
 #print axioms FibreBody.Height.Horizontal.twisted_label
 #print axioms FibreBody.Height.Horizontal.twisted_sorted
+
+#print axioms Morse.Replacement.critical
+#print axioms FibreBody.Height.remove_pair
+#print axioms Morse.EndShift.prescribe
+#print axioms Morse.Stage.top_shift
+#print axioms Morse.Stage.bottom_shift
+#print axioms Morse.Stage.start_chart
+#print axioms Morse.Stage.finish_chart

@@ -15,6 +15,7 @@ public import TwoLink.External.SpinParity
 public import TwoLink.External.CurveWrap
 public import TwoLink.External.SiteConnected
 public import TwoLink.External.TwistedIndex
+public import TwoLink.External.MorseCancelCollar
 
 /-!
 # Results on the external inputs
