@@ -834,3 +834,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Normal.surgery
 #print axioms Morse.Crossing.surgery_exterior
 #print axioms Morse.Crossing.surgery_insert
+
+#print axioms Spin.extends_iff_period
+#print axioms Spin.parity_connected_sum
+#print axioms Spin.parity_homologous
