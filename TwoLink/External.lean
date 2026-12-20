@@ -38,6 +38,7 @@ public import TwoLink.External.ThomBoundary
 public import TwoLink.External.FrameAvoid
 public import TwoLink.External.SurgeryFrame
 public import TwoLink.External.SingularFinite
+public import TwoLink.External.SingularFiniteCollar
 
 /-!
 # Results on the external inputs
