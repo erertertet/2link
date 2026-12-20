@@ -491,3 +491,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Uncap.invert_regular
 #print axioms Uncap.ray_regular
 #print axioms Uncap.ray_injective
+
+#print axioms SurgerySpace.kernel_insert
+#print axioms SurgerySpace.circle_finite
+#print axioms SurgerySpace.mark_exterior
+#print axioms mark_prime_exterior

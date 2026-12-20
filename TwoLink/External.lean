@@ -73,6 +73,7 @@ public import TwoLink.External.FrameCircleOutside
 public import TwoLink.External.SurgeryCircleStep
 public import TwoLink.External.UncapChart
 public import TwoLink.External.UncapCone
+public import TwoLink.External.SurgeryFinite
 
 /-!
 # Results on the external inputs
