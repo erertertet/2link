@@ -684,3 +684,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.box_frontier
 #print axioms Engulf.Tile.grow
+
+#print axioms Engulf.engulfs_of_plates
+#print axioms Engulf.chart_of_plates
+#print axioms Engulf.capChart_of_plates
