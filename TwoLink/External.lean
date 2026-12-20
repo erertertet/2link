@@ -31,6 +31,7 @@ public import TwoLink.External.TrackMotion
 public import TwoLink.External.MorsePeakExistence
 public import TwoLink.External.MorseCancelGlow
 public import TwoLink.External.TwistedMovePatch
+public import TwoLink.External.TwistedMove
 
 /-!
 # Results on the external inputs

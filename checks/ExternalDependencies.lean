@@ -1109,3 +1109,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Twisted.factor_high
 #print axioms Twisted.correction_smooth
 #print axioms Twisted.incoming_flip
+
+#print axioms FibreBody.Height.Horizontal.travel_inj
+#print axioms FibreBody.Height.Horizontal.travel_full
+#print axioms FibreBody.Height.Horizontal.downward_dehn
+#print axioms FibreBody.Height.Horizontal.twisted_motion
