@@ -27,6 +27,7 @@ public import TwoLink.External.MilnorClassify
 public import TwoLink.External.MeridianGroup
 public import TwoLink.External.EngulfTransverse
 public import TwoLink.External.MeridianBall
+public import TwoLink.External.EngulfDiagram
 
 /-!
 # Results on the external inputs

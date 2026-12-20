@@ -637,3 +637,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Classifier.Boundary.centre_iff
 #print axioms Meridian.Classifier.Boundary.extend
 #print axioms Meridian.Classifier.Boundary.marking
+
+#print axioms Engulf.Mesh.diagram
+#print axioms Engulf.Mesh.graph_mem
