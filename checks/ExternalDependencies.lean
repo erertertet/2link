@@ -841,3 +841,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Morse.Normal.birth
 #print axioms Morse.Normal.death
+
+#print axioms Meridian.marked_trace
+#print axioms Meridian.Trace.exterior_connected
+#print axioms Meridian.Trace.Marked.route

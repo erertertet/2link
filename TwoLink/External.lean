@@ -1,38 +1,11 @@
 module
 
-public import TwoLink.External.EngulfConclusion
-public import TwoLink.External.MeridianRegular
-public import TwoLink.External.MorseDistinct
-public import TwoLink.External.MorseFlowLocal
-public import TwoLink.External.SardManifold
-public import TwoLink.External.Slicing
-public import TwoLink.External.MorseFlowStep
-public import TwoLink.External.MorseFlow
-public import TwoLink.External.SpinRoot
-public import TwoLink.External.SpinTwice
-public import TwoLink.External.FibreInitial
-public import TwoLink.External.SpinDichotomy
-public import TwoLink.External.MorseLemma
-public import TwoLink.External.MorseFlowRelative
-public import TwoLink.External.FibreSurgery
-public import TwoLink.External.FibreUniform
-public import TwoLink.External.SpinSite
-public import TwoLink.External.SpinFibre
-public import TwoLink.External.MorseHandle
-public import TwoLink.External.FibreMatch
-public import TwoLink.External.MorseRim
-public import TwoLink.External.MorseLevelProduct
-public import TwoLink.External.FibreStable
-public import TwoLink.External.SpinProduct
-public import TwoLink.External.MorseRimTop
-public import TwoLink.External.FibreResult
-public import TwoLink.External.SpinCharacter
-public import TwoLink.External.ConnectComponents
-public import TwoLink.External.MorseHandleFace
+public import TwoLink.External.ConnectRoute
 public import TwoLink.External.FibreStep
-public import TwoLink.External.MorseHandleSurgery
-public import TwoLink.External.SpinParity
 public import TwoLink.External.MorseHandleEnds
+public import TwoLink.External.MorseRimTop
+public import TwoLink.External.Slicing
+public import TwoLink.External.SpinParity
 
 /-!
 # Results on the external inputs
