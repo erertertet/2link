@@ -127,3 +127,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms PlaneFrame.orient
 #print axioms productTube_of_triviality
 #print axioms productTube
+
+#print axioms Published.OS.characters
+#print axioms Published.OS.Direction.prod
+#print axioms Published.OS.filtration
