@@ -32,6 +32,7 @@ public import TwoLink.External.SurgeryChart
 public import TwoLink.External.SurgeryManifold
 public import TwoLink.External.SingularCut
 public import TwoLink.External.SingularCutSwap
+public import TwoLink.External.SurgeryRegion
 
 /-!
 # Results on the external inputs

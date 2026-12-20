@@ -295,3 +295,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Cut.Tube.kernel
 
 #print axioms TwoLink.Singular.Cut.swap
+
+#print axioms SurgerySpace.Tube.keep_interior
+#print axioms SurgerySpace.Tube.frontier_eq
+#print axioms SurgerySpace.Tube.compact
