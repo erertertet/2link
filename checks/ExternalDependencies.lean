@@ -966,3 +966,14 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Meridian.Trace.Ends.Arc.Tube.change
 #print axioms Meridian.Trace.Ends.Arc.Tube.Change.block_connected
 #print axioms Meridian.Trace.Ends.Arc.Tube.Change.regular
+
+#print axioms Meridian.Connect.drop
+#print axioms Meridian.Trace.Modification.restore_marked
+#print axioms Meridian.Trace.step
+#print axioms Meridian.Trace.Marked.connect
+#print axioms Meridian.connected_trace_of_smooth
+#print axioms Meridian.connected_trace
+#print axioms Meridian.Trace.connected_family
+#print axioms FibreBody.Blocked.step
+#print axioms FibreBody.Blocked.nontrivial
+#print axioms FibreBody.blocked_of_not_slice
