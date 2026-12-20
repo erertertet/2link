@@ -189,3 +189,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms GP.step
 #print axioms GP.finite_step
 #print axioms GP.perturb_cover
+
+#print axioms sphere_null
+#print axioms sphere_two_four_null
+#print axioms GP.general_position
+#print axioms GP.sphere_embedding

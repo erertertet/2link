@@ -8,6 +8,8 @@ public import TwoLink.External.SingularClasses
 public import TwoLink.External.HurSphere
 public import TwoLink.External.HurSweep
 public import TwoLink.External.GPCover
+public import TwoLink.External.SphereNull
+public import TwoLink.External.GPSmooth
 
 /-!
 # Results on the external inputs
