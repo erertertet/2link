@@ -338,3 +338,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Diag.glue
 
 #print axioms FrameTube.circle_tube_of_stable
+
+#print axioms TwoLink.Singular.Local.glue
+#print axioms TwoLink.Singular.Local.bdy_union
+#print axioms TwoLink.Singular.Local.bdy_of_points
+#print axioms TwoLink.Singular.Local.patch
