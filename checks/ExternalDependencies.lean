@@ -1053,3 +1053,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.Wrap.core_pieces
 #print axioms Curve.Tube.Wrap.turn_pieces
 #print axioms Curve.Tube.Layout.realize
+
+#print axioms FibreBody.Height.Window.move_inj
+#print axioms FibreBody.Height.Window.move_local
+#print axioms FibreBody.Height.Window.move_open
+#print axioms FibreBody.Height.Window.move_full
