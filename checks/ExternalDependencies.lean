@@ -466,3 +466,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms StableState.operates
 #print axioms StableState.step
 #print axioms slice_of_stable_state
+
+#print axioms SurgerySpace.Kills.homotopic
+#print axioms SurgerySpace.RepresentsLoop.homotopic
+#print axioms SurgerySpace.represents_loop
+#print axioms SurgerySpace.circle_outside
+#print axioms FrameTube.Product.StableOn.framedOn
