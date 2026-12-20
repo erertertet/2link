@@ -901,3 +901,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Param.Anchored.pointed
 #print axioms Param.Deform.separate
 #print axioms Param.Anchored.isotopy
+
+#print axioms Param.Shell.regular_glued
+#print axioms Param.Shell.unique
+#print axioms Param.prescribed
+#print axioms Meridian.Trace.Family.slice

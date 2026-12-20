@@ -15,6 +15,7 @@ public import TwoLink.External.MorseBall
 public import TwoLink.External.CurveJoin
 public import TwoLink.External.MorseOrderExtreme
 public import TwoLink.External.ParamGraph
+public import TwoLink.External.ParamSlice
 
 /-!
 # Results on the external inputs
