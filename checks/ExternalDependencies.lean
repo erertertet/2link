@@ -716,3 +716,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.Sweep.Regular.stable
 #print axioms Engulf.Sweep.Sheet.slide
+
+#print axioms SurgerySpace.Tube.Replacement.extend
+#print axioms Meridian.Trace.State.Tangent.patch_center
+#print axioms Meridian.Trace.State.Tangent.surgery
+#print axioms Meridian.Trace.State.Tangent.changed
+#print axioms Meridian.Trace.State.Tangent.other

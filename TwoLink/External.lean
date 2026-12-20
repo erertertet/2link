@@ -50,6 +50,7 @@ public import TwoLink.External.MeridianHollow
 public import TwoLink.External.MeridianState
 public import TwoLink.External.EngulfHomSmooth
 public import TwoLink.External.EngulfSweepSheet
+public import TwoLink.External.MeridianSurgery
 
 /-!
 # Results on the external inputs
