@@ -2,13 +2,13 @@ import TwoLink
 
 /-!
 Run with `lake env lean checks/ExternalDependencies.lean`.
-Signatures record the remaining inputs, while the axiom report detects
-unproved declarations in the proof terms.
+The intermediate statements include earlier conditional reductions.
+The final theorem signatures are checked in SliceDependencies.lean.
 -/
 
 open TwoLink TwoLink.Algebra TwoLink.External
 
--- The two endpoints and the unconditional steps in between.
+-- The marked filling and capping stages of the surgery argument.
 #print InitialFilling
 #print CapChart
 #check SurgerySpace.circle_step
@@ -1198,3 +1198,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Cancellation.Stripe.Joint.band_slope
 #print axioms Morse.Cancellation.Stripe.Joint.band_panel
 #print axioms Morse.Stage.pair_panel
+
+#print axioms Morse.Stage.pair_start
+#print axioms Morse.Stage.pair_end
+#print axioms Morse.Stage.cancel12
+#print axioms Morse.Stage.Consecutive.cancel12

@@ -1,22 +1,17 @@
 module
 
-public import TwoLink.External.MorseCancelStripeInverse
-public import TwoLink.External.MorseCancelWeight
+public import TwoLink.External.MorseCancel12
 public import TwoLink.External.PeakDescent
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
-public import TwoLink.External.MorseCancelBearing
-public import TwoLink.External.MorseCancelSpanPartial
-public import TwoLink.External.MorseCancelSaddlePanel
-public import TwoLink.External.MorseCancelSpanSeam
 
 /-!
-# Results on the external inputs
+# Supporting results for the direct proof
 
 The prime quotient and its homology are proved in `TwoLink.Slice` and
-its imports. The direct geometric proof in `SurgeryConclusion` takes
-an initial filling and a chart on the capped manifold. The previous
-deductions from stronger inputs remain available below.
+its imports. The main geometric route uses `PeakDescent` and smooth
+handle cancellation to resolve the meridian fibres. The statements
+below record earlier deductions from stronger inputs.
 -/
 
 @[expose] public section
