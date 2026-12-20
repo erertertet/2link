@@ -53,6 +53,7 @@ public import TwoLink.External.DiagSlice
 public import TwoLink.External.SingularCollar
 public import TwoLink.External.SurgeryDomain
 public import TwoLink.External.SingularLocalTop
+public import TwoLink.External.DiagAlternating
 
 /-!
 # Results on the external inputs

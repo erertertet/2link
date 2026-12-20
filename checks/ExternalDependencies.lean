@@ -391,3 +391,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms TwoLink.Singular.Local.top_exists
 #print axioms TwoLink.Singular.Local.shell_top
+
+#print axioms Diag.Reflection.antipodal_push
+#print axioms Diag.IsThom.alternating
+#print axioms Diag.alternating_thom
