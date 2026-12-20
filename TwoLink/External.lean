@@ -1,20 +1,10 @@
 module
 
-public import TwoLink.External.CurveReduction
-public import TwoLink.External.FibreObstruction
-public import TwoLink.External.MorsePeakOnce
-public import TwoLink.External.PeakCancel
-public import TwoLink.External.PeakStart
-public import TwoLink.External.RoundBand
-public import TwoLink.External.SiteConnected
-public import TwoLink.External.Slicing
-public import TwoLink.External.SpinParity
-public import TwoLink.External.TrackScale
-public import TwoLink.External.TwistedMove
 public import TwoLink.External.MorseCancelStripeInverse
 public import TwoLink.External.MorseCancelWeight
-public import TwoLink.External.PeakTwisted
-public import TwoLink.External.RoundSides
+public import TwoLink.External.PeakDescent
+public import TwoLink.External.Slicing
+public import TwoLink.External.SpinParity
 
 /-!
 # Results on the external inputs

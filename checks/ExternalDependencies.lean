@@ -1174,3 +1174,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Horizontal.round_above
 #print axioms FibreBody.Height.Horizontal.round_lower
 #print axioms FibreBody.Height.Horizontal.round_upper
+
+#print axioms FibreBody.Height.Peak.Reduction.round_peaks
+#print axioms FibreBody.Height.Peak.Reduction.round_peak
+#print axioms FibreBody.Height.Obstruction.least
+#print axioms FibreBody.Height.Obstruction.Least.impossible
+#print axioms FibreBody.Height.resolve
