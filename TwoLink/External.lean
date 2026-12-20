@@ -5,6 +5,7 @@ public import TwoLink.External.SurgeryConclusion
 public import TwoLink.External.EngulfCover
 public import TwoLink.External.MilnorCover
 public import TwoLink.External.HigherHurCycle
+public import TwoLink.External.SardChart
 
 /-!
 # Results on the external inputs

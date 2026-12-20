@@ -550,3 +550,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms HigherHur.Table.alternating
 #print axioms HigherHur.Based.horn
 #print axioms HigherHur.Based.caps_of_zero
+
+#print axioms Sard.flat_null
+#print axioms Sard.inverse_chart
+#print axioms Sard.scalar_chart
+#print axioms Sard.regular_open
