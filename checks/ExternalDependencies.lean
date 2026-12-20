@@ -725,3 +725,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.Sweep.regular_relative
 #print axioms Engulf.engulf_homotopy
+
+#print axioms Engulf.Sweep.ae_few
+#print axioms Engulf.Sweep.Bridge.transfer
+#print axioms Engulf.Sweep.MovePatch.often_bad
