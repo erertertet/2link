@@ -882,3 +882,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Curve.Tube.choose_exit
 #print axioms Curve.Tube.Exit.regular_tail
 #print axioms Curve.Tube.Exit.strict
+
+#print axioms FibreBody.Height.Strip.exists_strip
+#print axioms FibreBody.Height.Strip.inj
+#print axioms FibreBody.Height.Strip.image
+#print axioms FibreBody.Height.Strip.rim

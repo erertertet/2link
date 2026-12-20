@@ -10,6 +10,7 @@ public import TwoLink.External.ParamStraight
 public import TwoLink.External.Slicing
 public import TwoLink.External.SpinParity
 public import TwoLink.External.CurveExit
+public import TwoLink.External.MorseBallRadial
 
 /-!
 # Results on the external inputs
