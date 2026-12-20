@@ -96,3 +96,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms LocalCochain.h₂_zero_of_restriction
 #print axioms ProductTube.angular
 #print axioms ProductTube.group_h₂
+
+#print axioms Puncture.exists_view
+#print axioms Puncture.Perspective.regular
+#print axioms Puncture.Perspective.separate
+#print axioms Polar.Motion.localize
+#print axioms Polar.Motion.match_points

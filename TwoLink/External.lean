@@ -15,6 +15,8 @@ public import TwoLink.External.LocalTransport
 public import TwoLink.External.ComplementNormalTube
 public import TwoLink.External.CircleAtlas
 public import TwoLink.External.ComplementSecond
+public import TwoLink.External.PunctureView
+public import TwoLink.External.DiskLocal
 
 /-!
 # Proofs and reductions for the five external inputs
