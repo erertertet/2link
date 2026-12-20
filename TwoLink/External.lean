@@ -25,6 +25,8 @@ public import TwoLink.External.RoundNormal
 public import TwoLink.External.CurveReduction
 public import TwoLink.External.MorseCancelProduct
 public import TwoLink.External.MorseCancelHighEnd
+public import TwoLink.External.MorseMergeReduced
+public import TwoLink.External.MorseCancelPair
 
 /-!
 # Results on the external inputs

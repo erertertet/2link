@@ -1076,3 +1076,12 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Cancellation.ProductPanel.replace
 #print axioms Morse.Stage.panel
 #print axioms Morse.Stage.high_panel
+
+#print axioms Morse.Merge.Ready.adjacent
+#print axioms Morse.Stage.Consecutive.passage
+#print axioms Morse.Normal.small_stage
+#print axioms Morse.Merge.View.pair
+#print axioms Morse.Merge.Pair.decrease
+#print axioms FibreBody.Height.Label.reduced_or_pair
+#print axioms FibreBody.Height.Minimal.reduced
+#print axioms FibreBody.Height.minimal_ordered
