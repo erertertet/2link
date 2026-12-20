@@ -887,3 +887,5 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms FibreBody.Height.Strip.inj
 #print axioms FibreBody.Height.Strip.image
 #print axioms FibreBody.Height.Strip.rim
+
+#print axioms FibreBody.Height.single_ball
