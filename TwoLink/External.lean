@@ -8,6 +8,8 @@ public import TwoLink.External.InnerBall
 public import TwoLink.External.OSOre
 public import TwoLink.External.DiskLinear
 public import TwoLink.External.OSLeading
+public import TwoLink.External.ComplementInverse
+public import TwoLink.External.ComplementRadius
 
 /-!
 # Proofs and reductions for the five external inputs

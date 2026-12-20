@@ -75,3 +75,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.OS.expand_inv
 #print axioms Published.OS.Layers.Has.inv
 #print axioms Published.OS.expand_sum_coeff
+
+#print axioms Frame.frame_range
+#print axioms Frame.normalMap_smooth
+#print axioms Frame.offset_chart
+#print axioms TubeRadius.globalize
+#print axioms Polar.Disk.extend_germs
+#print axioms Polar.Disk.linear_extends
