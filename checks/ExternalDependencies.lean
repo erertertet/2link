@@ -1034,3 +1034,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Stage.bottom_shift
 #print axioms Morse.Stage.start_chart
 #print axioms Morse.Stage.finish_chart
+
+#print axioms FibreBody.Height.Round.radius_smooth
+#print axioms FibreBody.Height.Round.radial
+#print axioms FibreBody.Height.Round.rotate_dv
+#print axioms FibreBody.Height.Horizontal.candidates
+#print axioms FibreBody.Height.Horizontal.lower_value
+#print axioms FibreBody.Height.Horizontal.upper_value

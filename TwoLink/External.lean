@@ -16,6 +16,7 @@ public import TwoLink.External.CurveWrap
 public import TwoLink.External.SiteConnected
 public import TwoLink.External.TwistedIndex
 public import TwoLink.External.MorseCancelCollar
+public import TwoLink.External.RoundEdit
 
 /-!
 # Results on the external inputs
