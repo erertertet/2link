@@ -7,11 +7,13 @@
 
 ## The main proof for the 4-sphere
 
-[Slice.lean](../TwoLink/ParafreeProof/Slice.lean) contains the final implications. Each input is a proposition passed to the theorem. The correspondence between these propositions and the literature is part of the mathematical review.
+[Slice.lean](../TwoLink/ParafreeProof/Slice.lean) proves `every_two_link_is_slice_of_expansion` from three hypotheses. The concordance corollary adds a fourth. The PDF describes an earlier proof. The [dependency audit](../checks/ExternalDependencies.lean) gives the current Lean statements. Matching each remaining proposition to a result in the literature is part of the mathematical review.
 
-### 1. Universal division rings
+### 1. Division rings and matrix invertibility
 
-[`Published.JaikinZapirain`](../TwoLink/ParafreeProof/Linnell.lean) states the existence of a universal Linnell division ring for a finitely generated RFRS group over a prime field. The formalization uses the square, full-rank case of the rank comparison. It applies the comparison to a matrix whose augmentation is the identity.
+The slicing proof uses a special feature of its quotient $P$. Finite $p$-groups separate points of $P$ for every prime $p$. This gives a [bi-invariant order](../TwoLink/External/UniversalOrder.lean) on $P$. The [ordered series construction](../TwoLink/External/UniversalSeries.lean) then provides a Linnell division ring over each prime field. [Augmentation.invertible](../TwoLink/External/UniversalMatrix.lean) uses a Novikov expansion of a normalized left kernel vector and the regular representation of a finite $p$-group to prove invertibility. A second use of expansion gives the inverse matrix rows. The two applications may choose different levels of the tower.
+
+[`Published.JaikinZapirain`](../TwoLink/ParafreeProof/Linnell.lean) states the existence of a universal Linnell division ring for a finitely generated RFRS group over a prime field. The original [rank comparison argument](../TwoLink/ParafreeProof/Inputs.lean) and the separate [dimension theorem](../TwoLink/ParafreeProof/Dimension.lean) retain this hypothesis. The new slicing proof bypasses it. The old theorem `every_two_link_is_slice` accepts the same four arguments for compatibility.
 
 The reference is Andrei Jaikin-Zapirain, [*The universality of Hughes-free division rings*](https://link.springer.com/article/10.1007/s00029-021-00691-w), Corollary 1.3. For the formulation using Linnell independence, see Okun and Schreve, §3.
 
@@ -19,19 +21,27 @@ The reference is Andrei Jaikin-Zapirain, [*The universality of Hughes-free divis
 
 [`Published.OkunSchreve`](../TwoLink/ParafreeProof/Restriction.lean) takes a finite family of division-ring elements. It requests a subgroup from the given RFRS chain and an integral character for which the coefficients admit expansions in both directions. The choice from that chain matters for the prime-power indices. The formalization records the coefficient laws it uses in [Expansion.lean](../TwoLink/ParafreeProof/Expansion.lean). Lean then proves the passage to inverse matrix rows.
 
+The [ordered-ring reduction](../TwoLink/External/Novikov.lean) proves the finite-family and two-sign conclusions from `Ordered.InvariantRings`. It proves exhaustion from local leading-coefficient laws, uses finite Ore denominators to control the support, and approximates the required comparisons by one integral character. The invariant rings, their coefficient laws and finite-index restriction still have to be constructed.
+
 The reference is Boris Okun and Kevin Schreve, [*Orders and fibering*](https://ems.press/journals/ggd/articles/14298615), specifically the [claim and its proof in Theorem 7.1](https://arxiv.org/pdf/2403.16102v3#page=14).
 
 ### 3. Topology of the complement
 
 [`ComplementFacts`](../TwoLink/Reduction.lean) supplies a basepoint and a [`Meridional`](../TwoLink/SlicingGroup.lean) group for the actual link complement. Its fundamental group $G$ is finitely generated. It has a normally generating $m$-tuple whose classes form an integral basis of the abelianization, and $H_2(G;\mathbb Z)=0$. The argument in §1 of the concordance note uses a compact exterior, Alexander duality, van Kampen and the Hopf exact sequence.
 
+The [formal reduction](../TwoLink/External/ComplementNormal.lean) assumes the two Alexander duality calculations, the degree-one Hurewicz isomorphism, the Hopf surjection, a product tubular neighborhood and a van Kampen extension property. Lean constructs a [compact core](../TwoLink/External/ComplementTube.lean), proves [path connectivity](../TwoLink/External/ComplementConnected.lean) and [finite generation](../TwoLink/External/ComplementFinite.lean), and obtains normal generators from the cyclic intersection groups.
+
 ### 4. From the quotient to slice disks
 
 [`CochranCriterion`](../TwoLink/Reduction.lean) uses the epimorphism case of Tim Cochran, *Slice links in* $S^4$, §2 and Theorem 3.6. The input includes parametrizations and radial collars for the smooth fillings. The group quotient and the checks of [`SlicingGroup`](../TwoLink/SlicingGroup.lean) are internal to the Lean proof. They include finite presentation, normal generation, abelianization and the vanishing of $H_2(P;\mathbb Z)$, $H_3(P;\mathbb Z/2)$ and $H_4(P;\mathbb Z)$.
 
+The [surgery reduction](../TwoLink/External/Cochran.lean) checks how an epimorphism acts on the marked abelianization. Lean proves [simple connectivity of the spheres in use](../TwoLink/External/Sphere.lean) and transports product fillings to the standard ball by [radial inclusion](../TwoLink/External/Radial.lean). The [link-specific proof](../TwoLink/External/Slicing.lean) needs a bordism construction just for the prime quotient. It still assumes the marked meridians, a tube, the vanishing of the complement’s second homology, the [based Hurewicz and Hopf results](../TwoLink/External/Hurewicz.lean), local geometric operations and the smooth relative product theorem. The bordism construction includes the step that supplies fillings inside a cobordism.
+
 ### 5. From slice disks to concordance
 
 [`PunctureAndGlue`](../TwoLink/Reduction.lean) assumes that two slice links admit a concordance with their specified endpoint maps. Section 3 of the concordance note describes the shared parametrized unlink, the inner ball and the gluing along collars. This step is needed only for concordance.
+
+The remaining geometric inputs are [a common parametrized inner ball and relative disk extension](../TwoLink/External/InnerBall.lean). The formal statement only requires the seam link to be fixed ahead of the two fillings. Lean transports the disks to round coordinates, proves [the interior immersion normal form](../TwoLink/External/NormalForm.lean), [punctures the fillings](../TwoLink/External/Polar.lean), and [glues the cylinders](../TwoLink/External/Glue.lean) with the prescribed endpoints.
 
 ## Other routes and ambient manifolds
 

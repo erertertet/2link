@@ -1,0 +1,56 @@
+import TwoLink
+
+/-!
+Run with `lake env lean checks/ExternalDependencies.lean`.
+Signatures record the remaining inputs, while the axiom report detects
+unproved declarations in the proof terms.
+-/
+
+open TwoLink TwoLink.Algebra TwoLink.External
+
+-- The proof for the common prime quotient needs no universal rank comparison.
+#check every_two_link_is_slice_of_expansion
+#check any_two_links_are_concordant_of_expansion
+#print axioms ResidualOrder.biorder
+#print axioms Published.OrderedSeries.existence
+#print axioms Published.linnell_of_residual
+#print axioms Published.Augmentation.invertible
+#print axioms prime_slicing_group_of_expansion
+#print axioms every_two_link_is_slice_of_expansion
+#print axioms any_two_links_are_concordant_of_expansion
+
+-- Ordered rings and the two choices of sign.
+#check Published.Ordered.okunSchreve_of_invariantRings
+#print axioms Published.Ordered.CommonFraction.finite
+#print axioms Published.Ordered.Tower.exhausted
+#print axioms Published.Ordered.Stage.simultaneous
+#print axioms Published.Ordered.okunSchreve_of_invariantRings
+
+-- Complement and surgery.
+#check complementFacts_of_homology
+#check cochran_of_surgery
+#check slice_of_prime_surgery
+#print axioms simplyConnected_sphere
+#print axioms ProductTube.connected
+#print axioms ProductTube.compactCore
+#print axioms ProductTube.normalGenerators
+#print axioms complementFacts_of_homology
+#print axioms Hurewicz.hopf
+#print axioms Hurewicz.hopfKernel
+#print axioms Hurewicz.hurewiczTwo
+#print axioms Radial.balls
+#print axioms cochran_of_surgery
+#print axioms slice_of_prime_surgery
+
+-- Puncturing and gluing.
+#check punctureAndGlue_of_inner_ball
+#check Polar.punctureAndGlue_of_round
+#check concordance_of_round_position
+#print axioms interior_normal_form
+#print axioms Polar.polarImmersion
+#print axioms Glue.concordance
+#print axioms Polar.roundPosition
+#print axioms punctureAndGlue_of_inner_ball
+#print axioms Polar.punctureAndGlue_of_round
+#print axioms slice_of_invariant_rings
+#print axioms concordance_of_round_position

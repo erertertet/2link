@@ -9,7 +9,8 @@ public import Mathlib.Algebra.Field.ZMod
 
 We state the published existence and universality result over prime
 fields. Only the full-rank case of the rank inequality is needed.
-This result stays an explicit hypothesis of the final theorems.
+The general one-prime argument accepts this input. The slicing route
+constructs a Linnell realization directly for the common quotient.
 -/
 
 @[expose] public section
