@@ -365,3 +365,10 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms FrameTube.Match.columns
 #print axioms FrameTube.Match.fit
+
+#print axioms PathCover.onto
+#print axioms PathCover.extend
+#print axioms PathCover.bijective
+#print axioms SurgerySpace.Tube.exterior_group
+#print axioms SurgerySpace.Tube.exterior_simple
+#print axioms SurgerySpace.Tube.fill_simple

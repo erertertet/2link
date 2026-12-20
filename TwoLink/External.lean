@@ -47,6 +47,7 @@ public import TwoLink.External.SurgeryCollar
 public import TwoLink.External.DiagCharts
 public import TwoLink.External.SingularLocalOrientation
 public import TwoLink.External.FrameMatch
+public import TwoLink.External.SurgeryGroup
 
 /-!
 # Results on the external inputs
