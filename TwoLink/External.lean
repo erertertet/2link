@@ -29,6 +29,7 @@ public import TwoLink.External.PunctureWidth
 public import TwoLink.External.PunctureDepth
 public import TwoLink.External.PunctureBody
 public import TwoLink.External.OSProof
+public import TwoLink.External.Complement
 
 /-!
 # Proofs and reductions for the five external inputs
