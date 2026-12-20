@@ -270,3 +270,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms OpenImmersion.isOpen
 #print axioms OpenImmersion.inverse
 #print axioms OpenImmersion.localDiffeomorph
+
+#print axioms SurgerySpace.flip_flip
+#print axioms SurgerySpace.flip_smooth
+#print axioms SurgerySpace.polar
