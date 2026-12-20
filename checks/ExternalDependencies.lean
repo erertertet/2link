@@ -652,3 +652,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Engulf.Compression.exists_compression
 #print axioms Engulf.pairCover
+
+#print axioms RegularLevel.embedding
+#print axioms RegularLevel.lift_smooth
