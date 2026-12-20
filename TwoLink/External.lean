@@ -25,6 +25,7 @@ public import TwoLink.External.SmoothJoin
 public import TwoLink.External.FrameCancel
 public import TwoLink.External.ThomInitial
 public import TwoLink.External.SingularCutProduct
+public import TwoLink.External.GPEnd
 
 /-!
 # Results on the external inputs

@@ -1,6 +1,7 @@
 module
 
 public import TwoLink.Ambient.Represent
+public import TwoLink.External.OpenImmersion
 public import TwoLink.External.GPSmooth
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
@@ -25,35 +26,13 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace (E 4) X]
   {V : Set Y} (c : EndCollar X V)
 
 theorem collar_open : Topology.IsOpenEmbedding c.c := by
-  refine ⟨c.smooth.isEmbedding,isOpen_iff_mem_nhds.mpr ?_⟩
-  rintro _ ⟨x,rfl⟩
-  let h := c.smooth.isImmersion.isImmersionAt x
-  let A : (E 4 × ℝ) →L[ℝ] E 5 :=
-    h.equiv.toContinuousLinearMap.comp (ContinuousLinearMap.inl ℝ _ _)
-  have hi : Injective A := fun _ _ e => congrArg Prod.fst (h.equiv.injective e)
-  have hs : Surjective A := by
-    refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-      (f := A.toLinearMap) ?_).mp hi
-    rw [Module.finrank_prod,finrank_euclideanSpace_fin,Module.finrank_self,
-      finrank_euclideanSpace_fin]
-  have he (z) (hz : z ∈ h.domChart.source) :
-      h.codChart (c.c z) = A (h.domChart z) := by
-    let model := (𝓡 4).prod (𝓘(ℝ,ℝ))
-    have hz' : z ∈ (h.domChart.extend model).source := by
-      rwa [OpenPartialHomeomorph.extend_source]
-    have hh := h.writtenInCharts ((h.domChart.extend model).map_source hz')
-    rw [comp_apply,comp_apply,(h.domChart.extend model).left_inv hz'] at hh
-    exact hh
-  have ho := A.isOpenMap hs _ h.domChart.open_target
-  have hm : h.codChart (c.c x) ∈ A '' h.domChart.target :=
-    ⟨h.domChart x,h.domChart.map_source h.mem_domChart_source,(he x h.mem_domChart_source).symm⟩
-  have hn := (h.codChart.continuousAt h.mem_codChart_source).preimage_mem_nhds
-    (ho.mem_nhds hm)
-  filter_upwards [hn,h.codChart.open_source.mem_nhds h.mem_codChart_source] with y hy hy'
-  obtain ⟨u,hu,hh⟩ := hy
-  have hd := h.domChart.map_target hu
-  refine ⟨h.domChart.symm u,h.codChart.injOn (h.source_subset_preimage_source hd) hy' ?_⟩
-  rw [he _ hd,h.domChart.right_inv hu,hh]
+  let _ : ChartedSpace (E 4 × ℝ) (X × ℝ) :=
+    inferInstanceAs (ChartedSpace (ModelProd (E 4) ℝ) (X × ℝ))
+  have h := c.smooth
+  rw [← modelWithCornersSelf_prod] at h
+  refine OpenImmersion.isOpen (A := E 4 × ℝ) (B := E 5) h ?_
+  rw [Module.finrank_prod,finrank_euclideanSpace_fin,Module.finrank_self,
+    finrank_euclideanSpace_fin]
 
 theorem collar_interior (x : X) {t : ℝ} (ht : 0 < t) :
     c.c (x,t) ∈ interior V := by

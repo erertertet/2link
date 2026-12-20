@@ -266,3 +266,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Cover.δ_natural
 #print axioms TwoLink.Singular.Product.vertical_kernel
 #print axioms TwoLink.Singular.Product.coordinate_spheres
+
+#print axioms OpenImmersion.isOpen
+#print axioms OpenImmersion.inverse
+#print axioms OpenImmersion.localDiffeomorph
