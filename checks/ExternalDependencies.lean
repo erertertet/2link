@@ -362,3 +362,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms TwoLink.Singular.Local.Generator.transition
 #print axioms TwoLink.Singular.Local.orient
 #print axioms TwoLink.Singular.Local.fundamental
+
+#print axioms FrameTube.Match.columns
+#print axioms FrameTube.Match.fit
