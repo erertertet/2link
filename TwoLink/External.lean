@@ -17,6 +17,8 @@ public import TwoLink.External.EngulfCutoff
 public import TwoLink.External.EngulfPush
 public import TwoLink.External.RelativeBall
 public import TwoLink.External.MilnorInterleave
+public import TwoLink.External.SardFiber
+public import TwoLink.External.EngulfThin
 
 /-!
 # Results on the external inputs

@@ -595,3 +595,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Milnor.rows
 #print axioms Milnor.Rows.classify_map
 #print axioms Milnor.Rows.homotopic
+
+#print axioms Sard.product_chart
+#print axioms Sard.finite_charts
+#print axioms Engulf.Thin.image
+#print axioms Engulf.Thin.inter_closed
