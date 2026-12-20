@@ -113,3 +113,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms ProductTube.basis
 #print axioms ProductTube.meridional
 #print axioms complementFacts_of_product
+
+#print axioms Published.OS.expand_pair_coeff
+#print axioms Published.OS.expand_cut
+#print axioms Published.OS.Filtration.restricts_of

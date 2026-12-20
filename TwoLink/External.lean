@@ -19,6 +19,8 @@ public import TwoLink.External.PunctureView
 public import TwoLink.External.DiskLocal
 public import TwoLink.External.OSTower
 public import TwoLink.External.ComplementWinding
+public import TwoLink.External.OSProduct
+public import TwoLink.External.OSProjection
 
 /-!
 # Proofs and reductions for the five external inputs
