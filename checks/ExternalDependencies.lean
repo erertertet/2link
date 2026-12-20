@@ -576,3 +576,6 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Milnor.orbit_diff
 #print axioms Milnor.vanishing
 #print axioms Milnor.prime_vanishing
+
+#print axioms HigherHur.extend_four
+#print axioms HigherHur.hurewiczTwo
