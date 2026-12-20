@@ -956,3 +956,7 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Morse.Normal.converse
 #print axioms Morse.critical_pull
 #print axioms Morse.Normal.push
+
+#print axioms Morse.Normal.routing
+#print axioms Morse.Normal.lower_across
+#print axioms Morse.Normal.pass_lower
