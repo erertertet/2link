@@ -29,6 +29,7 @@ public import TwoLink.External.GPEnd
 public import TwoLink.External.SurgeryPolar
 public import TwoLink.External.FrameStable
 public import TwoLink.External.SurgeryChart
+public import TwoLink.External.SurgeryManifold
 
 /-!
 # Results on the external inputs

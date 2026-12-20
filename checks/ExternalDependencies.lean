@@ -284,3 +284,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms SurgerySpace.Tube.keep_open
 #print axioms SurgerySpace.Tube.insert_open
 #print axioms SurgerySpace.Tube.hausdorff
+
+#print axioms SurgerySpace.neighborhood
+#print axioms SurgerySpace.Tube.manifold
+#print axioms SurgerySpace.Tube.keep_local
+#print axioms SurgerySpace.Tube.insert_local
