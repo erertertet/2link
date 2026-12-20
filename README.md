@@ -48,8 +48,8 @@ Any two such links with the same number of components are smoothly concordant, w
 
 The [proofs and reductions](TwoLink/External.lean) separate the steps checked by Lean from the [remaining assumptions](docs/README.md#the-main-proof-for-the-4-sphere).
 
-- [ ] **Complement.** Supply product tubular neighborhoods and the homology calculations. Lean derives [connectivity](TwoLink/External/ComplementConnected.lean), [finite generation](TwoLink/External/ComplementFacts.lean) and [normal generation by meridians](TwoLink/External/VKExtension.lean) from a tube.
-- [ ] **Novikov expansions.** Construct the [invariant rings and their restriction maps](TwoLink/External/Novikov.lean). Lean then proves simultaneous expansion in both directions.
+- [ ] **Complement.** Trivialize the [embedded normal plane bundle](TwoLink/External/ComplementNormalTube.lean). Given a product tube, Lean proves [all the complement group facts](TwoLink/External/ComplementWinding.lean), including the [integral second homology calculation](TwoLink/External/ComplementSecond.lean).
+- [ ] **Novikov expansions.** Complete the restriction and character choices for the [tower of invariant subrings](TwoLink/External/OSTower.lean). Lean proves [simultaneous expansion in both directions](TwoLink/External/Novikov.lean) from the full tower data.
 - [ ] **Slicing.** Complete the [marked bordism and surgery construction](TwoLink/External/Slicing.lean) for the chosen quotient, including the relative product theorem. The [radial collar calculation](TwoLink/External/Radial.lean) is proved.
 - [ ] **Concordance.** Construct the [common inner ball](TwoLink/External/InnerBall.lean). Lean verifies [relative disk extension](TwoLink/External/DiskLinear.lean), [puncturing in polar coordinates](TwoLink/External/PolarDifferential.lean) and [smooth gluing](TwoLink/External/Glue.lean).
 

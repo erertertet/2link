@@ -79,11 +79,13 @@ def abelianCoordinates (m : ℕ) :
     (AddEquiv.toMultiplicative ((FreeAddCommGroup.equivFinsupp _).trans
       (Finsupp.linearEquivFunOnFinite ℤ ℤ _).toAddEquiv))
 
-/-- Normal generation gives a surjection on abelianizations. After choosing
-any coordinates, this is a surjective endomorphism of a Hopfian group. -/
-theorem basis_of_normal {G : Type} [Group G] {μ : Fin m → G}
+/-- Normal generation gives a surjection on abelianizations. A second
+surjection to the free abelian group of the same rank then gives a
+surjective endomorphism of a Hopfian group. -/
+theorem basis_of_abelian_surjection {G : Type} [Group G] {μ : Fin m → G}
     (hn : Subgroup.normalClosure (Set.range μ) = ⊤)
-    (e : Group.Abelianization G ≃* Multiplicative (Fin m → ℤ)) : AbelianBasis μ := by
+    (e : Group.Abelianization G →* Multiplicative (Fin m → ℤ))
+    (he : Function.Surjective e) : AbelianBasis μ := by
   let f := Group.Abelianization.map (FreeGroup.lift μ)
   have hs : Function.Surjective f := by
     apply MonoidHom.range_eq_top.mp
@@ -95,9 +97,15 @@ theorem basis_of_normal {G : Type} [Group G] {μ : Fin m → G}
       simp [f, Group.Abelianization.map_of]⟩
   let : Group.FG (Group.Abelianization (FreeGroup (Fin m))) :=
     Group.fg_of_surjective (Group.Abelianization.surjective_of _)
-  let b := e.trans (abelianCoordinates m).symm
-  have hi := NilFinite.hopfian (f := b.toMonoidHom.comp f) (b.surjective.comp hs)
+  let b := (abelianCoordinates m).symm.toMonoidHom.comp e
+  have hb : Function.Surjective b := (abelianCoordinates m).symm.surjective.comp he
+  have hi := NilFinite.hopfian (f := b.comp f) (hb.comp hs)
   exact ⟨fun _ _ hx => hi (congrArg b hx), hs⟩
+
+theorem basis_of_normal {G : Type} [Group G] {μ : Fin m → G}
+    (hn : Subgroup.normalClosure (Set.range μ) = ⊤)
+    (e : Group.Abelianization G ≃* Multiplicative (Fin m → ℤ)) : AbelianBasis μ :=
+  basis_of_abelian_surjection hn e.toMonoidHom e.surjective
 
 /-- The part of Alexander duality for a disjoint union of spheres, without
 smoothness assumptions, meridian coordinates, or group-homology data. -/

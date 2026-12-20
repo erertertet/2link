@@ -27,6 +27,8 @@ open TwoLink TwoLink.Algebra TwoLink.External
 #print axioms Published.Ordered.okunSchreve_of_invariantRings
 
 -- Complement and surgery.
+#check complementFacts_of_product
+#check ProductTube.meridional
 #check complementFacts_of_tubes
 #check LocalCochain.sphere_four
 #check complementFacts_of_homology
@@ -105,3 +107,9 @@ open TwoLink TwoLink.Algebra TwoLink.External
 
 #print axioms Published.OS.Filtration.tower
 #print axioms Published.OS.Filtration.exhaustion
+
+#print axioms ProductTube.extend_monodromy
+#print axioms ProductTube.winding
+#print axioms ProductTube.basis
+#print axioms ProductTube.meridional
+#print axioms complementFacts_of_product
