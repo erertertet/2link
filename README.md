@@ -22,6 +22,8 @@ theorem any_two_links_are_concordant {m : ℕ} (hm : 2 ≤ m) (L K : TwoLink m) 
 
 The [concordance construction](TwoLink/External/PunctureBody.lean) punctures the fillings along a common parametrized unlink and glues the resulting cylinders. The [definition](TwoLink/Basic.lean) allows the height on each cylinder to have critical points.
 
+To the best of our knowledge, this gives the first explicit affirmative solution to Kirby Problem 4.40 and the first fully formalized proof in Lean.
+
 ## Proof roadmap
 
 The proof constructs a quotient of the link group, realizes it by surgery on the filling exterior, then removes the second homology of the ambient cobordism.
@@ -55,6 +57,20 @@ Neither theorem takes an external result as a hypothesis. Lean proves the needed
 | Concordance from two fillings | [`concordant_of_slice`](TwoLink/External/PunctureBody.lean) | [Puncturing and gluing, §3](docs/TwoLink-Concordance.pdf#page=3) |
 
 The [slicing quotient](TwoLink/Slice.lean) builds on the covering argument in [Tursunbaev and Ignatev, §§3–4](https://arxiv.org/pdf/2612.22867v1#page=3). Lean constructs the covers and proves the required finite presentation and homology statements directly.
+
+## Contribution
+
+Our contribution is to formalize the algebraic and geometric prerequisites for solving the 2-link sliceness problem and assemble them into a complete, machine-verified proof in Lean 4.
+
+Building on Cochran’s approach to link sliceness and the recent work of Tursunbaev and Ignatev on the strong parafree conjecture, we establish the required group-theoretic properties of the link complement quotient, formalize the geometric surgery argument, and derive smooth concordance from sliceness.
+
+The resulting proof is self-contained within Lean and Mathlib, with no additional axioms or unverified external mathematical assumptions.
+
+## Follow-up work
+
+We plan to devote more time to developing the current proof notes into a full research paper. This will include a detailed mathematical exposition of the proof, a careful account of its relationship to existing literature, and a discussion of the techniques developed during formalization.
+
+Our goal is to make the argument independently accessible to researchers in geometric topology and group theory, including those unfamiliar with Lean.
 
 ## Check the proof
 
