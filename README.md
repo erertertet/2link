@@ -1,8 +1,8 @@
 # Every smooth 2-link in $S^4$ is slice
 
-**Main theorem.** For every $m \ge 2$, the components of an ordered smooth link of $m$ two-spheres in $S^4$ bound pairwise disjoint, smoothly embedded 3-balls in the standard $D^5$. The balls induce the prescribed parametrizations on their boundaries.
+**Main theorem.** For every $m \ge 2$, the components of an ordered smooth link of $m$ two-spheres in $S^4$ bound pairwise disjoint, smoothly embedded 3-balls in the standard $D^5$. The [definition of `SmoothlySlice`](TwoLink/Reduction.lean) requires each filling to extend the prescribed parametrization radially over a common collar.
 
-The [Lean proof](TwoLink/Theorem.lean) takes only the link and the bound on its number of components as arguments. The [definition of `SmoothlySlice`](TwoLink/Reduction.lean) requires the fillings to agree with the original embeddings on a common radial collar.
+The [two main results](TwoLink/Theorem.lean) and every theorem they rely on have been proved in Lean without `sorry` or `admit`. The [only axioms](checks/Replay.lean) used are the axiom of choice (`Classical.choice`), propositional extensionality (`propext`), and quotient soundness (`Quot.sound`).
 
 ```lean
 theorem every_two_link_is_slice {m : ℕ} (hm : 2 ≤ m) (L : TwoLink m) :
@@ -46,7 +46,7 @@ The proof initially allows a change of boundary parametrization when it identifi
 
 ## External inputs and references
 
-Neither theorem takes an external result as a hypothesis. Lean proves the needed statements for the link and its chosen quotient. The references explain the mathematics behind the proof. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) distinguish the direct proof from earlier conditional deductions.
+We build on results already proved in Mathlib and formalize the remaining steps for the link and its chosen quotient. The table connects these steps to the literature. The [dependency notes](docs/README.md#the-main-proof-for-the-4-sphere) distinguish the direct proof from earlier conditional deductions.
 
 | Step | Treatment in Lean | Background |
 | --- | --- | --- |
@@ -68,9 +68,9 @@ The resulting proof is self-contained within Lean and Mathlib, with no additiona
 
 ## Follow-up work
 
-We plan to devote more time to developing the current proof notes into a full research paper. This will include a detailed mathematical exposition of the proof, a careful account of its relationship to existing literature, and a discussion of the techniques developed during formalization.
+We plan to develop the [current notes](docs/TwoLink-Concordance.pdf) into a full paper with **readability as the main priority**. Readers should be able to follow the entire proof without opening a Lean file. We will start with the geometric idea, explain why the surgery argument needs each property of the quotient, and illustrate the handle cancellations with diagrams.
 
-Our goal is to make the argument independently accessible to researchers in geometric topology and group theory, including those unfamiliar with Lean.
+We will also explain how the proof relates to earlier work and describe the techniques developed during formalization. Our goal is to make the argument independently accessible to researchers in geometric topology and group theory, including those unfamiliar with Lean.
 
 ## Check the proof
 
