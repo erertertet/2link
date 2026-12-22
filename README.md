@@ -22,7 +22,9 @@ theorem any_two_links_are_concordant {m : ℕ} (hm : 2 ≤ m) (L K : TwoLink m) 
 
 The [concordance construction](TwoLink/External/PunctureBody.lean) punctures the fillings along a common parametrized unlink and glues the resulting cylinders. The [definition](TwoLink/Basic.lean) allows the height on each cylinder to have critical points.
 
-To the best of our knowledge, this gives the first explicit affirmative solution to Kirby Problem 4.40 and the first fully formalized proof in Lean.
+**Paper draft** · [PDF](docs/slicing-2-links.pdf) · [LaTeX source](latex/slicing-2-links.tex)
+
+In 1984, [Cochran](https://doi.org/10.1090/S0002-9947-1984-0748845-8) proposed a specific quotient of the link group and identified finite presentability as the main obstacle to applying his slicing criterion. The draft explains why the first assertion of Theorem 1.1 in [Tursunbaev and Ignatev’s December 2026 preprint](https://arxiv.org/pdf/2612.22867v1#page=1), if true, gives an immediate affirmative answer to Kirby Problem 4.40. The final page compares this deduction with the Lean proof, which establishes the required properties of the quotient directly.
 
 ## Proof roadmap
 
@@ -68,7 +70,7 @@ The resulting proof is self-contained within Lean and Mathlib, with no additiona
 
 ## Follow-up work
 
-We plan to develop the [current notes](docs/TwoLink-Concordance.pdf) into a full paper with **readability as the main priority**. Readers should be able to follow the entire proof without opening a Lean file. We will start with the geometric idea, explain why the surgery argument needs each property of the quotient, and illustrate the handle cancellations with diagrams.
+We plan to expand the [draft](docs/slicing-2-links.pdf) and the [concordance notes](docs/TwoLink-Concordance.pdf) into a full account of the formal proof with **readability as the main priority**. Readers should be able to follow the entire proof without opening a Lean file. We will start with the geometric idea, explain why the surgery argument needs each property of the quotient, and illustrate the handle cancellations with diagrams.
 
 We will also explain how the proof relates to earlier work and describe the techniques developed during formalization. Our goal is to make the argument independently accessible to researchers in geometric topology and group theory, including those unfamiliar with Lean.
 

@@ -1,0 +1,583 @@
+% Compile twice with pdfLaTeX from this directory. All references are inline.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=156mm,textheight=235mm,centering,headsep=7mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs,tabularx,graphicx}
+\usepackage[expansion=false,nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194865}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{pdftitle={Cochran's parafree quotient and the sliceness of 2-links in S4},
+  pdfsubject={A consequence of the proposed strong parafree theorem for Kirby Problem 4.40},
+  pdfkeywords={2-links, sliceness, parafree groups, lower central series, concordance}}
+\usepackage{enumitem}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.05em,itemsep=2pt,topsep=4pt}
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{theorem}[corollary]{Theorem}
+\newtheorem{proposition}[corollary]{Proposition}
+\newtheorem{groupinput}[corollary]{Group-theoretic input}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{F_m}
+\newcommand{\Ab}{\mathrm{ab}}
+\newcommand{\cdZ}{\operatorname{cd}_{\Z}}
+\newcommand{\ncl}[2]{\langle\!\langle #1\rangle\!\rangle_{#2}}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\cond}[1]{\textup{(C#1)}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\axv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\step}[2]{\par\smallskip\noindent\textit{Step #1. #2.}\enspace}
+\newcommand{\project}[1]{\href{https://github.com/erertertet/2link/blob/8dc16e7d5dfa009a70ecb1e9d14773659cda6c81/#1}}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\allowdisplaybreaks[1]
+
+\title[Cochran's quotient and the sliceness of 2-links]{Cochran's parafree quotient\\
+  and the sliceness of \texorpdfstring{$2$}{2}-links in \texorpdfstring{$S^4$}{S4}}
+% Insert the authors' names and affiliations here before circulation.
+\date{Draft of 22 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+In 1984 Cochran proposed using the maximal residually nilpotent
+quotient of the link group to show that every smooth link of
+$2$-spheres in $S^4$ is slice. He identified finite presentability
+of this quotient as the main obstacle. We explain why an affirmative
+answer to Kirby Problem~4.40 follows immediately from the first
+assertion of Theorem~1.1 as proposed in the recent preprint of
+Tursunbaev and Ignatev
+(\axv{2612.22867v1}, 14 December 2026).
+Their theorem applies to \emph{finitely generated} parafree groups.
+It gives the required homology vanishing and, as they observe using a
+criterion of Fisher and S\'anchez-Peralta, finite presentability as well.
+\end{abstract}
+\maketitle
+\markboth{Cochran's quotient and the sliceness of 2-links}{Cochran's quotient and the sliceness of 2-links}
+
+\section{The problem and notation}\label{sec:problem}
+
+A \emph{$2$-link} $L=L_1\sqcup\cdots\sqcup L_m\subset S^4=\partial D^5$
+is an ordered smooth link of oriented $2$-spheres, with $m\geq1$.
+It is \emph{slice} if its components bound disjoint smooth proper
+$3$-balls in $D^5$. We require a proper embedding to meet the ambient
+boundary transversely, precisely along its own boundary.
+
+The case $m=1$ is Kervaire's theorem
+\cite[Th\'eor\`eme~III.6]{Kervaire}. For $m>1$ the issue is
+disjointness. This is Problem~4.40 in the Kirby problem list
+\cite[pp.~222--223]{K3} and Question~1.3 of Miller and Stees \cite{MS}.
+
+\begin{corollary}\label{cor:slice}
+Assume the first assertion of Theorem~1.1 in the preprint of Tursunbaev
+and Ignatev \cite{TI}. Then every smooth $2$-link in $S^4$ is slice.
+In other words, there are disjoint smooth proper embeddings
+$d_i\colon D^3\hookrightarrow D^5$ with $d_i(\partial D^3)=L_i$
+for $1\leq i\leq m$.
+\end{corollary}
+
+\noindent\textit{Cochran's proposed solution.}
+Both the slicing criterion and the choice of quotient are due to
+Cochran \cite[Theorem~3.6 and pp.~397--398]{C84}. Let $\nu(L)$ be a
+closed tubular neighbourhood of $L$. Write
+\[
+ E_L=S^4\setminus\interior\nu(L),\qquad
+ G=\pi_1(E_L),\qquad
+ P=G\big/\bigcap_{n\geq1}\gamma_nG ,
+\]
+where $\gamma_nG$ denotes the lower central series.
+Cochran observed that $P$ is parafree and asked whether the
+projection $G\twoheadrightarrow P$ always suffices to slice $L$.
+
+An epimorphism $G\twoheadrightarrow F_m$ onto the free group of rank
+$m$ would suffice. Yet Cochran gives a two-component slice link
+whose group admits no epimorphism onto $F_2$ \cite[Example~4.3]{C84}.
+The group $P$ always has the same lower central quotients as $F_m$.
+
+\smallskip
+\noindent\textit{What the recent preprint supplies.}
+Beyond the properties inherited from the exterior, three facts suffice
+for Cochran's criterion.
+\[
+ P\ \text{is finitely presented},\qquad H_2(P;\Z)=0,\qquad \cdZ P\leq 2 .
+\]
+Cochran singled out the first difficulty in 1984. In 1987 he asked
+whether the other two properties hold for every finitely generated
+parafree group \cite[pp.~639--640]{C87}. Tursunbaev and Ignatev
+propose an affirmative answer \cite[Theorem~1.1]{TI} and immediately
+deduce finite presentability using \cite[Corollary~4.9]{FS}.
+
+Compactness of $E_L$ gives finite generation of $P$ immediately,
+whereas finite presentation can be lost in a quotient. Thus \cite{TI}
+starts with exactly the hypothesis available here. Our purpose is to
+make this application explicit by checking each condition of Cochran's
+criterion for the same projection.
+
+\section{Cochran's slicing criterion}\label{sec:criterion}
+
+\subsection{Higher-dimensional link groups}
+For a subset $S$ of a group $P$, its normal closure and the weight of
+$P$ are given by
+\[
+ \ncl{S}{P}=\langle gsg^{-1}\mid g\in P,\ s\in S\rangle,\qquad
+ w(P)=\min\{\,|S|\mid \ncl{S}{P}=P\,\}.
+\]
+Normal generation allows all conjugates of the chosen elements.
+For example, one transposition normally generates the symmetric
+group $S_3$ even though it generates a subgroup of order two.
+Conjugate elements have the same image in the abelianization.
+Hence a lower bound on the number of generators of $P^{\Ab}$ is
+also a lower bound on $w(P)$.
+
+Cochran \cite[\S 2, p.~390]{C84} recalls the link version of
+Kervaire's characterization \cite{Kervaire}. A group $P$ is an
+$m$-component higher-dimensional link group if and only if it is
+finitely presented, $P^{\Ab}\cong\Z^m$, $H_2(P;\Z)=0$ and $w(P)=m$.
+
+\subsection{The sufficient condition}
+Radial retraction gives $S^4\setminus L\simeq E_L$ by pushing each
+punctured normal disk onto its boundary. Thus $G$ is also the group
+of the open complement. We use the following smooth slicing criterion.
+
+\begin{theorem}[Cochran {\cite[Theorem~3.6, p.~393]{C84}}]\label{thm:cochran}
+Let $\phi\colon G\to P$ be a homomorphism to an $m$-component
+higher-dimensional link group. If
+\[
+ \ncl{\phi(G)}{P}=P,\qquad H_3(P;\Z/2)=0,\qquad H_4(P;\Z)=0,
+\]
+then $L$ is slice.
+\end{theorem}
+
+All seven conditions must hold for a \emph{single} pair $(P,\phi)$.
+The table previews the verification for Cochran's quotient. We use
+integral homology unless otherwise indicated.
+
+\medskip
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}l@{\quad}l@{\qquad}X@{}}
+\toprule
+ & \textbf{Condition} & \textbf{Reason for the proposed quotient}\\
+\midrule
+\cond{1} & $P$ is finitely presented & Coherence and finite generation\\
+\cond{2} & $H_1(P;\Z)\cong\Z^m$ & The quotient preserves abelianization\\
+\cond{3} & $H_2(P;\Z)=0$ & The proposed strong parafree theorem\\
+\cond{4} & $w(P)=m$ & Normal generation by meridians and \cond{2}\\
+\midrule
+\cond{5} & $\ncl{\phi(G)}{P}=P$ & The quotient map is surjective\\
+\cond{6} & $H_3(P;\Z/2)=0$ & Cohomological dimension at most two\\
+\cond{7} & $H_4(P;\Z)=0$ & The same dimension bound\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\section{The proposed strong parafree theorem}\label{sec:groups}
+
+\subsection{Lower central series}
+For any group $A$ set
+\[
+ \gamma_1A=A,\qquad \gamma_{n+1}A=[\gamma_nA,A],\qquad
+ \gamma_\omega A=\bigcap_{n\geq1}\gamma_nA .
+\]
+The subgroup $\gamma_\omega A$ is the \emph{nilpotent residual}.
+The group $A$ is \emph{residually nilpotent} if $\gamma_\omega A=1$.
+Equivalently, each nonidentity element survives in some nilpotent
+quotient. Indeed, $A/\gamma_nA$ is nilpotent and every map to a
+nilpotent group of class $c$ kills $\gamma_{c+1}A$.
+
+\subsection{Parafree groups}
+In Baumslag's terminology \cite{Baumslag}, a group $P$ is
+\emph{parafree of rank $m$} if it is residually nilpotent and
+\[
+ P/\gamma_nP\cong \F/\gamma_n\F \quad\text{for every }n\geq1 .
+\]
+These conditions do not force $P$ to be free. In our application
+one choice of meridians induces all the displayed isomorphisms.
+
+\subsection{The input and its consequences}
+We use version~1 of the preprint \cite{TI}, posted on 14 December
+2026. We label the two assertions separately to clarify the role of each.
+
+\begin{groupinput}[Tursunbaev and Ignatev {\cite[Theorem~1.1, p.~1]{TI}}]\label{thm:ti}
+Let $P$ be a finitely generated parafree group.
+\begin{enumerate}
+\item $H_2(P;\Z)=0$ and $\cdZ P\leq2$.
+\item If $P\ne 1$, then for every prime $p$ there is a normal subgroup
+$W\trianglelefteq P$ of index $p^k$ for some $k\geq0$ and an
+epimorphism $\chi\colon W\twoheadrightarrow\Z$ with free kernel.
+\end{enumerate}
+\end{groupinput}
+
+\noindent\textit{Finite presentation.}
+We follow the paragraph immediately after Theorem~1.1 in
+\cite[p.~1]{TI}. Fisher and S\'anchez-Peralta \cite[Corollary~4.9]{FS}
+show that a parafree group of cohomological dimension at most two
+is coherent if its integral second homology vanishes.
+Part~\textup{(i)} supplies both hypotheses. Coherence means that
+every finitely generated subgroup is finitely presented. Taking
+$P$ itself as the subgroup gives \cond{1}.
+
+\smallskip
+\noindent\textit{Homology.}
+Part~\textup{(i)} gives \cond{3} directly. The dimension bound means
+that the trivial $\Z P$-module $\Z$ has a projective resolution of
+length at most two. Applying the involution $g\mapsto g^{-1}$ if
+necessary, use a right module resolution and tensor over $\Z P$
+with a left module $M$. The resulting chain complex has no terms in
+degrees above two, so
+\[
+ H_j(P;M)=0\qquad(j>2).
+\]
+Taking $M=\Z/2$ in degree three and $M=\Z$ in degree four, both
+with trivial action, gives \cond{6} and \cond{7}. This accounts for
+all four conditions that require the group-theoretic input.
+
+\section{Construction of the group \texorpdfstring{$P$}{P}}\label{sec:quotient}
+
+Return to the exterior $E_L$ and its group $G$. Following Cochran
+\cite[\S 4, pp.~397--398]{C84}, take the canonical projection
+\begin{equation}\label{eq:q}
+ q\colon G\twoheadrightarrow P=G/\gamma_\omega G .
+\end{equation}
+The kernel of the natural map $G\to\varprojlim_n G/\gamma_nG$ is
+$\gamma_\omega G$. Thus $P$ is its image. This distinction matters
+for finite generation.
+
+\begin{proposition}\label{prop:parafree}
+The group $P$ in \eqref{eq:q} is finitely generated and parafree of
+rank $m$. The images of the meridians normally generate $P$ and
+form a basis after abelianization.
+\end{proposition}
+
+\begin{proof}
+\step{1}{Finite generation}
+The exterior is a compact smooth manifold with boundary, hence has
+the homotopy type of a finite CW complex. Its fundamental group $G$
+is finitely presented. In particular, a finite generating set of $G$
+maps to a finite generating set of $P$. At this point we have no
+finite presentation of $P$.
+
+\step{2}{Homology of the exterior}
+Alexander duality gives
+\[
+ \widetilde H_i(E_L)\cong\widetilde H_i(S^4\setminus L)
+       \cong\widetilde H^{3-i}(L).
+\]
+The only nonzero reduced cohomology groups of the disjoint union of
+$m$ spheres can occur in degrees $0$ and $2$. Explicitly,
+\[
+ \widetilde H^k(L)\cong
+ \begin{cases}
+   \Z^{m-1}&k=0,\\
+   \Z^m&k=2,\\
+   0&\text{otherwise},
+ \end{cases}
+ \qquad
+ H_i(E_L)\cong
+ \begin{cases}
+   \Z&i=0,\\
+   \Z^m&i=1,\\
+   0&i=2,\\
+   \Z^{m-1}&i=3,\\
+   0&i\geq4 .
+ \end{cases}
+\]
+In particular $E_L$ is connected, $H_1(E_L)\cong\Z^m$ and $H_2(E_L)=0$.
+
+\newpage
+\step{3}{Homology of the link group}
+The degree-one Hurewicz theorem identifies
+$H_1(G)\cong G^{\Ab}\cong H_1(E_L)\cong\Z^m$. In degree two the
+Hopf exact sequence is
+\[
+ \pi_2(E_L)\longrightarrow H_2(E_L)\longrightarrow H_2(G)
+     \longrightarrow 0.
+\]
+Thus $H_2(G)=0$. Compare the use of this sequence in Sunukjian's
+proof of \cite[Theorem~6.1]{Sun}. This calculation alone does not
+give \cond{3} for $P$. For example, abelianization $F_2\to\Z^2$
+is a quotient map with $H_2(F_2)=0$ but $H_2(\Z^2)\cong\Z$.
+
+\step{4}{Meridians}
+Choose a based, oriented meridian $\mu_i$ for each $L_i$.
+Since $H_2(S^4)=0$, the self-intersection of each $L_i$ is zero.
+This number is the Euler number of its oriented normal plane bundle
+over $S^2$. The bundle is therefore trivial, giving
+\[
+ S^4=E_L\ \cup_{\bigsqcup_i(S^2\times S^1)}
+             \ \bigsqcup_{i=1}^m(S^2\times D^2).
+\]
+Each piece glued back is simply connected. Its boundary has
+fundamental group generated by the meridian. Applying van Kampen
+one component at a time gives
+\[
+ 1=\pi_1(S^4)\cong G/\ncl{\mu_1,\ldots,\mu_m}{G}.
+\]
+Thus the meridians normally generate $G$. Their classes generate
+$G^{\Ab}\cong\Z^m$, and $m$ generators of a free abelian group of
+rank $m$ form a basis.
+
+\step{5}{Nilpotent quotients}
+Send the $i$th free generator to $\mu_i$ to define $j\colon\F\to G$.
+Normal generation alone does not imply that $j$ is onto. What
+matters is that $j$ induces an isomorphism on $H_1$ by Step~4
+and a surjection on $H_2$ by Step~3. The integral theorem of
+Stallings \cite[Theorem~3.4]{Stallings} gives the first isomorphism in
+\begin{equation}\label{eq:tower}
+ \F/\gamma_n\F \ \xrightarrow[\cong]{\,j_n\,}\
+ G/\gamma_nG \ \xrightarrow[\cong]{\,q_n\,}\
+ P/\gamma_nP \qquad(n\geq1).
+\end{equation}
+For the second, surjectivity gives $q(\gamma_nG)=\gamma_nP$
+by induction on $n$. As $\ker q=\gamma_\omega G\subseteq\gamma_nG$,
+we get $q^{-1}(\gamma_nP)=\gamma_nG$.
+
+\step{6}{Residual nilpotence}
+Taking inverse images of the intersection gives
+\[
+ q^{-1}(\gamma_\omega P)
+   =\bigcap_{n\geq1}q^{-1}(\gamma_nP)
+   =\bigcap_{n\geq1}\gamma_nG=\ker q.
+\]
+As $q$ is onto, $\gamma_\omega P=1$. Together with \eqref{eq:tower}
+this proves parafreeness. Normal generation passes through $q$,
+and \eqref{eq:tower} for $n=2$ gives the asserted basis.
+\end{proof}
+
+\section{Verification of the criterion}\label{sec:proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:slice}]
+Take $\phi=q$ in \eqref{eq:q}. Proposition~\ref{prop:parafree} puts
+$P$ in the scope of the first assertion of Input~\ref{thm:ti}.
+By Section~\ref{sec:groups}, $P$ is finitely presented and
+\[
+ H_2(P;\Z)=H_3(P;\Z/2)=H_4(P;\Z)=0 .
+\]
+These are \cond{1}, \cond{3}, \cond{6} and \cond{7}.
+
+The meridian classes give $P^{\Ab}\cong\Z^m$, proving \cond{2}.
+The $m$ elements $q(\mu_i)$ normally generate $P$, so $w(P)\leq m$.
+Every normal generating set must generate $\Z^m$ after abelianization,
+so $w(P)\geq m$. This proves \cond{4}. Finally, $q(G)=P$ gives \cond{5}.
+Thus the same quotient meets every hypothesis of
+Theorem~\ref{thm:cochran}, which supplies the required disjoint $3$-balls.
+\end{proof}
+
+\smallskip
+\noindent\textit{Alternative proof of \cond{1}.}
+Part~\textup{(ii)} of Input~\ref{thm:ti} applies since $P^{\Ab}\ne 0$.
+For one prime, lift $1\in\Z$ to split $\chi$. Then $W$ is the mapping
+torus of an automorphism of the free group $\ker\chi$, possibly of
+infinite rank. It is coherent by Feighn and Handel
+\cite[Theorem~1.1]{FH} and finitely generated by Schreier's lemma,
+hence finitely presented. To pass to $P$, choose a surjection
+$\rho\colon F\twoheadrightarrow P$ from a finite-rank free group.
+Then $U=\rho^{-1}(W)$ is free of finite rank by Nielsen--Schreier.
+A finite presentation of $W$ on the images of a basis of $U$ gives a
+finite set of normal generators of $\ker\rho$ in $U$. The same set
+normally generates $\ker\rho$ in $F$, as $\ker\rho$ is normal in $F$.
+
+\section{Concordance with prescribed ends}\label{sec:concordance}
+
+Puncturing a single slice disk gives a concordance to the unknot.
+For several disks the punctures must lie on one inner $4$-sphere.
+We describe how to arrange this so that the resulting unlink has the
+same parametrization for both ends.
+
+\begin{corollary}\label{cor:concordance}
+Under the hypothesis of Corollary~\ref{cor:slice}, let
+$f^0,f^1\colon\bigsqcup_{i=1}^m S^2\hookrightarrow S^4$ be smooth
+embeddings. There is a smooth proper embedding
+\[
+ A\colon\Bigl(\bigsqcup_{i=1}^m S^2\Bigr)\times[0,1]
+          \hookrightarrow S^4\times[0,1],
+ \qquad A(x,j)=(f^j(x),j)\quad(j=0,1).
+\]
+\end{corollary}
+
+\begin{proof}
+Fix one end $f$ and write $f_i$ for its $i$th component. Choose
+disjoint fillings $d_i\colon D^3\hookrightarrow D^5$ by
+Corollary~\ref{cor:slice}. We may arrange $d_i|_{S^2}=f_i$ because
+every diffeomorphism of $S^2$ extends over $D^3$. Indeed, after
+composing with a reflection if necessary, use the smooth form of
+Smale's theorem \cite[Theorem~1.5]{LW} to isotope the diffeomorphism
+to a rotation. Run the isotopy in a collar, constant near its ends,
+and extend the rotation linearly. Straighten the fillings in collars
+of their boundaries.
+
+\smallskip
+\noindent\textit{Fix the inner unlink.}
+Take $m$ standard $5$-balls, each containing a parametrized equatorial
+$3$-ball. Attach $1$-handles between the $5$-balls along the edges of
+a tree, away from the equators, and round the corners. The result is
+a $5$-ball $B$, since each handle joins two distinct balls to form a
+ball. Fix an orientation-preserving identification $B\cong D^5$.
+The boundaries of the equatorial $3$-balls now define a fixed ordered
+unlink $u\colon\bigsqcup_i S^2\hookrightarrow S^4$.
+
+\smallskip
+\noindent\textit{Embed the model.}
+For small $\varepsilon>0$, take disjoint oriented coordinate balls
+about the points $d_i(0)$ in $\interior D^5$. Use normal coordinates
+along $d_i$ so that the equatorial maps are exactly
+$x\mapsto d_i(\varepsilon x)$ for $x\in D^3$. The balls can be chosen
+to meet the fillings only in these subdisks. Join the prescribed
+attaching regions by disjoint arcs in the exterior of the balls,
+avoiding the fillings. General position permits this since $1+3<5$.
+Thicken the arcs to thin $1$-handles with the prescribed attaching
+charts and round the corners away from the fillings.
+
+\medskip
+\begin{center}
+\includegraphics[width=.93\linewidth]{figures/puncture.pdf}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small
+\textbf{Figure~1.} A schematic section for $m=2$. The dashed intervals
+represent the small subdisks to be removed. Joining the shaded balls
+away from the fillings gives one inner ball. After straightening
+this ball and deleting its interior, both cylinders lie in one annulus.
+\end{minipage}
+\end{center}
+\medskip
+
+\noindent\textit{Identify the annulus.}
+By the disk theorem and isotopy extension in $\interior D^5$
+\cite[Ch.~8, Theorems~3.1 and 1.3]{Hirsch}, a compactly supported
+ambient isotopy carries the embedding of $B$ to the fixed map
+$B\cong D^5\xrightarrow{\,x\mapsto x/2\,}D^5$. In particular this
+specifies the parametrization on the entire inner boundary.
+Removing the interior of the round ball leaves $S^4\times[0,1]$.
+Before the isotopy the remaining parts of the fillings were
+parametrized by $d_i(rx)$, with $x\in S^2$ and $\varepsilon\leq r\leq1$.
+They therefore give disjoint cylinders from $u$ to $f$.
+
+Apply this construction to $f^0$ and $f^1$. Straighten the collars at
+$u$ relative to their boundary values. Reversing the first concordance
+and gluing it to the second now gives a smooth embedding with the
+required endpoints. No condition on the critical points of the height
+function is needed.
+\end{proof}
+
+\clearpage
+\section*{Comparison with the Lean formalization}
+
+The accompanying
+\href{https://github.com/erertertet/2link/tree/8dc16e7d5dfa009a70ecb1e9d14773659cda6c81}{Lean~4 project}
+(revision \texttt{8dc16e7}) proves both conclusions for $m\geq 2$.
+
+\smallskip
+\noindent\textit{The same quotient.}
+For each prime $p$ consider the subgroup
+\[
+ K_p=\bigcap_{\substack{\psi\colon G\to Q\\ Q\text{ a finite }p\text{-group}}}
+      \ker\psi .
+\]
+Every finite $p$-group is nilpotent, so $\gamma_\omega G\subseteq K_p$.
+Conversely, by Proposition~\ref{prop:parafree}, $P$ is finitely
+generated and parafree. It is therefore residually $p$ for every
+prime $p$ \cite[Proposition~2.1]{JM}. If $g\notin\gamma_\omega G$,
+some map from $P$ to a finite $p$-group detects $q(g)$. Composing with
+$q$ gives $g\notin K_p$. Thus $K_p=\gamma_\omega G$ for each $p$.
+The \project{TwoLink/PrimeQuotient.lean}{formal construction} uses
+$G/K_2$ and proves the independence of $K_p$ from $p$ directly.
+
+\smallskip
+\noindent\textit{The scope of the formal proof.}
+The project adapts the covering argument of \cite[\S\S 3--4]{TI}
+to this quotient. It
+\project{TwoLink/ParafreeProof/Cover.lean}{constructs subgroups}
+of indices $2^a$ and $3^b$. Finite presentation descends from the first.
+The groups in \cond{3}, \cond{6} and \cond{7} vanish for both subgroups.
+By \project{TwoLink/Transfer.lean}{transfer}, each index annihilates
+the corresponding homology of $P$, which therefore vanishes by
+coprimality. Lean also constructs the fillings and concordance. The
+\project{TwoLink/Theorem.lean}{final theorems} take only the component
+bound and link data as arguments. A
+\project{checks/Replay.lean}{kernel replay} checks their dependencies.
+The general statements of
+\cite[Theorem~1.1]{TI} and \cite[Theorem~3.6]{C84} lie outside the
+scope of this formalization.
+
+\begin{thebibliography}{BKR26}
+\small
+\setlength{\itemsep}{3pt plus 1pt}
+
+\bibitem[Bau67]{Baumslag}
+G.~Baumslag,
+\doi{10.1090/S0002-9947-1967-0217157-3}{\emph{Groups with the same lower central sequence as a relatively free group. I. The groups}},
+Trans. Amer. Math. Soc. \textbf{129} (1967), 308--321.
+
+\bibitem[BKR26]{K3}
+R.~\.Inan\c{c} Baykur, R.~C. Kirby and D.~Ruberman (eds.),
+\doi{10.1090/surv/295}{\emph{K3: A New Problem List in Low-Dimensional Topology}},
+Math. Surveys Monogr., vol.~295, Amer. Math. Soc., Providence, RI, 2026.
+\href{https://math.berkeley.edu/sites/default/files/surv-295-ruberman-watermarked-author-pdf.pdf\#page=222}{Problem~4.40}.
+
+\bibitem[C84]{C84}
+T.~Cochran,
+\doi{10.1090/S0002-9947-1984-0748845-8}{\emph{Slice links in $S^4$}},
+Trans. Amer. Math. Soc. \textbf{285} (1984), no.~1, 389--401.
+
+\bibitem[C87]{C87}
+T.~D. Cochran,
+\doi{10.1007/BF01389182}{\emph{Link concordance invariants and homotopy theory}},
+Invent. Math. \textbf{90} (1987), no.~3, 635--645.
+
+\bibitem[FH99]{FH}
+M.~Feighn and M.~Handel,
+\doi{10.2307/121081}{\emph{Mapping tori of free group automorphisms are coherent}},
+Ann. of Math. (2) \textbf{149} (1999), no.~3, 1061--1077.
+
+\bibitem[FS26]{FS}
+S.~P. Fisher and P.~S\'anchez-Peralta,
+\emph{Coherent RFRS groups}, with an appendix by M.~Linton,
+preprint, 17 March 2026, \axv{2603.16763v1}.
+
+\bibitem[Hir76]{Hirsch}
+M.~W. Hirsch,
+\doi{10.1007/978-1-4684-9449-5}{\emph{Differential Topology}},
+Grad. Texts in Math., vol.~33, Springer, New York, 1976.
+
+\bibitem[JM24]{JM}
+A.~Jaikin-Zapirain and I.~Morales,
+\doi{10.1112/jlms.12937}{\emph{Parafree graphs of groups with cyclic edge groups}},
+J. Lond. Math. Soc. (2) \textbf{109} (2024), no.~6, e12937.
+See \axv{2110.11655v2}, Proposition~2.1.
+
+\bibitem[Ker65]{Kervaire}
+M.~A. Kervaire,
+\doi{10.24033/bsmf.1624}{\emph{Les n\oe uds de dimensions sup\'erieures}},
+Bull. Soc. Math. France \textbf{93} (1965), 225--271.
+
+\bibitem[LW11]{LW}
+J.~Li and J.~A. Watts,
+\doi{10.1007/s00031-011-9130-0}{\emph{The orientation-preserving diffeomorphism group of $S^2$ deforms to $\mathrm{SO}(3)$ smoothly}},
+Transform. Groups \textbf{16} (2011), no.~2, 537--553.
+See \axv{0912.2877v2}, Theorem~1.5.
+
+\bibitem[MS26]{MS}
+M.~Miller and R.~Stees,
+\emph{Non-concordant $2$-links in simply-connected $4$-manifolds},
+preprint, 28 October 2026, \axv{2610.38979v1}.
+
+\bibitem[Sta65]{Stallings}
+J.~Stallings,
+\doi{10.1016/0021-8693(65)90017-7}{\emph{Homology and central series of groups}},
+J. Algebra \textbf{2} (1965), 170--181.
+
+\bibitem[Sun15]{Sun}
+N.~S. Sunukjian,
+\doi{10.1093/imrn/rnu187}{\emph{Surfaces in $4$-manifolds: concordance, isotopy, and surgery}},
+Int. Math. Res. Not. IMRN \textbf{2015}, no.~17, 7950--7978.
+See \axv{1305.6542v1}, p.~16.
+
+\bibitem[TI26]{TI}
+A.~Tursunbaev and E.~Ignatev,
+\emph{The strong parafree conjecture and the Baumslag--Mikhailov problem},
+preprint, 14 December 2026, \axv{2612.22867v1}.
+\end{thebibliography}
+
+\end{document}

@@ -10,6 +10,10 @@
 # Local exports, temporary typesetting files and Python environments
 /output/
 /tmp/
+/temp/
+/latex/*.aux
+/latex/*.out
+/latex/slicing-2-links.pdf
 .venv/
 __pycache__/
 *.py[cod]

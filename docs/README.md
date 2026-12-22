@@ -2,6 +2,7 @@
 
 | Note | Scope | Source |
 | --- | --- | --- |
+| [Cochran’s parafree quotient and the sliceness of 2-links in the 4-sphere](slicing-2-links.pdf) | Draft applying the proposed theorem of Tursunbaev and Ignatev to Cochran’s criterion, with a comparison to the Lean proof | [slicing-2-links.tex](../latex/slicing-2-links.tex) |
 | [Smooth concordance of 2-links in the 4-sphere](TwoLink-Concordance.pdf) | Two short literature-based arguments, a group-theoretic appendix and a summary of the Lean proof on page 10 | [Concordance.typ](src/Concordance.typ) |
 | [Ambient surgery and sliceness of sphere links](TwoLink-Ambient-Surgery.pdf) | Ambient surgery and sphere links in other smooth four-manifolds | [AmbientSurgery.typ](src/AmbientSurgery.typ) |
 
@@ -73,9 +74,21 @@ The two short arguments in [Reduction.lean](../TwoLink/Reduction.lean) retain th
 
 [Theorem C](../TwoLink/Ambient/TheoremC.lean) treats componentwise nullhomologous links in a closed simply connected smooth four-manifold. The marked nilpotent test uses the maps induced by the chosen tuple of meridians. The proof takes `Geometry` and `HomologyFacts` as inputs. [Theorem D, definite case](../TwoLink/Ambient/TheoremD.lean) also requires the dimension theorem and surgery comparison data. The [group input](../TwoLink/ParafreeProof/Theorem.lean) for both follows from items 1 and 2 above. The [ambient audit](../checks/AmbientDependencies.lean) prints the precise statements.
 
-## Rebuilding the notes
+## Rebuilding the paper draft
 
-The checked-in PDFs can be read directly. To rebuild them, use Typst 0.14.2 and Python 3.12 with the pinned Python packages. The typesetting uses Libertinus Serif, Source Sans 3 and DejaVu Sans Mono. Font substitution can change pagination.
+From the repository root, run pdfLaTeX twice to resolve the references and produce `latex/slicing-2-links.pdf`.
+
+```sh
+cd latex
+pdflatex -halt-on-error slicing-2-links.tex
+pdflatex -halt-on-error slicing-2-links.tex
+```
+
+The [vector figure](../latex/figures/puncture.pdf) is included. To redraw it, run [puncture.py](../latex/figures/puncture.py) with Python and ReportLab.
+
+## Rebuilding the Typst notes
+
+To rebuild the concordance and ambient surgery notes, use Typst 0.14.2 and Python 3.12 with the pinned Python packages. The typesetting uses Libertinus Serif, Source Sans 3 and DejaVu Sans Mono. Font substitution can change pagination.
 
 From the repository root, run these commands in a Python virtual environment.
 
