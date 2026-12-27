@@ -24,7 +24,7 @@ The [concordance construction](TwoLink/External/PunctureBody.lean) punctures the
 
 **Paper draft** · [PDF](docs/slicing-2-links.pdf) · [LaTeX source](latex/slicing-2-links.tex)
 
-In 1984, [Cochran](https://doi.org/10.1090/S0002-9947-1984-0748845-8) proposed a specific quotient of the link group and identified finite presentability as the main obstacle to applying his slicing criterion. The draft explains why the first assertion of Theorem 1.1 in [Tursunbaev and Ignatev’s December 2026 preprint](https://arxiv.org/pdf/2612.22867v1#page=1), if true, gives an immediate affirmative answer to Kirby Problem 4.40. The final page compares this deduction with the Lean proof, which establishes the required properties of the quotient directly.
+In 1984, [Cochran](https://doi.org/10.1090/S0002-9947-1984-0748845-8) proposed a specific quotient of the link group and identified finite presentability as the main obstacle to applying his slicing criterion. The draft explains why the first assertion of Theorem 1.1 in [Tursunbaev and Ignatev’s December 2026 preprint](https://arxiv.org/pdf/2612.22867v1#page=1), if true, gives an immediate affirmative answer to Kirby Problem 4.40. The draft also links to the Lean 4 formalization for links with at least two components.
 
 ## Proof roadmap
 

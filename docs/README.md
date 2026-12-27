@@ -84,7 +84,7 @@ pdflatex -halt-on-error slicing-2-links.tex
 pdflatex -halt-on-error slicing-2-links.tex
 ```
 
-The [vector figure](../latex/figures/puncture.pdf) is included. To redraw it, run [puncture.py](../latex/figures/puncture.py) with Python and ReportLab.
+The LaTeX source includes the bibliography and requires no external figures.
 
 ## Rebuilding the Typst notes
 
